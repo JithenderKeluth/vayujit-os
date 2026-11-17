@@ -1,5 +1,44 @@
 # Real browser seller-journey coverage
 
+## Catalog / Marketplace Draft destination continuation - 2026-11-17
+
+**SE-HANDOFF-CONTEXT-003: RESOLVED_OFFLINE_FRONTEND_CONTRACT.** Existing
+marketplace preparation retained Product ID but dropped the selected draft
+destination. Matching supported destination fragments/cards now survive navigation
+and reload, with keyboard focus and no-substitution fallbacks. 50 functional browser
+checks PASS at 1440/390, including both earlier handoffs and blocked local draft
+currency correction. 460 Angular / 7 fixture tests PASS. 20 axe scans: 0 violations;
+two textarea contrast surfaces remain **NOT VERIFIED** at both viewports, also
+reproduced in the pre-fix bundle. No accessibility certification is implied.
+All persistence/authentication is simulated, no database/provider operation.
+[Evidence and limits](continuation-handoff-remediation.md),
+[resolution](continuation-marketplace-draft-resolution.json).
+
+## Economics to Catalog continuation - 2026-11-17
+
+**SE-HANDOFF-CONTEXT-002: RESOLVED_OFFLINE_FRONTEND_CONTRACT.** The existing
+linked Product now opens through a native Economics-to-Catalog action. One offline
+fixture: 36 desktop/mobile browser checks PASS (including the earlier supplier
+handoff), 10 targeted axe scans with 0 violations/incomplete, exact Product reload
+and local draft save/reload, null-reference fallback, 404/403 denial and retry.
+456 Angular tests and 6 fixture tests PASS. The former manual Catalog reopen below
+is historical and superseded for this scoped path. Persistence/authentication are
+simulated, not PostgreSQL or live-provider certification. See the updated
+[report](continuation-handoff-remediation.md) and
+[resolution](continuation-catalog-handoff-resolution.json).
+
+## Scoped continuation retest - 2026-11-16
+
+**SE-HANDOFF-CONTEXT-001: RESOLVED_OFFLINE_FRONTEND_CONTRACT.** One synthetic
+in-memory API fixture, real production Angular and fresh owned Chrome: 24 checks
+PASS at 1440x1000/390x844. Corrected evidence-card View Suppliers context;
+supplier/economics context and local Catalog draft save/reload verified. Two axe
+scans of the changed card: 0 violations/incomplete. Economics-to-Catalog requires
+explicit manual Product reopen in this test. This is not PostgreSQL durability,
+backend owner-isolation, complete accessibility or live-provider certification.
+See [finding, plan and evidence](continuation-handoff-remediation.md) and
+[resolution](continuation-handoff-resolution.json). Historical outcomes remain below.
+
 ## WP6B — financial, Ads and original incomplete-node review
 
 [Actual browser matrix](wp6b-browser-retest.md):8 main groups plus4 follow-up

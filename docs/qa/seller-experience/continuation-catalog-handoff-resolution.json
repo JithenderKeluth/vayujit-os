@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-17",
+  "finding_id": "SE-HANDOFF-CONTEXT-002",
+  "severity": "MEDIUM",
+  "priority": "P2",
+  "status": "RESOLVED_OFFLINE_FRONTEND_CONTRACT",
+  "current_reconciliation": {
+    "date": "2026-11-18",
+    "status": "RESOLVED_SCOPED_HANDOFF_WITH_PERSISTED_POSITIVE_RETEST",
+    "report": "docs/qa/seller-experience/continuation-certification-reconciliation.md",
+    "gate": "docs/qa/seller-experience/continuation-certification-reconciliation.json",
+    "acceptance": "Open in Catalog uses the exact linked Product and existing protected route; missing or denied references never substitute another Product; the positive identity survives reload and keyboard activation.",
+    "evidence": [
+      "tmp/qa-handoff-offline/evidence-catalog-after-1794885717892/report.json",
+      "tmp/qa-handoff-offline/evidence-integrated-replay-1794888859167/report.json",
+      "tmp/qa-persisted-handoff/e2a8290dcd01c191/browser-report.json",
+      "tmp/qa-persisted-handoff/e2a8290dcd01c191/readback-proof.json"
+    ],
+    "boundary": "Null-reference and denial fallbacks retain their offline/Angular evidence classification; the later persisted positive-path proof does not certify backend owner isolation or API-restart/crash recovery. Original dated results below are unchanged."
+  },
+  "root_cause": "Economics loaded the existing canonical Product reference but offered no Catalog navigation action.",
+  "fix": "Native Open in Catalog link uses selectedProductId and existing authenticated /catalog/:id route; missing references offer exact opportunity review; Catalog failure offers explicit no-substitution guidance.",
+  "new_data_contract_or_access_rule": false,
+  "previous_supplier_handoff_preserved_and_replayed": true,
+  "fixture": "One in-memory synthetic dataset; no active journey; controlled null-reference, 404 and 403 states",
+  "fixture_sha256": "e2c3a6b4f618d2077f0b94eb07c6098ddb1ecc45d490f4076513fc7adf80fb22",
+  "before": {
+    "report": "tmp/qa-handoff-offline/evidence-catalog-before-1794885707490/report.json",
+    "checks_passed": 26,
+    "meaning": "Includes two missing-action reproduction assertions, not successful direct Catalog handoff",
+    "manual_catalog_reopen": true,
+    "build_index_sha256": "fce8826d2d3d8ac7f284499594dea21eca6b696be8c9f10f96877348732e6f0b"
+  },
+  "after": {
+    "report": "tmp/qa-handoff-offline/evidence-catalog-after-1794885717892/report.json",
+    "checks_passed": 36,
+    "manual_catalog_reopen": false,
+    "viewports": ["1440x1000", "390x844"],
+    "axe_scans": 10,
+    "axe_violations": 0,
+    "axe_incomplete": 0,
+    "expected_denial_responses_per_viewport": 4,
+    "unexpected_console_page_network_errors": 0,
+    "external_requests_attempted": 0,
+    "owned_servers_stopped": true,
+    "owned_browser_stopped": true,
+    "build_index_sha256": "ba37862b2dfaefc45cce7620148a40cef67f4bc2103e2634e22a0dbe3e91f7c1"
+  },
+  "tests": {
+    "focused_angular_pass_included_in_full": 64,
+    "full_angular_pass": 456,
+    "full_angular_files": 91,
+    "fixture_safety_pass": 6,
+    "build": "PASS",
+    "focused_eslint": "PASS",
+    "typescript_app_and_spec": "PASS",
+    "qa_eslint_and_prettier": "PASS"
+  },
+  "persistence": "SIMULATED_IN_MEMORY_PAGE_RELOAD_ONLY",
+  "safety": {
+    "database_lifecycle_operations": 0,
+    "permanent_data_changes": 0,
+    "live_provider_calls": 0,
+    "human_approval_mutations": 0,
+    "publishing_mutations": 0,
+    "existing_process_interruptions": 0,
+    "docker_operations": 0,
+    "branches_commits_pushes": 0
+  },
+  "not_certified": [
+    "PostgreSQL durability or real backend owner isolation",
+    "Real provider authorization, connectivity or publishing",
+    "Whole-application WCAG, Narrator or native zoom",
+    "Overall production readiness or parked backup certification"
+  ]
+}

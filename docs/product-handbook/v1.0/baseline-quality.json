@@ -1,0 +1,196 @@
+{
+  "metrics": {
+    "edition": "0.9.1",
+    "generated_at": "2026-11-06T17:41:05.121Z",
+    "chapters": 20,
+    "page_families": 104,
+    "page_routes": 150,
+    "redirects": 6,
+    "route_entries": 156,
+    "field_entries": 693,
+    "manually_reviewed_semantic_overrides": 26,
+    "screenshot_files": 19,
+    "families_with_screenshots": 15,
+    "fresh_current_ui_pages": 0,
+    "worked_journeys": 6,
+    "prompts": 24,
+    "route_inventory_coverage": {
+      "numerator": 156,
+      "denominator": 156,
+      "percent": 100,
+      "meaning": "Source-declared route representation only, not functional/current UI coverage"
+    },
+    "fresh_ui_coverage": {
+      "numerator": 0,
+      "denominator": 150,
+      "percent": 0
+    },
+    "render_status": "BLOCKED",
+    "completeness": "REFERENCE_EDITION_WITH_EXPLICIT_GAPS",
+    "page_count": null,
+    "word_open_verified": false,
+    "visual_review": "NOT_VERIFIED",
+    "structured_checks_passed": 17,
+    "structured_checks_failed": 0
+  },
+  "validation": {
+    "status": "STRUCTURAL_CHECKS_PASS_COVERAGE_AND_RENDER_PENDING",
+    "checks": [
+      {
+        "name": "All page routes represented",
+        "status": "PASS",
+        "actual": {
+          "routes": 156,
+          "page_routes": 150,
+          "redirects": 6,
+          "page_families": 104,
+          "page_fields": 658,
+          "shared_fields": 35
+        }
+      },
+      {
+        "name": "All page family A M sections authored",
+        "status": "PASS",
+        "actual": 104
+      },
+      {
+        "name": "All page guidance IDs map to discovered pages",
+        "status": "PASS",
+        "actual": 104
+      },
+      {
+        "name": "All declared field records retained",
+        "status": "PASS",
+        "actual": 693
+      },
+      {
+        "name": "Stable field IDs unique",
+        "status": "PASS",
+        "actual": 693
+      },
+      {
+        "name": "Every field has explicit explanation or verification limit",
+        "status": "PASS",
+        "actual": 693
+      },
+      {
+        "name": "Manually reviewed overrides resolve exact fields",
+        "status": "PASS",
+        "actual": 26
+      },
+      {
+        "name": "At least twenty illustrative prompts",
+        "status": "PASS",
+        "actual": 24
+      },
+      {
+        "name": "Six beginner journey sources",
+        "status": "PASS",
+        "actual": 6
+      },
+      {
+        "name": "Reviewed screenshot copies identical to originals",
+        "status": "PASS",
+        "actual": {
+          "same": 19,
+          "total": 19
+        }
+      },
+      {
+        "name": "Figure order and captions match document order",
+        "status": "PASS",
+        "actual": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ]
+      },
+      {
+        "name": "All screenshots synthetic and historical labels retained",
+        "status": "PASS",
+        "actual": 19
+      },
+      {
+        "name": "Inspected page sources unchanged during authoring",
+        "status": "PASS",
+        "actual": 104
+      },
+      {
+        "name": "No recognizable credential patterns in authored content",
+        "status": "PASS",
+        "actual": {
+          "patterns": "age identity, credentialed PostgreSQL URL, common API secret prefix",
+          "not_a_comprehensive_secret_audit": true
+        }
+      },
+      {
+        "name": "Certification and financial limitations preserved",
+        "status": "PASS",
+        "actual": true
+      },
+      {
+        "name": "Generated Markdown links resolve",
+        "status": "PASS",
+        "actual": {
+          "links": 123,
+          "broken": 0
+        }
+      },
+      {
+        "name": "Native OOXML structural validation",
+        "status": "PASS",
+        "actual": {
+          "xml_parse_errors": 0,
+          "embedded_images": 19,
+          "images_missing_alt": 0,
+          "tables": 189,
+          "tables_with_repeating_header": 189,
+          "toc_fields": 1,
+          "toc_has_unupdated_placeholder": true,
+          "toc_cached_values_verified": false,
+          "chapter_headings": 20,
+          "macro_or_ole_entries": 0,
+          "remote_external_relationships": 0,
+          "layout_verified": false
+        }
+      }
+    ],
+    "failures": [],
+    "application_tests_executed": 0,
+    "word": {
+      "engine": "Microsoft Word native fallback",
+      "status": "BLOCKED",
+      "stage": "open_document",
+      "existing_user_documents_touched": false,
+      "opened": false,
+      "toc_updated": false,
+      "page_count": null,
+      "word_version": "16.0",
+      "pdf_exported": false,
+      "application_operations": 0,
+      "database_operations": 0,
+      "cleanup_failures": [],
+      "failure_type": "MethodInvocationException",
+      "failure_id": "COMException",
+      "raw_error_persisted": false,
+      "safe_code": "WORD_NATIVE_RENDER_UNAVAILABLE"
+    },
+    "classification": "HANDBOOK REFERENCE DRAFT / CURRENT UI AND VISUAL CERTIFICATION PENDING"
+  }
+}

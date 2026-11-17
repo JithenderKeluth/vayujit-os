@@ -97,6 +97,48 @@ const output = {
 } as unknown as SourcingFeasibilityOutput;
 
 describe('Product opportunity sourcing feasibility', () => {
+  it('keeps the exact product context on the evidence-card supplier handoff', () => {
+    const { fixture, component, http } = setup();
+    const selected = {
+      ...detail,
+      product_concept: 'Offline organizer',
+      category: 'Organization',
+      target_marketplace: 'AMAZON_IN',
+      target_region: 'IN',
+    };
+    component.detail.set(selected);
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const link = Array.from(root.querySelectorAll<HTMLAnchorElement>('a')).find(
+      (node) => node.textContent?.trim() === 'View Suppliers',
+    ) as HTMLAnchorElement;
+    expect(link).toBeTruthy();
+    const url = new URL(link.href, 'http://localhost');
+    expect(url.pathname).toBe('/intelligence/cross-marketplace');
+    expect(url.searchParams.get('opportunity_id')).toBe(selected.id);
+    expect(url.searchParams.get('product')).toBe(selected.product_concept);
+    expect(url.searchParams.get('category')).toBe(selected.category);
+    expect(url.searchParams.get('marketplace')).toBe(selected.target_marketplace);
+    expect(url.searchParams.get('region')).toBe(selected.target_region);
+    http.verify();
+  });
+
+  it('updates the evidence-card supplier link when a different opportunity is rendered', () => {
+    const { fixture, component, http } = setup();
+    component.detail.set(detail);
+    fixture.detectChanges();
+    component.detail.set({ ...detail, id: 'new-opportunity', product_concept: 'New product' });
+    fixture.detectChanges();
+    const root = fixture.nativeElement as HTMLElement;
+    const link = Array.from(root.querySelectorAll<HTMLAnchorElement>('a')).find(
+      (node) => node.textContent?.trim() === 'View Suppliers',
+    ) as HTMLAnchorElement;
+    const url = new URL(link.href, 'http://localhost');
+    expect(url.searchParams.get('opportunity_id')).toBe('new-opportunity');
+    expect(url.searchParams.get('product')).toBe('New product');
+    http.verify();
+  });
+
   it('renders the compact authoritative competition projection with a workspace link', () => {
     const { fixture, component, http } = setup();
     component.detail.set(detail);

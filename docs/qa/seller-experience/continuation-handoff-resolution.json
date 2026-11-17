@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-16",
+  "finding_id": "SE-HANDOFF-CONTEXT-001",
+  "severity": "MEDIUM",
+  "priority": "P2",
+  "status": "RESOLVED_OFFLINE_FRONTEND_CONTRACT",
+  "current_reconciliation": {
+    "date": "2026-11-18",
+    "status": "RESOLVED_SCOPED_HANDOFF_WITH_PERSISTED_POSITIVE_RETEST",
+    "report": "docs/qa/seller-experience/continuation-certification-reconciliation.md",
+    "gate": "docs/qa/seller-experience/continuation-certification-reconciliation.json",
+    "acceptance": "The evidence-card View Suppliers action retains the originating opportunity rather than relying on an optional active journey; exact supplier context survives keyboard navigation and reload.",
+    "evidence": [
+      "tmp/qa-handoff-offline/evidence-after-1794851760692/report.json",
+      "tmp/qa-handoff-offline/evidence-integrated-replay-1794888859167/report.json",
+      "tmp/qa-persisted-handoff/e2a8290dcd01c191/browser-report.json",
+      "tmp/qa-persisted-handoff/e2a8290dcd01c191/readback-proof.json"
+    ],
+    "boundary": "No-active-journey behavior is demonstrated by the offline fixture; the later real-authenticated persisted positive path does not upgrade missing/inaccessible/cross-owner scenarios into persisted security certification. Original dated results and limitations below are unchanged."
+  },
+  "first_affected_boundary": "Opportunity evidence-card View Suppliers to scoped supplier discovery",
+  "root_cause": "Missing queryParams binding; optional active journey cannot identify the originating saved opportunity.",
+  "fix": "Reuse unchanged supplierHandoffParams(item) on the existing View Suppliers link.",
+  "fixture": "One synthetic selected opportunity, linked Product and supplier, no active journey; in-memory API only",
+  "fixture_sha256": "8a93aa8dcaa4db68e9b066f0f627e0d5c527fc5b0c257c601fd1ca619c1af66b",
+  "evidence": {
+    "before": "tmp/qa-handoff-offline/evidence-before-1794851755868/report.json",
+    "after": "tmp/qa-handoff-offline/evidence-after-1794851760692/report.json",
+    "before_reproduction_checks_passed": 6,
+    "after_checks_passed": 24,
+    "viewports": ["1440x1000", "390x844"],
+    "axe_scans": 2,
+    "axe_scope": "Changed Suppliers / sourcing evidence card only",
+    "axe_violations": 0,
+    "axe_incomplete": 0,
+    "external_requests_attempted": 0,
+    "owned_servers_stopped": true,
+    "owned_browser_stopped": true
+  },
+  "tests": {
+    "before_angular_existing_pass": 18,
+    "before_angular_expected_regression_fail": 2,
+    "final_angular_pass": 449,
+    "final_angular_files": 91,
+    "focused_angular_pass_included_in_full": 57,
+    "fixture_self_tests_pass": 4,
+    "production_builds": "PASS before and after",
+    "focused_eslint_and_typescript": "PASS"
+  },
+  "verified": [
+    "Exact opportunity context through keyboard handoff and reload",
+    "Supplier identity and synthetic evidence metadata through reload",
+    "Explicit fixture economics context save and reload",
+    "Catalog fixture local draft save and reload remains BLOCKED, UNKNOWN and unreviewed",
+    "Desktop/mobile document overflow checks"
+  ],
+  "limitations": [
+    "Fixture-only persistence, not PostgreSQL or fresh-process reconstruction",
+    "Simulated authentication, not backend owner-isolation certification",
+    "Economics to Catalog uses explicit manual reopen of known linked Product",
+    "No live-provider, actual HUMAN-approval execution or publication certification",
+    "Not full WCAG, Narrator, native zoom or whole-application certification",
+    "Historical WP7B, financial-history, Ads/timestamp and parked backup risks remain unchanged"
+  ],
+  "safety": {
+    "database_operations": 0,
+    "permanent_data_changes": 0,
+    "existing_process_interruptions": 0,
+    "docker_operations": 0,
+    "approval_or_publishing_mutations": 0,
+    "branches_commits_pushes": 0
+  }
+}

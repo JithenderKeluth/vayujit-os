@@ -694,6 +694,16 @@ interface EconomicSensitivityView {
             Local economic inputs do not require live source acquisition. Missing costs stay
             UNKNOWN.
           </p>
+          @if (selectedProductId) {
+            <a [routerLink]="['/catalog', selectedProductId]">Open in Catalog</a>
+            <p>
+              Review this linked product and its local listing drafts. Local draft readiness is
+              not provider authorization or permission to publish.
+            </p>
+          } @else {
+            <p>No linked Catalog product is available. Review the selected opportunity before continuing; no other product will be opened.</p>
+            <a [routerLink]="['/intelligence/product-opportunities', opportunityId]">Review selected opportunity</a>
+          }
         }
         @if (supplierId) {
           <p>

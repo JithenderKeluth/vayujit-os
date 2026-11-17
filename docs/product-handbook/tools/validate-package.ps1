@@ -1,9 +1,9 @@
 [CmdletBinding()]
-param()
+param([ValidateSet('VAYUJIT_OS_Complete_Product_Handbook_Reference_Draft_0_9_1.docx','VAYUJIT_OS_Complete_Product_Handbook_v1.0.docx')][string]$OutputName='VAYUJIT_OS_Complete_Product_Handbook_Reference_Draft_0_9_1.docx')
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $repo=[IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
-$file=Join-Path $repo 'docs\product-handbook\VAYUJIT_OS_Complete_Product_Handbook_Reference_Draft_0_9_1.docx'
+$file=Join-Path (Join-Path $repo 'docs\product-handbook') $OutputName
 $zip=[IO.Compression.ZipFile]::OpenRead($file)
 $xmlErrors=0;$docs=@{};$images=0
 try {

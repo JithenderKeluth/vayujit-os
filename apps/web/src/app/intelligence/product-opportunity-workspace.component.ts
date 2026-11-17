@@ -1188,7 +1188,11 @@ import {
               <article class="research-card">
                 <div class="research-heading">
                   <h3>Suppliers / sourcing</h3>
-                  <a routerLink="/intelligence/cross-marketplace">View Suppliers</a>
+                  <a
+                    routerLink="/intelligence/cross-marketplace"
+                    [queryParams]="supplierHandoffParams(item)"
+                    >View Suppliers</a
+                  >
                 </div>
                 @if (sourcingFeasibility(); as sourcing) {
                   <dl class="compact-facts">

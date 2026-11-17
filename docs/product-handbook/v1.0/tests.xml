@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="all 150 page declarations and six redirects retain exact family mapping" time="0.003563" classname="test" file="C:\Users\jithe\Documents\vayujit-os\docs\product-handbook\tools\test-v1.mjs"/>
+	<testcase name="classification separates source declarations from actual access" time="0.000492" classname="test" file="C:\Users\jithe\Documents\vayujit-os\docs\product-handbook\tools\test-v1.mjs"/>
+	<testcase name="all 131 baseline component sources still match current bytes" time="0.104841" classname="test" file="C:\Users\jithe\Documents\vayujit-os\docs\product-handbook\tools\test-v1.mjs"/>
+	<testcase name="693 stable fields retain evidence and explicit missing contract facts" time="0.005130" classname="test" file="C:\Users\jithe\Documents\vayujit-os\docs\product-handbook\tools\test-v1.mjs"/>
+	<testcase name="38 added source semantic reviews do not become runtime verification" time="0.001426" classname="test" file="C:\Users\jithe\Documents\vayujit-os\docs\product-handbook\tools\test-v1.mjs"/>
+	<testcase name="defaults are initial source facts not proven persisted values" time="0.001058" classname="test" file="C:\Users\jithe\Documents\vayujit-os\docs\product-handbook\tools\test-v1.mjs"/>
+	<testcase name="all 104 A to M references and twenty chapters remain present" time="0.017169" classname="test" file="C:\Users\jithe\Documents\vayujit-os\docs\product-handbook\tools\test-v1.mjs"/>
+	<testcase name="all six authored journeys and 24 prompts remain exactly unchanged" time="0.002611" classname="test" file="C:\Users\jithe\Documents\vayujit-os\docs\product-handbook\tools\test-v1.mjs"/>
+	<testcase name="nineteen historical image bytes and figure order are preserved" time="0.030946" classname="test" file="C:\Users\jithe\Documents\vayujit-os\docs\product-handbook\tools\test-v1.mjs"/>
+	<testcase name="all pre-existing Word editions and unified reference sources remain unchanged" time="0.030401" classname="test" file="C:\Users\jithe\Documents\vayujit-os\docs\product-handbook\tools\test-v1.mjs"/>
+	<testcase name="capture plan covers twelve priority entries without creating permission" time="0.000547" classname="test" file="C:\Users\jithe\Documents\vayujit-os\docs\product-handbook\tools\test-v1.mjs"/>
+	<testcase name="candidate label and historical limitations remain explicit" time="0.009543" classname="test" file="C:\Users\jithe\Documents\vayujit-os\docs\product-handbook\tools\test-v1.mjs"/>
+	<testcase name="candidate generation rejects reference overwrite and wrong source before writing" time="2.360998" classname="test" file="C:\Users\jithe\Documents\vayujit-os\docs\product-handbook\tools\test-v1.mjs"/>
+	<!-- tests 13 -->
+	<!-- suites 0 -->
+	<!-- pass 13 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 2898.8467 -->
+</testsuites>

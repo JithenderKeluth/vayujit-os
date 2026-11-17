@@ -140,6 +140,19 @@ export function safeJourneyContextPayload(path, payload) {
 export function allowRequest(url, method, origin, phase = '1') {
   const parsed = new URL(url);
   if (parsed.origin !== origin) return false;
+  if (phase === 'HANDOFF') return ['GET', 'HEAD', 'OPTIONS'].includes(method) ||
+    (method === 'POST' && [
+      /^\/api\/v1\/auth\/(setup-owner|login|logout)$/,
+      /^\/api\/v1\/brands$/,
+      /^\/api\/v1\/intelligence\/product-opportunities$/,
+      /^\/api\/v1\/intelligence\/product-opportunities\/[a-f0-9-]+\/(constraints|assessments)$/,
+      /^\/api\/v1\/intelligence\/product-opportunities\/[a-f0-9-]+\/assessments\/[a-f0-9-]+\/(score|decision)$/,
+      /^\/api\/v1\/intelligence\/suppliers\/research$/,
+      /^\/api\/v1\/intelligence\/sourcing-economics\/contexts$/,
+      /^\/api\/v1\/catalog\/opportunities\/[a-f0-9-]+\/convert$/,
+      /^\/api\/v1\/catalog\/products\/[a-f0-9-]+\/listing-drafts$/,
+    ].some(rule => rule.test(parsed.pathname))) ||
+    (method === 'PATCH' && /^\/api\/v1\/catalog\/listing-drafts\/[a-f0-9-]+$/.test(parsed.pathname));
   if (phase === 'WP7B') return wp7bPreviewPath(parsed.pathname, method) || allowRequest(url, method, origin, 'WP7A7');
   if (phase === 'WP7A7') return wp7a7Path(parsed.pathname, method) || allowRequest(url, method, origin, 'WP7A6');
   if (phase === 'WP7A6') return wp7a6Path(parsed.pathname, method) || allowRequest(url, method, origin, 'WP7A5');

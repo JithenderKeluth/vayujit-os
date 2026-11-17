@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
 import { BehaviorSubject, of } from 'rxjs';
@@ -32,13 +32,15 @@ function route() {
   const params = new BehaviorSubject(convertToParamMap({ id: 'product-a' }));
   const queries = new BehaviorSubject(convertToParamMap({}));
   return {
+    fragment: new BehaviorSubject<string | null>(null),
     paramMap: params,
     queryParamMap: queries,
     snapshot: { paramMap: params.value, queryParamMap: queries.value },
   };
 }
-async function catalog() {
+async function catalog(fragment: string | null = null) {
   const r = route();
+  r.fragment.next(fragment);
   const api = {
     getProduct: vi.fn().mockResolvedValue(detail()),
     readiness: vi.fn().mockResolvedValue(null),
@@ -62,6 +64,47 @@ async function catalog() {
   return { f, c: f.componentInstance, api, r, root: f.nativeElement as HTMLElement };
 }
 describe('WP4 Catalog recovery and product scope', () => {
+  it.each(['amazon_in', 'flipkart'])('restores and focuses only the requested %s local draft card', async (channel: string) => {
+    const { f, c, root, api } = await catalog('catalog-draft-' + channel);
+    await f.whenStable();
+    expect(c.requestedDraftChannel()).toBe(channel);
+    const target = root.querySelector('#catalog-draft-' + channel);
+    expect(target).not.toBeNull();
+    expect(target?.textContent).toContain('Selected destination');
+    expect(document.activeElement).toBe(target);
+    expect(api.createListingDraft).not.toHaveBeenCalled();
+  });
+
+  it('rejects an unsupported draft fragment without selecting a supported replacement', async () => {
+    const { c, root, api } = await catalog('catalog-draft-meesho');
+    expect(c.requestedDraftChannel()).toBeNull();
+    expect(root.textContent).toContain('No other destination was selected');
+    expect(root.textContent).not.toContain('Selected destination:');
+    expect(api.createListingDraft).not.toHaveBeenCalled();
+  });
+
+  it('moves the requested draft focus when only the destination fragment changes', async () => {
+    const { f, r, c, root } = await catalog('catalog-draft-amazon_in');
+    r.fragment.next('catalog-draft-flipkart');
+    f.detectChanges();
+    await f.whenStable();
+    expect(c.requestedDraftChannel()).toBe('flipkart');
+    expect(document.activeElement).toBe(root.querySelector('#catalog-draft-flipkart'));
+  });
+
+  it.each([404, 403])('does not substitute a previously loaded Product after Catalog rejects access (%s)', async (status: number) => {
+    const { f, c, api, r, root } = await catalog();
+    api.getProduct.mockRejectedValue(new HttpErrorResponse({ status, error: { detail: 'Product unavailable.' } }));
+    r.paramMap.next(convertToParamMap({ id: 'unavailable-product' }));
+    await f.whenStable();
+    f.detectChanges();
+    expect(c.detail()).toBeNull();
+    expect(root.textContent).not.toContain('Synthetic A');
+    expect(root.textContent).toContain('No other product was opened');
+    expect(root.querySelector('a[href="/intelligence/product-opportunities"]')).not.toBeNull();
+    expect(api.getProduct).toHaveBeenLastCalledWith('unavailable-product');
+  });
+
   it('selects a returned owned ready upload after asynchronous options render without attaching it', async () => {
     const { c, f, api, r, root } = await catalog();
     r.snapshot.queryParamMap = convertToParamMap({ media_id: 'media-a' });
@@ -280,7 +323,18 @@ describe('WP4 marketplace preparation is not channel-wide financial attribution'
     expect(api.orders).not.toHaveBeenCalled();
     expect(api.settlements).not.toHaveBeenCalled();
     expect(f.componentInstance.contentDestinations().map((c) => c.channel)).toEqual(['website']);
-    expect(root.querySelector('a[href="/catalog/product-a#drafts-title"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/catalog/product-a#catalog-draft-amazon_in"]')).not.toBeNull();
+    expect(root.querySelector('a[href="/catalog/product-a#catalog-draft-flipkart"]')).not.toBeNull();
+    expect(f.componentInstance.catalogDraftChannel('amazon_in')).toBe('amazon_in');
+    expect(f.componentInstance.catalogDraftChannel('meesho')).toBeNull();
+    expect(f.componentInstance.catalogDraftChannel('unknown')).toBeNull();
+    f.componentInstance.channels.update((rows) => [...rows, {
+      marketplace: 'meesho', listing: null, inventory: null, accounts: [], draft: null, intelligence: null,
+    }]);
+    f.detectChanges();
+    await f.whenStable();
+    expect(root.textContent).toContain('Local Catalog draft preparation is unavailable for this destination');
+    expect(root.querySelector('a[aria-label="Prepare local draft for meesho"]')).toBeNull();
     r.paramMap.next(convertToParamMap({ id: 'product-b' }));
     await f.whenStable();
     expect(f.componentInstance.productId).toBe('product-b');

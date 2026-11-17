@@ -20,7 +20,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "UNVERIFIED",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "business-agent/01-overview.png",
@@ -40,7 +44,11 @@
     "pixel_width": 2079,
     "pixel_height": 1284,
     "current_component_comparison": "UNVERIFIED",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "business-agent/02-goal-form.png",
@@ -63,7 +71,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "UNVERIFIED",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "business-agent/03-unsaved-goal.png",
@@ -86,7 +98,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "UNVERIFIED",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "login/01-empty-login.png",
@@ -109,7 +125,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "UNVERIFIED",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "ads/01-creative-boundary.png",
@@ -132,7 +152,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "MATCHES_CURRENT_COMPONENT_SOURCE",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "suppliers/02-not-assessed.png",
@@ -155,7 +179,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "UNVERIFIED",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "campaigns/01-dependencies.png",
@@ -178,7 +206,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "MATCHES_CURRENT_COMPONENT_SOURCE",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "social/01-local-post.png",
@@ -201,7 +233,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "MATCHES_CURRENT_COMPONENT_SOURCE",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "social/02-mobile.png",
@@ -224,7 +260,11 @@
     "pixel_width": 390,
     "pixel_height": 900,
     "current_component_comparison": "MATCHES_CURRENT_COMPONENT_SOURCE",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "marketplaces/03-flipkart-blocker.png",
@@ -247,7 +287,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "MATCHES_CURRENT_COMPONENT_SOURCE",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "marketplaces/04-meesho-readiness.png",
@@ -270,7 +314,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "UNVERIFIED",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "marketplaces/02-amazon-local.png",
@@ -293,7 +341,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "MATCHES_CURRENT_COMPONENT_SOURCE",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "marketplaces/01-account-boundary.png",
@@ -316,7 +368,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "COMPONENT_CHANGED_OR_NOT_IN_CAPTURE_MANIFEST",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "inventory/01-opening-review.png",
@@ -339,7 +395,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "UNVERIFIED",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "financials/01-unknown-profit.png",
@@ -362,7 +422,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "UNVERIFIED",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "catalog/01-lineage.png",
@@ -385,7 +449,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "UNVERIFIED",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "catalog/02-private-image-entry.png",
@@ -408,7 +476,11 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "UNVERIFIED",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   },
   {
     "file": "suppliers/01-detail.png",
@@ -431,6 +503,10 @@
     "pixel_width": 1440,
     "pixel_height": 900,
     "current_component_comparison": "UNVERIFIED",
-    "replacement_needed": true
+    "replacement_needed": true,
+    "current_ui_verified": false,
+    "fresh_capture": false,
+    "verification_date": null,
+    "evidence_scope": "Historical synthetic capture only; not current-UI verification."
   }
 ]

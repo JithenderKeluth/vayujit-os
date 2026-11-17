@@ -1,6 +1,10 @@
 # VAYUJIT product handbook
 
-Primary artifact: VAYUJIT_OS_Complete_Product_Handbook_Reference_Draft_0_9_1.docx. Edition 0.9.1 is an evidence-backed reference edition, not fully verified current UI coverage.
+Current full reference candidate: **VAYUJIT_OS_Complete_Product_Handbook_v1.0.docx**. Updated 16 November 2026. It is explicitly labelled **1.0 candidate**, not a verified release. The v0.9 Word editions, unified reference source and separate compact guide remain unchanged.
+
+Current acceptance, source/field/page registers, screenshot capture plan and safe incremental commands: [v1.0 maintenance](v1.0/README.md). Current coverage: [coverage report](quality/coverage-report.md). All 19 screenshots remain historical; zero current pages or fresh screenshots were verified. Do not infer live-provider or production certification.
+
+Retained prior artifact: VAYUJIT_OS_Complete_Product_Handbook_Reference_Draft_0_9_1.docx. Edition 0.9.1 is an evidence-backed reference edition, not fully verified current UI coverage.
 
 ## Editable sources
 
@@ -13,6 +17,8 @@ Primary artifact: VAYUJIT_OS_Complete_Product_Handbook_Reference_Draft_0_9_1.doc
 - quality/: missing coverage, metrics, generation/render evidence.
 
 ## Safe local regeneration
+
+The commands in this section reproduce the **historical v0.9 pipeline**, which can overwrite the current registers. For v1.0 use the guarded incremental commands in v1.0/README.md instead. Do not run native Office rendering or create a QA runtime under documentation-only authority.
 
 Run from the repository root, using already installed project tools; no network install is required by these documentation scripts.
 

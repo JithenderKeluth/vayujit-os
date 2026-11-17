@@ -26,7 +26,7 @@ export function proxyFailureDiagnostic(error) {
 }
 
 // Serve the actual production Angular build; proxy only to this run's API.
-export async function serve(port, apiPort, phase = '1', control = null) {
+export async function serve(port, apiPort, phase = '1', control = null, options = {}) {
   const seventh = phase === 'WP7A7';
   const assessment = seventh && ['WP7B','WP7BR1'].includes(process.env.QA_WORK_PACKAGE);
   const sixth = seventh || phase === 'WP7A6';
@@ -37,7 +37,9 @@ export async function serve(port, apiPort, phase = '1', control = null) {
   if (extended) phase = 'WP7A';
   // WP6B reuses exactly WP6A's local-only preparation policy, not live execution.
   if (phase === 'WP6B') phase = 'WP6A';
-  const root = path.resolve('dist/apps/web/browser');
+  const root = path.resolve(options.root || 'dist/apps/web/browser');
+  if (options.root && (phase !== 'HANDOFF' || !root.startsWith(path.resolve('tmp') + path.sep)))
+    throw new Error('QA_STATIC_ROOT_DENIED');
   await fs.access(path.join(root, 'index.html'));
   const origin = `http://127.0.0.1:${port}`;
   const mime = {

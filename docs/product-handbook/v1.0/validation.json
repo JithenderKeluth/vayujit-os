@@ -1,0 +1,195 @@
+{
+  "classification": "V1.0 CANDIDATE / CURRENT UI SCREENSHOTS AND VISUAL VERIFICATION INCOMPLETE",
+  "checks": [
+    {
+      "name": "All protected prior Word files and unified sources preserved",
+      "status": "PASS",
+      "detail": {
+        "identical": 12,
+        "total": 12
+      }
+    },
+    {
+      "name": "Current route source reconciles to inventory",
+      "status": "PASS",
+      "detail": {
+        "page_routes": 150,
+        "redirects": 6
+      }
+    },
+    {
+      "name": "All recorded component sources unchanged during authoring",
+      "status": "PASS",
+      "detail": 131
+    },
+    {
+      "name": "Fresh documentation self-tests",
+      "status": "PASS",
+      "detail": [
+        {
+          "suite": "tests.xml",
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "reference-tests.xml",
+          "total": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "suite": "compact-tests.xml",
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "name": "Candidate OOXML and image structure",
+      "status": "PASS",
+      "detail": {
+        "xml_parse_errors": 0,
+        "embedded_images": 19,
+        "images_missing_alt": 0,
+        "tables": 190,
+        "tables_with_repeating_header": 190,
+        "toc_fields": 1,
+        "toc_has_unupdated_placeholder": true,
+        "toc_cached_values_verified": false,
+        "chapter_headings": 20,
+        "macro_or_ole_entries": 0,
+        "remote_external_relationships": 0,
+        "layout_verified": false
+      }
+    },
+    {
+      "name": "ZIP integrity candidate labelling and source-content consistency",
+      "status": "PASS",
+      "detail": {
+        "crc_bad_member": null,
+        "entries": 28,
+        "candidate_label_present": true,
+        "missing_source_text_records": 0,
+        "embedded_image_hash_mismatches": 0,
+        "actual_page_count": null,
+        "visual_verification": "NOT VERIFIED",
+        "package": {
+          "xml_parse_errors": 0,
+          "embedded_images": 19,
+          "images_missing_alt": 0,
+          "tables": 190,
+          "tables_with_repeating_header": 190,
+          "toc_fields": 1,
+          "toc_has_unupdated_placeholder": true,
+          "toc_cached_values_verified": false,
+          "chapter_headings": 20,
+          "macro_or_ole_entries": 0,
+          "remote_external_relationships": 0,
+          "layout_verified": false
+        },
+        "snapshot_sha256": "c7d7acccb03a0dbbeb0aaeaf2d9b449a2aa02ee49aded9946ce95589ade0a58b",
+        "source_file_stable_during_validation": true
+      }
+    },
+    {
+      "name": "No embedded macros OLE or remote relationships",
+      "status": "PASS",
+      "detail": {
+        "macro_or_ole": 0,
+        "remote": 0
+      }
+    },
+    {
+      "name": "No unverified acceptance promoted to PASS",
+      "status": "PASS",
+      "detail": {
+        "candidate": true,
+        "office_automation": false,
+        "current_ui_and_visual": "NOT VERIFIED"
+      }
+    }
+  ],
+  "checks_passed": 8,
+  "checks_failed": 0,
+  "suites": [
+    {
+      "suite": "tests.xml",
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "reference-tests.xml",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "compact-tests.xml",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "documentation_tests": {
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0
+  },
+  "package": {
+    "xml_parse_errors": 0,
+    "embedded_images": 19,
+    "images_missing_alt": 0,
+    "tables": 190,
+    "tables_with_repeating_header": 190,
+    "toc_fields": 1,
+    "toc_has_unupdated_placeholder": true,
+    "toc_cached_values_verified": false,
+    "chapter_headings": 20,
+    "macro_or_ole_entries": 0,
+    "remote_external_relationships": 0,
+    "layout_verified": false
+  },
+  "zip": {
+    "crc_bad_member": null,
+    "entries": 28,
+    "candidate_label_present": true,
+    "missing_source_text_records": 0,
+    "embedded_image_hash_mismatches": 0,
+    "actual_page_count": null,
+    "visual_verification": "NOT VERIFIED",
+    "package": {
+      "xml_parse_errors": 0,
+      "embedded_images": 19,
+      "images_missing_alt": 0,
+      "tables": 190,
+      "tables_with_repeating_header": 190,
+      "toc_fields": 1,
+      "toc_has_unupdated_placeholder": true,
+      "toc_cached_values_verified": false,
+      "chapter_headings": 20,
+      "macro_or_ole_entries": 0,
+      "remote_external_relationships": 0,
+      "layout_verified": false
+    },
+    "snapshot_sha256": "c7d7acccb03a0dbbeb0aaeaf2d9b449a2aa02ee49aded9946ce95589ade0a58b",
+    "source_file_stable_during_validation": true
+  },
+  "render": {
+    "status": "NOT VERIFIED",
+    "attempted": false,
+    "reason": "Managed dependency loader, document libraries and bundled isolated renderer unavailable. Native Word automation prohibited.",
+    "page_count": null,
+    "word_open_verified": false,
+    "toc_cached_values_verified": false
+  },
+  "application_tests_executed": 0
+}

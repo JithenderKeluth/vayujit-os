@@ -1,0 +1,4061 @@
+[
+  {
+    "page_id": "P001",
+    "name": "Sourcing economics",
+    "routes": [
+      {
+        "route": "/intelligence/sourcing-economics",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/sourcing-economics-workspace.component.ts",
+        "protected": true,
+        "chapter": "P001",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Sourcing Economics"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/sourcing-economics-workspace.component.ts",
+    "source_sha256": "ed55d30974fecb0d9e104637d991e3214e70cd960c14791b012c9a839f3e0daf",
+    "template_sha256": "68c51e55a2d7ab00e99c050bc71cb7050d45a602016f9adf461ae650e97dd052",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 18,
+    "actions": 47,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P002",
+    "name": "Supplier engagement",
+    "routes": [
+      {
+        "route": "/intelligence/supplier-engagement",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/supplier-engagement-workspace.component.ts",
+        "protected": true,
+        "chapter": "P002",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Supplier engagement",
+          "Supplier Engagement"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/supplier-engagement-workspace.component.ts",
+    "source_sha256": "c7cf1def80b4d51279b91089b23791991fa40b946626b2ebca8b6ad88ed20130",
+    "template_sha256": "504d4675991059bccc522355f5d41d933e4f935ccb860bb4380ef45c04b242a6",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 5,
+    "actions": 12,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P003",
+    "name": "Trend Intelligence",
+    "routes": [
+      {
+        "route": "/intelligence/trends",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/trend-intelligence-workspace.component.ts",
+        "protected": true,
+        "chapter": "P003",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Trend Intelligence"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/intelligence/trends/:contextId",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/trend-intelligence-workspace.component.ts",
+        "protected": true,
+        "chapter": "P003",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/trend-intelligence-workspace.component.ts",
+    "source_sha256": "e71bd6ba0dd0fd003f15da37933f37d859ad9d5eaad4b98412c1b77a65e4e58b",
+    "template_sha256": "2dc044a17cb3cb605ab01b669b2fe68eb1674c7188071b792407bcf746fee325",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 6,
+    "actions": 8,
+    "walkthrough_reviewed": true
+  },
+  {
+    "page_id": "P004",
+    "name": "My research",
+    "routes": [
+      {
+        "route": "/intelligence/research",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/seller-research.component.ts",
+        "protected": true,
+        "chapter": "P004",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "My Research"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/seller-research.component.ts",
+    "source_sha256": "36c8f335d7b0b4fbb2b14f98213a26f5c677b2f7207953e606b3577f01b39012",
+    "template_sha256": "f0cc9b0c95b6cbd80d5a0438a7616f9ac1a9bddb1b79007d33ba0fbb07b9d535",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P005",
+    "name": "Business Agent",
+    "routes": [
+      {
+        "route": "/intelligence/business-agent",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/business-agent-workspace.component.ts",
+        "protected": true,
+        "chapter": "P005",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Business Agent"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/business-agent-workspace.component.ts",
+    "source_sha256": "40613bee9138f7ca4fb855a96af0d1efe6df65ffd27030fd58be81dce42d0708",
+    "template_sha256": "00aed5da6519c5ced914493ac9583b8198d1c32c96fc26e4bbe4c7fdfe2e1371",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 6,
+    "actions": 26,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P006",
+    "name": "Sourcing decisions and scenarios",
+    "routes": [
+      {
+        "route": "/intelligence/sourcing-scenarios",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/sourcing-scenarios.component.ts",
+        "protected": true,
+        "chapter": "P006",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Sourcing decisions"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/sourcing-scenarios.component.ts",
+    "source_sha256": "3aa3a35d445d21fe42e2ff67c9ff1ddee99bb92b2b1f739758f322139993503a",
+    "template_sha256": "4f58d8ab1184703c2988ee51dd487e57df42c131aefc1f66a3b9d62d8c198bd5",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 27,
+    "actions": 22,
+    "walkthrough_reviewed": true
+  },
+  {
+    "page_id": "P007",
+    "name": "Customer review intelligence",
+    "routes": [
+      {
+        "route": "/intelligence/reviews",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/review-intelligence-workspace.component.ts",
+        "protected": true,
+        "chapter": "P007",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Customer Reviews"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/review-intelligence-workspace.component.ts",
+    "source_sha256": "861c8948625f843e92e355d4290e05c2b38c37adf908f3a427b1a36835634787",
+    "template_sha256": "7ce06d4eea89b1453dbdacde2a490b43ac2c44e1d45046c7bb0bd98b1a335b1a",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 16,
+    "actions": 12,
+    "walkthrough_reviewed": true
+  },
+  {
+    "page_id": "P008",
+    "name": "Competitor intelligence",
+    "routes": [
+      {
+        "route": "/intelligence/competitors",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/competitor-intelligence-workspace.component.ts",
+        "protected": true,
+        "chapter": "P008",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Competitors"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/competitor-intelligence-workspace.component.ts",
+    "source_sha256": "fd0d79b31a6659f8a3ea00984f78b9f92a17a2a11cc63dfc6e3b1e9199727f2a",
+    "template_sha256": "c649d11b1b66ce55cf15c59d9c2581aa84eb3bb08040b7983c0c2897a28a3664",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 8,
+    "actions": 13,
+    "walkthrough_reviewed": true
+  },
+  {
+    "page_id": "P009",
+    "name": "Product Opportunities",
+    "routes": [
+      {
+        "route": "/intelligence/product-opportunities",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/product-opportunity-workspace.component.ts",
+        "protected": true,
+        "chapter": "P009",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Product Opportunities"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/intelligence/product-opportunities/:opportunityId",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/product-opportunity-workspace.component.ts",
+        "protected": true,
+        "chapter": "P009",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/product-opportunity-workspace.component.ts",
+    "source_sha256": "7ac39f1a369e068afbac88cb227ee04ef239351dd3962f3569ef00efe100b012",
+    "template_sha256": "6a06c825e71b45bb379c0277c21a8b541783aa4100c4b5caf40643ee1f4a9b6b",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 6,
+    "actions": 52,
+    "walkthrough_reviewed": true
+  },
+  {
+    "page_id": "P010",
+    "name": "Login and owner setup",
+    "routes": [
+      {
+        "route": "/setup",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/auth/auth-page.component.ts",
+        "protected": false,
+        "chapter": "P010",
+        "verification": "Not verified",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Guest/setup or unprotected route branch; not opened in a verified safe environment."
+      },
+      {
+        "route": "/login",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/auth/auth-page.component.ts",
+        "protected": false,
+        "chapter": "P010",
+        "verification": "Not verified",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Guest/setup or unprotected route branch; not opened in a verified safe environment."
+      }
+    ],
+    "source": "apps/web/src/app/auth/auth-page.component.ts",
+    "source_sha256": "7e12bf6ba6acfb414045c50a45ae8a5208ccecd2bd047ca6dec4e936456df4f2",
+    "template_sha256": "691884662dc0af143b887fe94ec697eb40b13cef35e5c3d2381732711aeaa18a",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 4,
+    "actions": 2,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P011",
+    "name": "Advertising workspace",
+    "routes": [
+      {
+        "route": "/ads",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-workspace.component.ts",
+        "protected": true,
+        "chapter": "P011",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Advertising"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/ads/create",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-workspace.component.ts",
+        "protected": true,
+        "chapter": "P011",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/ads/calendar",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-workspace.component.ts",
+        "protected": true,
+        "chapter": "P011",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/ads/accounts/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-workspace.component.ts",
+        "protected": true,
+        "chapter": "P011",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      },
+      {
+        "route": "/ads/campaigns/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-workspace.component.ts",
+        "protected": true,
+        "chapter": "P011",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      },
+      {
+        "route": "/ads/accounts",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-workspace.component.ts",
+        "protected": true,
+        "chapter": "P011",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/ads/campaigns",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-workspace.component.ts",
+        "protected": true,
+        "chapter": "P011",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/ads/analytics",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-workspace.component.ts",
+        "protected": true,
+        "chapter": "P011",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/ads/recovery",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-workspace.component.ts",
+        "protected": true,
+        "chapter": "P011",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/ads/settings",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-workspace.component.ts",
+        "protected": true,
+        "chapter": "P011",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ads/ads-workspace.component.ts",
+    "source_sha256": "83ddac2eaa72be03e5219b3389818d37ffe619a64127eaaf4b1fcf1838a7ab7b",
+    "template_sha256": "c562d7849af52c7a0e773460ad02a65c9426e7a2e11336d2b6ebdbe1ef192834",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 8,
+    "actions": 25,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P012",
+    "name": "Marketing plans",
+    "routes": [
+      {
+        "route": "/ads/marketing",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/marketing-plan.component.ts",
+        "protected": true,
+        "chapter": "P012",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ads/marketing-plan.component.ts",
+    "source_sha256": "5483027a2dfa9bf462f275f84ef67885abb16995ec048a87a858f58481eeb73a",
+    "template_sha256": "8f71aa8213dbf14e2bf39396351abc8718892c24473701b4bb6fb02626eb908c",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 6,
+    "actions": 9,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P013",
+    "name": "Advertising optimization intelligence",
+    "routes": [
+      {
+        "route": "/ads/optimization",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-optimization.component.ts",
+        "protected": true,
+        "chapter": "P013",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/ads/recommendations",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-optimization.component.ts",
+        "protected": true,
+        "chapter": "P013",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/ads/optimization-rules",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-optimization.component.ts",
+        "protected": true,
+        "chapter": "P013",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/ads/anomalies",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-optimization.component.ts",
+        "protected": true,
+        "chapter": "P013",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/ads/experiments",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-optimization.component.ts",
+        "protected": true,
+        "chapter": "P013",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/ads/optimization-history",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-optimization.component.ts",
+        "protected": true,
+        "chapter": "P013",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/ads/comparison",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ads/ads-optimization.component.ts",
+        "protected": true,
+        "chapter": "P013",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ads/ads-optimization.component.ts",
+    "source_sha256": "ef1c03c3ad50ca04c447820103d63c86869df97b2509d30a8092ae80a1504900",
+    "template_sha256": "230d3696f6df56cb9239433d2caf1e03c262f0ad0d48e7134b414ef147702f39",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 6,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P014",
+    "name": "Dashboard",
+    "routes": [
+      {
+        "route": "/dashboard",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/dashboard.component.ts",
+        "protected": true,
+        "chapter": "P014",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Dashboard"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/operations/dashboard.component.ts",
+    "source_sha256": "267937a87d43980dd439e85714153e1632c43b0798792899c1f9bd972bd168a8",
+    "template_sha256": "820ba6d9ec0f568ea940d685183151c719fa1f5e0ed6e42283126c36423ca9ed",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 1,
+    "actions": 16,
+    "walkthrough_reviewed": true
+  },
+  {
+    "page_id": "P015",
+    "name": "Action Center",
+    "routes": [
+      {
+        "route": "/operations/action-center",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/action-center.component.ts",
+        "protected": true,
+        "chapter": "P015",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Action Center"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/operations/action-center.component.ts",
+    "source_sha256": "0755ffc6cb129ac1893b4e4a6ae9e28d1fd64254f48a4b9f626b4670fe156016",
+    "template_sha256": "87f4acd9471720341fdb7cd7b9cf6098bcd7359b189bc54723807d6f6f79bcb9",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 6,
+    "actions": 10,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P016",
+    "name": "Launch readiness",
+    "routes": [
+      {
+        "route": "/operations/launch-readiness",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/launch-readiness.component.ts",
+        "protected": true,
+        "chapter": "P016",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Launch readiness"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/operations/launch-readiness.component.ts",
+    "source_sha256": "9a91f906f592194c1c2d006e9256e0801cb85a770149fe5458429bcf2f6652c4",
+    "template_sha256": "59d24dcdcbc181698dfaaecb4c8c0323b9fa10e79c55dec1226c414228a1562a",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 10,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P017",
+    "name": "Requirements and supplier quotes",
+    "routes": [
+      {
+        "route": "/intelligence/sourcing",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/sourcing-workspace.component.ts",
+        "protected": true,
+        "chapter": "P017",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Requirements & quotes"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/sourcing-workspace.component.ts",
+    "source_sha256": "39f55d3294b41ff383cc7a034c8b9f8199f100eabf16851250c954b197aa1068",
+    "template_sha256": "806e998d48296018c89df2eceb47d09ad2e2f9c1560f911d51d5082c8c18dae0",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 28,
+    "actions": 28,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P018",
+    "name": "Alibaba discovery",
+    "routes": [
+      {
+        "route": "/intelligence/alibaba",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/alibaba-discovery.component.ts",
+        "protected": true,
+        "chapter": "P018",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Alibaba Discovery"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/alibaba-discovery.component.ts",
+    "source_sha256": "492968c59e84479f5bedd00d96becab9d71fc46c848fda599478d16bbc833d50",
+    "template_sha256": "d3d99db1b920fdb0d93751d4396722780479975a7bc05bc1e79b16a9fa9a98d9",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 4,
+    "actions": 4,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P019",
+    "name": "IndiaMART discovery",
+    "routes": [
+      {
+        "route": "/intelligence/indiamart",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/indiamart-discovery.component.ts",
+        "protected": true,
+        "chapter": "P019",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "IndiaMART Discovery"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/indiamart-discovery.component.ts",
+    "source_sha256": "874074504b468de5dd374f62d3667de3dfe49718e6a7dd693d54914f2ea40989",
+    "template_sha256": "84019dcbfa7611eefcb56169a3bb4eb29983aea8e341a90baecdffe8743105a9",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 4,
+    "actions": 4,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P020",
+    "name": "TradeIndia discovery",
+    "routes": [
+      {
+        "route": "/intelligence/tradeindia",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/tradeindia-discovery.component.ts",
+        "protected": true,
+        "chapter": "P020",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "TradeIndia Discovery"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/tradeindia-discovery.component.ts",
+    "source_sha256": "8faf4968ae7fe51c2928b941b390b68d58a2f638f88ccd53763a71d5c43ac469",
+    "template_sha256": "af349528480a5ebef307ab40c438738dea8fb0300d3267a8b5b2172672b24ae5",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 4,
+    "actions": 4,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P021",
+    "name": "Global Sources discovery",
+    "routes": [
+      {
+        "route": "/intelligence/global-sources",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/global-sources-discovery.component.ts",
+        "protected": true,
+        "chapter": "P021",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Global Sources Discovery"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/global-sources-discovery.component.ts",
+    "source_sha256": "cf1dad2e481795fc9f2fc8db6fd25ad4c6b7bb7ce6c77d7a13bc407d0043a67c",
+    "template_sha256": "6520d0dc3ec0711bb6c0d366c9079dacb11bf375cba65754db59817b8fc01dbf",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 4,
+    "actions": 4,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P022",
+    "name": "Manufacturer and supplier websites",
+    "routes": [
+      {
+        "route": "/intelligence/websites",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/website-intelligence.component.ts",
+        "protected": true,
+        "chapter": "P022",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Website Intelligence"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/website-intelligence.component.ts",
+    "source_sha256": "505bd49a3a6e43028b487dc6f4c17be2509f55265a5a9390d8e357c2f054a5ee",
+    "template_sha256": "6f0c155c4bf3c6b4b4a27224ce38ee212246b96f0d844089ca8dd2d34cdd7ba2",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 13,
+    "actions": 13,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P023",
+    "name": "External Research",
+    "routes": [
+      {
+        "route": "/intelligence/external",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/external-research-workspace.component.ts",
+        "protected": true,
+        "chapter": "P023",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "External Research"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/external-research-workspace.component.ts",
+    "source_sha256": "76077d951dd467d5e68021b1d33745c388d2e267868464ca63317a5aa5bc70e9",
+    "template_sha256": "36c511d0ca5a2cf5dcbcbd4e234f0e17284607d48b01207c4545779296703ee9",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 1,
+    "actions": 6,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P024",
+    "name": "Autonomous research",
+    "routes": [
+      {
+        "route": "/intelligence/autonomous",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/autonomous-research.component.ts",
+        "protected": true,
+        "chapter": "P024",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Autonomous Research"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/autonomous-research.component.ts",
+    "source_sha256": "084b7330e16f291b6e1927f4db79fe27a322eb1590641e9302c465d9b502d528",
+    "template_sha256": "9ace2122d846d1a64623ea971a27d56cfc1e16d5a143d8cbd7a3ca127bc44f5d",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 5,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P025",
+    "name": "Supplier Verification",
+    "routes": [
+      {
+        "route": "/intelligence/due-diligence",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/supplier-due-diligence.component.ts",
+        "protected": true,
+        "chapter": "P025",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Supplier Verification"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/supplier-due-diligence.component.ts",
+    "source_sha256": "bce4a3f8fbfc28013c897649c2d33a1aea867f1b7512c9495eace64f5abfcce8",
+    "template_sha256": "fb0ada365288096de78eec424d46373d732b3bca064a3df7d978fb8ab6762f33",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 13,
+    "walkthrough_reviewed": true
+  },
+  {
+    "page_id": "P026",
+    "name": "Winning product research",
+    "routes": [
+      {
+        "route": "/intelligence",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/intelligence-workspace.component.ts",
+        "protected": true,
+        "chapter": "P026",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/intelligence-workspace.component.ts",
+    "source_sha256": "f42280a25a3183253c1a4eb0aada4ec4d8d19e391876062eb5c281562028eb1a",
+    "template_sha256": "b80e4f987d215473e45adcfa09e9ca00ffe62919148eb0f1da71bfda17250014",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 40,
+    "actions": 44,
+    "walkthrough_reviewed": true
+  },
+  {
+    "page_id": "P027",
+    "name": "Campaigns",
+    "routes": [
+      {
+        "route": "/campaigns",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/campaigns/campaign-list.component.ts",
+        "protected": true,
+        "chapter": "P027",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Campaigns"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/campaigns/campaign-list.component.ts",
+    "source_sha256": "7590e7639e8b2e5d668e8aa9f26a2765b0aa40d931f185e4d7a9695cd480a9f4",
+    "template_sha256": "463abd7c5ba309357d83d9fa97f66ad438859358e865ba577a804d454e193f2f",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 3,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P028",
+    "name": "Create Campaign",
+    "routes": [
+      {
+        "route": "/campaigns/new",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/campaigns/campaign-form.component.ts",
+        "protected": true,
+        "chapter": "P028",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/campaigns/campaign-form.component.ts",
+    "source_sha256": "1ae7e23b5abe6f2cb054fc75a8f0061198f980d105a28a76426b9645a5d3f8b8",
+    "template_sha256": "1c2ff6d2c3cebedeaf165544fa190a10c3f2173802b7431c93214e51870b8a6a",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 11,
+    "actions": 2,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P029",
+    "name": "Campaign video",
+    "routes": [
+      {
+        "route": "/campaigns/:id/video/:activityId",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/campaigns/campaign-video.component.ts",
+        "protected": true,
+        "chapter": "P029",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      },
+      {
+        "route": "/campaigns/:id/video",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/campaigns/campaign-video.component.ts",
+        "protected": true,
+        "chapter": "P029",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/campaigns/campaign-video.component.ts",
+    "source_sha256": "d4f068157f1567b4cbcb2e363976f4cda7272029deda5e8eec9a9829dfb48468",
+    "template_sha256": "26ba08ba8b5035d7947650d94ec271f7dfed9685beb00f3788211b96cb330c3e",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 3,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P030",
+    "name": "Campaign activity",
+    "routes": [
+      {
+        "route": "/campaigns/:id/activities/new",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/campaigns/activity-form.component.ts",
+        "protected": true,
+        "chapter": "P030",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/campaigns/activity-form.component.ts",
+    "source_sha256": "d73dbec9146c313f55901de36fed859a7d242a27b04a9160b50761dab003b08c",
+    "template_sha256": "d803d45fecbd4b339e553ab98abbdba24bf3fd002c8d70f7a7223b2850567c47",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 13,
+    "actions": 2,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P031",
+    "name": "Activity dependencies",
+    "routes": [
+      {
+        "route": "/campaigns/:id/dependencies",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/campaigns/dependency-editor.component.ts",
+        "protected": true,
+        "chapter": "P031",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/campaigns/dependency-editor.component.ts",
+    "source_sha256": "7d84e15a0cd06f3267c65976e5b2108c6069b9f9d3a5f3be25b9439fbfca99d0",
+    "template_sha256": "1423525d658a68d38116f1c0cfe2937905d51ffd7447f8aa4910685f0e25fd55",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 3,
+    "actions": 3,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P032",
+    "name": "Campaign detail",
+    "routes": [
+      {
+        "route": "/campaigns/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/campaigns/campaign-detail.component.ts",
+        "protected": true,
+        "chapter": "P032",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/campaigns/campaign-detail.component.ts",
+    "source_sha256": "5a67c032b1e3c11a97658b82433ca1f05231e576c181610c1e0711b19ccc3fb5",
+    "template_sha256": "21e05145fa6b6e5149fbbc19c4d5ebaec5f6f7f0f57f769f2430c3d713dc9cac",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 1,
+    "actions": 14,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P033",
+    "name": "Content calendar",
+    "routes": [
+      {
+        "route": "/calendar",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/campaigns/content-calendar.component.ts",
+        "protected": true,
+        "chapter": "P033",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Calendar"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/campaigns/content-calendar.component.ts",
+    "source_sha256": "5411190cd4f11431c9754e371dbb18eddd1d2d1a0fef8f2f38076177f40785a3",
+    "template_sha256": "2e9a3e6d0940fdc7b03e309e4445a969e3939551b3055081537258460d65318e",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 2,
+    "actions": 8,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P034",
+    "name": "Social workspace",
+    "routes": [
+      {
+        "route": "/social",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/social/social-workspace.component.ts",
+        "protected": true,
+        "chapter": "P034",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Social"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/social/compose",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/social/social-workspace.component.ts",
+        "protected": true,
+        "chapter": "P034",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/social/channel",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/social/social-workspace.component.ts",
+        "protected": true,
+        "chapter": "P034",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/social/accounts",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/social/social-workspace.component.ts",
+        "protected": true,
+        "chapter": "P034",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/social/analytics",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/social/social-workspace.component.ts",
+        "protected": true,
+        "chapter": "P034",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/social/posts/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/social/social-workspace.component.ts",
+        "protected": true,
+        "chapter": "P034",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      },
+      {
+        "route": "/social/recovery",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/social/social-workspace.component.ts",
+        "protected": true,
+        "chapter": "P034",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/social/settings",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/social/social-workspace.component.ts",
+        "protected": true,
+        "chapter": "P034",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/social/social-workspace.component.ts",
+    "source_sha256": "692877c010fc896ef46d0d9ea5da53ef7cd65a8e1bfbb64a28945815ea40fa70",
+    "template_sha256": "f11af40687038299c4a3e46c9eb16d4aa1119fcd9df76a980d219b88145cc662",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 18,
+    "actions": 21,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P035",
+    "name": "Marketplace overview",
+    "routes": [
+      {
+        "route": "/marketplaces",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/marketplace-home.component.ts",
+        "protected": true,
+        "chapter": "P035",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/marketplaces/marketplace-home.component.ts",
+    "source_sha256": "6e639c74061e9ba21ea5f0356ddcf8e0abf3d00fa2c6a16c6241e70c3449fc9d",
+    "template_sha256": "0d437be79c3ae4bb606763d4f26b33bc72902ff40589a745c231e941e2e1b9ff",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 8,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P036",
+    "name": "Marketplace video attachment",
+    "routes": [
+      {
+        "route": "/marketplaces/video",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/marketplace-video.component.ts",
+        "protected": true,
+        "chapter": "P036",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/marketplaces/marketplace-video.component.ts",
+    "source_sha256": "e1dd195d5c87f86a219c6810764e8ffd33daf597c74589081d23cf8527aa45c3",
+    "template_sha256": "fa014110169da6c0823f9b65af846f86655296ef1d04f31e54805777b1b5c7f8",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 3,
+    "actions": 12,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P037",
+    "name": "Flipkart workspace",
+    "routes": [
+      {
+        "route": "/marketplaces/flipkart",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/flipkart-workspace.component.ts",
+        "protected": true,
+        "chapter": "P037",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/marketplaces/listings/:id/flipkart",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/flipkart-workspace.component.ts",
+        "protected": true,
+        "chapter": "P037",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/marketplaces/flipkart-workspace.component.ts",
+    "source_sha256": "4a4b76c2e6c312e071fd47dcb6de3af0bf2c5ede45a9946e0dd9fd8eb142b873",
+    "template_sha256": "e6f1b89cf0314fad44fc775035d57dce0895441988cc6b03c62d16dc262e2bda",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 24,
+    "actions": 28,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P038",
+    "name": "Meesho workspace",
+    "routes": [
+      {
+        "route": "/marketplaces/meesho",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/meesho-workspace.component.ts",
+        "protected": true,
+        "chapter": "P038",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/marketplaces/listings/:id/meesho",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/meesho-workspace.component.ts",
+        "protected": true,
+        "chapter": "P038",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/marketplaces/meesho-workspace.component.ts",
+    "source_sha256": "72d665b018f4a77973ac1756539ca305834ea5cce4f4b838e0096cef5dddad87",
+    "template_sha256": "9ff8d2f60a411c2368684b6ad303604712db848cb4a2d315032a0036cc2f51a3",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 24,
+    "actions": 25,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P039",
+    "name": "Amazon workspace",
+    "routes": [
+      {
+        "route": "/marketplaces/amazon",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/amazon-workspace.component.ts",
+        "protected": true,
+        "chapter": "P039",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/marketplaces/listings/:id/amazon",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/amazon-workspace.component.ts",
+        "protected": true,
+        "chapter": "P039",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/marketplaces/amazon-workspace.component.ts",
+    "source_sha256": "6e0f7b95477e6464e855ee9ac96becd0afcd24755fdaece8ac07a4686c054880",
+    "template_sha256": "8bf61e53e3f38ab74ee954ee1d3b3cd04b4c945f066e30d4c813edf96b08ec11",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 22,
+    "actions": 33,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P040",
+    "name": "Marketplace accounts",
+    "routes": [
+      {
+        "route": "/marketplaces/accounts",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/marketplace-accounts.component.ts",
+        "protected": true,
+        "chapter": "P040",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/marketplaces/marketplace-accounts.component.ts",
+    "source_sha256": "3b69737c2563c542dcb940628e6c12b59f1852052fa940c23594bdb26d6a7b3e",
+    "template_sha256": "41d22e40cbb1b1f80a6e06e45e819910feb39cb6bb9e1668ab4578437174ee82",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 4,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P041",
+    "name": "Marketplace listings",
+    "routes": [
+      {
+        "route": "/marketplaces/listings",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/marketplace-listings.component.ts",
+        "protected": true,
+        "chapter": "P041",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Listings"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/marketplaces/marketplace-listings.component.ts",
+    "source_sha256": "ecb0f233a788408e7ab0aceeb2ff7147a7435cd7830e2847bd93c57f33679562",
+    "template_sha256": "b30849ab6322d4014ca8cf7b69176c50f5eaefd5cae926377c037aca58a5266e",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 0,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P042",
+    "name": "Opening stock",
+    "routes": [
+      {
+        "route": "/marketplaces/inventory/opening",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/opening-stock.component.ts",
+        "protected": true,
+        "chapter": "P042",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/marketplaces/opening-stock.component.ts",
+    "source_sha256": "47975f709c8c9b3b561269e40d39f355789cd338384a8e992a17757eae53771c",
+    "template_sha256": "eac6f9dd59de0b46ed1e6fc92f6a0bf8a7f48b249ab48f69190daab1d8aab819",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 9,
+    "actions": 10,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P043",
+    "name": "Unified inventory",
+    "routes": [
+      {
+        "route": "/marketplaces/inventory",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/unified-inventory.component.ts",
+        "protected": true,
+        "chapter": "P043",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Inventory"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/marketplaces/unified-inventory.component.ts",
+    "source_sha256": "9224cef19665788327e81bf058adf31e2c15d39856bf60b4c0a21adc68cc0f49",
+    "template_sha256": "a68190d3ae599a7533a58d92a2088a91a0cad80e05ef80e4e15eda85646a8388",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 6,
+    "actions": 8,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P044",
+    "name": "Unified orders",
+    "routes": [
+      {
+        "route": "/marketplaces/orders",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/unified-orders.component.ts",
+        "protected": true,
+        "chapter": "P044",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Orders"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/marketplaces/unified-orders.component.ts",
+    "source_sha256": "4b39ca8e0b076dbe763f71aff9b42c9353c3ea1b6b69d6e9582032380a92c32c",
+    "template_sha256": "d2c96a0372c4ee0df5ba031116075f1cc81ece7af9303e600669c24ef5b23f0d",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 2,
+    "actions": 7,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P045",
+    "name": "Marketplace settlements",
+    "routes": [
+      {
+        "route": "/marketplaces/settlements",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/marketplace-settlements.component.ts",
+        "protected": true,
+        "chapter": "P045",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/marketplaces/marketplace-settlements.component.ts",
+    "source_sha256": "2544fb8fe7d388ebe736933d5478310c2c1b3d5f93fa7e9c113ab0830a042848",
+    "template_sha256": "4c9a5c30d7fb8bae3a2b40b7de18a4c37849db43f5ac65f6fbc572583cff6c04",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 5,
+    "actions": 0,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P046",
+    "name": "Marketplace analytics",
+    "routes": [
+      {
+        "route": "/marketplaces/analytics",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/marketplace-analytics.component.ts",
+        "protected": true,
+        "chapter": "P046",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/marketplaces/marketplace-analytics.component.ts",
+    "source_sha256": "eb85b3d92711428ddec84199fb3014dcba2303565b3c291ca2a872d245dd01af",
+    "template_sha256": "176fda57780bbb8f024073a26f48b0e7d03eeca763d4125cbaeb2cd3c1580b9c",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 0,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P047",
+    "name": "Sales and profitability",
+    "routes": [
+      {
+        "route": "/marketplaces/financials",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/financial-workspace.component.ts",
+        "protected": true,
+        "chapter": "P047",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Financials"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/marketplaces/financial-workspace.component.ts",
+    "source_sha256": "43735411f45a0d44e2a364516d2ccc871ebff9dacd48a8dd2c9660e02e0a397b",
+    "template_sha256": "c164785245548b067f79242922c45ee15f5d4d59ac13c90f63d7aa603b8d982d",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 3,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P048",
+    "name": "Brands",
+    "routes": [
+      {
+        "route": "/brands",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/brands/brand-list.component.ts",
+        "protected": true,
+        "chapter": "P048",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/brands/brand-list.component.ts",
+    "source_sha256": "5ab41282fea88289d5fbc0166230b369c7a8256b803ea590a87d43b8a3aa8dd0",
+    "template_sha256": "d90c9cb787109628a1cd6787e0f23528c65366dc2dd1e62b8c55ed2d787fceeb",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 3,
+    "actions": 10,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P049",
+    "name": "Create or edit brand",
+    "routes": [
+      {
+        "route": "/brands/new",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/brands/brand-form.component.ts",
+        "protected": true,
+        "chapter": "P049",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/brands/:id/edit",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/brands/brand-form.component.ts",
+        "protected": true,
+        "chapter": "P049",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/brands/brand-form.component.ts",
+    "source_sha256": "19787d63e418a2031ba9dbcb29ac8fcff68c593f28c9c697b9d9c18fb6e3035a",
+    "template_sha256": "f2d4be431e034de7b43c4d56a947a406f96787227fa5f3b39da50eb091653f08",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 7,
+    "actions": 2,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P050",
+    "name": "Brand detail",
+    "routes": [
+      {
+        "route": "/brands/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/brands/brand-details.component.ts",
+        "protected": true,
+        "chapter": "P050",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/brands/brand-details.component.ts",
+    "source_sha256": "4e48ca2f92a2c1ca54eeb75c8452838c8717403d0425363a9f259593a878479b",
+    "template_sha256": "9011f2fb9f62d44a6dcf81ae9aa480103ca2adeb23d1d3c440422bb8f2dd4d6b",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P051",
+    "name": "Products",
+    "routes": [
+      {
+        "route": "/products",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/products/product-list.component.ts",
+        "protected": true,
+        "chapter": "P051",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Products"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/products/product-list.component.ts",
+    "source_sha256": "db3e8a7de33c287308547021c26f6dede4c640560fe18cb110d43b5962fbb013",
+    "template_sha256": "0f4652c0370d9193078dae0a46efd21868aea8765287fa305d207b003ae19088",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 9,
+    "actions": 12,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P052",
+    "name": "Catalog",
+    "routes": [
+      {
+        "route": "/catalog",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/catalog/catalog-workspace.component.ts",
+        "protected": true,
+        "chapter": "P052",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Catalog"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/catalog/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/catalog/catalog-workspace.component.ts",
+        "protected": true,
+        "chapter": "P052",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/catalog/catalog-workspace.component.ts",
+    "source_sha256": "0b61772ac8f7196cc8bcb5defb81454b90a5845027867af6c1baa79ee5271555",
+    "template_sha256": "1a4855023bc0cf8f85dcd48324ca2cd2b845f950513330633ddcbf9dae218580",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 21,
+    "actions": 31,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P053",
+    "name": "Create or edit product",
+    "routes": [
+      {
+        "route": "/products/new",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/products/product-form.component.ts",
+        "protected": true,
+        "chapter": "P053",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/products/:id/edit",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/products/product-form.component.ts",
+        "protected": true,
+        "chapter": "P053",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/products/product-form.component.ts",
+    "source_sha256": "926e1b8ad54b021d6bd27f6d98b617cd9c8e3deb254f4c56805c5f9715a0fa4d",
+    "template_sha256": "ad08db826158c4f8f05436a8c98692e2c6aebb9326b98c18f300118d4ff62c2f",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 21,
+    "actions": 3,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P054",
+    "name": "Product marketplace preparation",
+    "routes": [
+      {
+        "route": "/products/:id/channels",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/marketplaces/product-channel-view.component.ts",
+        "protected": true,
+        "chapter": "P054",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/marketplaces/product-channel-view.component.ts",
+    "source_sha256": "03489b1e001a87cbbb76b4d3501e0176aac98b598016ccd280cf96dcad3d83dd",
+    "template_sha256": "c292afe873a02e20e974bb6a53fab41fde0712d124cbf3aed47cc2d459bf424e",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 6,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P055",
+    "name": "Product image and video usage",
+    "routes": [
+      {
+        "route": "/products/:id/media",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/products/product-media.component.ts",
+        "protected": true,
+        "chapter": "P055",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/products/product-media.component.ts",
+    "source_sha256": "52b48188fb430a564defdb200b8bdec37ebb38f5014f34e015add43dc5227e04",
+    "template_sha256": "4f8c8bac59db6c8b7d1d3f3ebcb36f9567ed9fed4f4a296158edd60440f726f5",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 3,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P056",
+    "name": "Product detail",
+    "routes": [
+      {
+        "route": "/products/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/products/product-details.component.ts",
+        "protected": true,
+        "chapter": "P056",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/products/product-details.component.ts",
+    "source_sha256": "502e6a54efe850ea8f83c98b2de68b9a00e2e1364108e491d1f53441f99c3ec2",
+    "template_sha256": "54a8200df9abdbcdc7fb95bebb39d06d79fd78236ead1eda5fc62df3a456fa5d",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 10,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P057",
+    "name": "AI content home",
+    "routes": [
+      {
+        "route": "/ai",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-home.component.ts",
+        "protected": true,
+        "chapter": "P057",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ai/ai-home.component.ts",
+    "source_sha256": "92d66e046d21581300d375a5969070a9a0ccc2b8b0da953d622803a00f177849",
+    "template_sha256": "7057eed2949f7b3cb2a7ffcf5a3318d6ad8d6d6d48b11b8bfed3e1cbb2296840",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P058",
+    "name": "Generate product content",
+    "routes": [
+      {
+        "route": "/ai/generate",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-generate.component.ts",
+        "protected": true,
+        "chapter": "P058",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ai/ai-generate.component.ts",
+    "source_sha256": "d12c363a75dc449219108e03e99e066df037f0565d219422ed21d10f423bb3ef",
+    "template_sha256": "8ea75ed6a90a830f2d8d9057ea31f033a0cf08e378b0baa176496783dbf344a6",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 6,
+    "actions": 3,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P059",
+    "name": "Content studio",
+    "routes": [
+      {
+        "route": "/ai/studio",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-studio.component.ts",
+        "protected": true,
+        "chapter": "P059",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Content"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ai/ai-studio.component.ts",
+    "source_sha256": "f60047ffa359783179039045ab8eb8ce81b8fd7708c2cad6da4d2ac33d082433",
+    "template_sha256": "83cd02f42381232db0754873d212a16b09b02d07b1bf2aa25f438d158910d40d",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 2,
+    "actions": 18,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P060",
+    "name": "Image review",
+    "routes": [
+      {
+        "route": "/ai/images/assets/:outputId",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-image-review.component.ts",
+        "protected": true,
+        "chapter": "P060",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/ai/ai-image-review.component.ts",
+    "source_sha256": "c2cb71bf36d39c513b51911d6f6e6f9e839adf6911897e6f69a403df60b2f508",
+    "template_sha256": "0722cb15c0d551027d9f2068d080143a6b80116a7beb353fe2029701f9743259",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 8,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P061",
+    "name": "Bulk video studio",
+    "routes": [
+      {
+        "route": "/ai/video/bulk",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-video-bulk.component.ts",
+        "protected": true,
+        "chapter": "P061",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ai/ai-video-bulk.component.ts",
+    "source_sha256": "4afbfc57bd0e06b1492380ff0acb5a5caea104b0652f75f24c38b45e9c9242c7",
+    "template_sha256": "429a03cc199e375fdd7daa48c3f47002fc81e4f0e4b325e3c5d76724f2489e98",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 4,
+    "actions": 8,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P062",
+    "name": "Video studio",
+    "routes": [
+      {
+        "route": "/ai/video",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-video.component.ts",
+        "protected": true,
+        "chapter": "P062",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Videos"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ai/ai-video.component.ts",
+    "source_sha256": "190661b521d969542d1c505347c7624d153d9d4b8bc35733030ce1d429acfab6",
+    "template_sha256": "ba2f49528986a1bdf666a027ba97bb8f37bf406bacfae48a0ccb62a4fa9cfb9e",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 17,
+    "actions": 49,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P063",
+    "name": "Bulk image generation",
+    "routes": [
+      {
+        "route": "/ai/images/bulk",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-image-bulk.component.ts",
+        "protected": true,
+        "chapter": "P063",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ai/ai-image-bulk.component.ts",
+    "source_sha256": "664ff32f778f68e6baae7c54110dd8540266008f3e515a2d4182930de1e30717",
+    "template_sha256": "ec6dbc848f50d0903bb97f3e7f62fc8733dae3e469e11e03fdf29279c9d589f6",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 7,
+    "actions": 6,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P064",
+    "name": "Image studio",
+    "routes": [
+      {
+        "route": "/ai/images",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-image-studio.component.ts",
+        "protected": true,
+        "chapter": "P064",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Images"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ai/ai-image-studio.component.ts",
+    "source_sha256": "2ff149ba1fa93223dd14814d185e09617d4c97a941289cc8a356fb82d063516e",
+    "template_sha256": "da6fc9da56bf2409289a244c15c00167c7c05727753d9b9cbe9f521295a83c38",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 1,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P065",
+    "name": "SEO and content intelligence",
+    "routes": [
+      {
+        "route": "/ai/studio/seo",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-seo.component.ts",
+        "protected": true,
+        "chapter": "P065",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "SEO"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ai/ai-seo.component.ts",
+    "source_sha256": "d8dc2f2bfa6dac10a3314f9e30a982f91e3fa4a3ebf272db13348d40f331f2f8",
+    "template_sha256": "b11445b4f59f0846ac51cbd82f25f05f8acabf3cfc9f16156eb95c6eb31f49a3",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 9,
+    "actions": 23,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P066",
+    "name": "Bulk content generation",
+    "routes": [
+      {
+        "route": "/ai/studio/bulk",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-bulk.component.ts",
+        "protected": true,
+        "chapter": "P066",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ai/ai-bulk.component.ts",
+    "source_sha256": "ea50315af5242da361136f365be92fbc5b097b5194e05589bd47f747b09a9c7f",
+    "template_sha256": "b8e0f216192aff51143cfdf503732ee23b6d03484b2fef250619d5a284990c86",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 6,
+    "actions": 10,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P067",
+    "name": "Content review and comparison",
+    "routes": [
+      {
+        "route": "/ai/studio/artifacts/:id/compare",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-artifact.component.ts",
+        "protected": true,
+        "chapter": "P067",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      },
+      {
+        "route": "/ai/artifacts/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-artifact.component.ts",
+        "protected": true,
+        "chapter": "P067",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      },
+      {
+        "route": "/approvals/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-artifact.component.ts",
+        "protected": true,
+        "chapter": "P067",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/ai/ai-artifact.component.ts",
+    "source_sha256": "c6bdfa5cb6e412bf58e66b1b7c553c5f6e9a4e04a41547a5ccb76bc990442091",
+    "template_sha256": "91da28d541f4df9c359cd68e6e736e1bdd927d5b04cb34cdbc80016d94fdb54b",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 7,
+    "actions": 14,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P068",
+    "name": "Generation history",
+    "routes": [
+      {
+        "route": "/ai/history",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-history.component.ts",
+        "protected": true,
+        "chapter": "P068",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ai/ai-history.component.ts",
+    "source_sha256": "4f0b606d584cfee21c9294e0329b0431e9499b03b00e396a02ad406f4b60251c",
+    "template_sha256": "8d94292f15a23445354cf371c55153045697ad7774226e9fc85b3883d9289304",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 4,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P069",
+    "name": "Brand Voices",
+    "routes": [
+      {
+        "route": "/ai/brand-voices",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/brand-voice-workspace.component.ts",
+        "protected": true,
+        "chapter": "P069",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ai/brand-voice-workspace.component.ts",
+    "source_sha256": "32e10047f863bb3f8de92c8d1923707dc3bf1a6f7bc44312c874fd20783cd97a",
+    "template_sha256": "afc909e5c21f84d8c7b14f3d45a882b94d8344dfb9a87f6f554217d66b3c8b6b",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 8,
+    "actions": 6,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P070",
+    "name": "Generation Presets",
+    "routes": [
+      {
+        "route": "/ai/presets",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/preset-workspace.component.ts",
+        "protected": true,
+        "chapter": "P070",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ai/preset-workspace.component.ts",
+    "source_sha256": "47eedd1ac280c012b3deb5c4d4c7e4f73bcc3fd8772a548181fb54076ef4d75f",
+    "template_sha256": "72d00601e6a036812063874c85ebedece0af254605fd0bf814255d55a516b524",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 5,
+    "actions": 4,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P071",
+    "name": "AI usage",
+    "routes": [
+      {
+        "route": "/ai/usage",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-usage.component.ts",
+        "protected": true,
+        "chapter": "P071",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ai/ai-usage.component.ts",
+    "source_sha256": "280015037d466401da371dcb90814adec68493ee86872ce82cc998b66bfbb908",
+    "template_sha256": "7f0dd35ed46244a66c696d233b4aa7766a47cf0e323f450145f1ce61900fabc2",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 1,
+    "actions": 2,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P072",
+    "name": "AI provider settings",
+    "routes": [
+      {
+        "route": "/settings/ai/providers",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-provider-settings.component.ts",
+        "protected": true,
+        "chapter": "P072",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "AI Providers"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/settings/ai/providers/openai-compatible",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/ai/ai-provider-settings.component.ts",
+        "protected": true,
+        "chapter": "P072",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/ai/ai-provider-settings.component.ts",
+    "source_sha256": "bfb9ca5c1203bbe31f1040f87b14b4a936d12ae9544862572fe76c69226dba09",
+    "template_sha256": "e9c9345920d2cff25287f81cf67a58122ab3450caec9a2fc829df0496b0f49ef",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 8,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P073",
+    "name": "WordPress integration",
+    "routes": [
+      {
+        "route": "/settings/publishing/connectors/wordpress",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/wordpress-settings.component.ts",
+        "protected": true,
+        "chapter": "P073",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/wordpress-settings.component.ts",
+    "source_sha256": "2f8d8be6b0346c63c683bca933460056cf1d71d8e68733dfdeebc142e5ebfcfa",
+    "template_sha256": "d5081f1952f9222c926b67f21e61cc1269f215b8c604007c535b592cd1494f01",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 6,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P074",
+    "name": "Shopify integration",
+    "routes": [
+      {
+        "route": "/settings/publishing/connectors/shopify",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/shopify-settings.component.ts",
+        "protected": true,
+        "chapter": "P074",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/shopify-settings.component.ts",
+    "source_sha256": "8c8a2a066662f06d9caca63e06d0ee78677c66ed3a120caf75461617a0e054c5",
+    "template_sha256": "f621552ae430bbb7df670eba9f250b5cfebfbc71a5d4164f50063d8a2c6c7d73",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 10,
+    "actions": 6,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P075",
+    "name": "Media Library",
+    "routes": [
+      {
+        "route": "/media",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/media/media-list.component.ts",
+        "protected": true,
+        "chapter": "P075",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/media/media-list.component.ts",
+    "source_sha256": "5c0b9219c0617a71ff27ea2d967b29738479a05d3b7c2cb987324edcf2be21c2",
+    "template_sha256": "cdba05286640db0da9b28fa4f3f7b67f193e27c1cb7026d6821847d7310110af",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 4,
+    "actions": 6,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P076",
+    "name": "Upload image",
+    "routes": [
+      {
+        "route": "/media/upload",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/media/media-upload.component.ts",
+        "protected": true,
+        "chapter": "P076",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/media/media-upload.component.ts",
+    "source_sha256": "767deaf654717633c3e5cdbe66f6dfdc2747339104d8bf566076d61d55b0a033",
+    "template_sha256": "e7addacb1f7abf14a59c14126bba7225c6cc577aef30869e9cdf46b7667d26dd",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 1,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P077",
+    "name": "Media details",
+    "routes": [
+      {
+        "route": "/media/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/media/media-details.component.ts",
+        "protected": true,
+        "chapter": "P077",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/media/media-details.component.ts",
+    "source_sha256": "09341c84d548d4c206923bee41b2766d132143f0c5e802077a09532eea3c31cc",
+    "template_sha256": "6d02c7422fc8c1342fd3d8525ba3a60433407101edc5e5ebfd63b996f03dc49f",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 2,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P078",
+    "name": "Mock publishing",
+    "routes": [
+      {
+        "route": "/publishing",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/publishing-dashboard.component.ts",
+        "protected": true,
+        "chapter": "P078",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/publishing-dashboard.component.ts",
+    "source_sha256": "b028cc384985a4f70705351b482d234529f4b014f38debd25a10b4f5e364090c",
+    "template_sha256": "812d2d4609e8e82e07228d9c2e2b466c080bd161589967b9f67629acb652b7b5",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P079",
+    "name": "Publishing destinations",
+    "routes": [
+      {
+        "route": "/publishing/destinations",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/destination-list.component.ts",
+        "protected": true,
+        "chapter": "P079",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/destination-list.component.ts",
+    "source_sha256": "0d43decfe0b5a46b11090d93ebdf8b5b0a1b3e065823cc76f144978d0c034162",
+    "template_sha256": "63f708af0f10c8586352d607dd8581ed479e48ddec20432ee5504dcb50703252",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 4,
+    "actions": 8,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P080",
+    "name": "Create or edit destination",
+    "routes": [
+      {
+        "route": "/publishing/destinations/new",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/destination-form.component.ts",
+        "protected": true,
+        "chapter": "P080",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/publishing/destinations/:id/edit",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/destination-form.component.ts",
+        "protected": true,
+        "chapter": "P080",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/destination-form.component.ts",
+    "source_sha256": "e0292f769ba7f23cbcdd209a738fc0c549531abc457a145d9771c4b26ceb9d1e",
+    "template_sha256": "e77185152428b35a37c0249a8f05d91d63e350a937f7f8247205cfeb34c5e6d3",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 23,
+    "actions": 12,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P081",
+    "name": "Destination details",
+    "routes": [
+      {
+        "route": "/publishing/destinations/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/destination-details.component.ts",
+        "protected": true,
+        "chapter": "P081",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/destination-details.component.ts",
+    "source_sha256": "c0819e77f1a4182b83b38e9b8e152c2fa48d119633102b4bc34299600a7acfac",
+    "template_sha256": "26ffef8ee573dff4110c4eb7d4b1357d1c7965b8d752d69e5c2247b0aff86319",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 6,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P082",
+    "name": "Publish approved content",
+    "routes": [
+      {
+        "route": "/publishing/new",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/publish-new.component.ts",
+        "protected": true,
+        "chapter": "P082",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/publish-new.component.ts",
+    "source_sha256": "9e833f011be9917354563e1ddee72869c740742b24d05a514c588254a4f7dd85",
+    "template_sha256": "b1ae1c7e6ab5305be666912690569cfb0aaf7baf3bdf780d908d50d974a745b3",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 17,
+    "actions": 12,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P083",
+    "name": "Publishing execution history",
+    "routes": [
+      {
+        "route": "/publishing/executions",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/execution-list.component.ts",
+        "protected": true,
+        "chapter": "P083",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/execution-list.component.ts",
+    "source_sha256": "101519672b46d267f0de18ed370da323f0bc7e53cd8ae0e7e1f59e0c06689502",
+    "template_sha256": "2c118e653fa5b8e517c327f3d2339218f61008185956517c57581665a3ef2334",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 8,
+    "actions": 6,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P084",
+    "name": "Publishing execution detail",
+    "routes": [
+      {
+        "route": "/publishing/executions/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/execution-details.component.ts",
+        "protected": true,
+        "chapter": "P084",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/execution-details.component.ts",
+    "source_sha256": "73174717cdd8f036c120e6b5a0877fef1f30260941173fd02de5d7ac69521465",
+    "template_sha256": "0c779e770c91895a091d964dacbbaa4e6fdccdf683504c5ab5435e056f0d166c",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 1,
+    "actions": 14,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P085",
+    "name": "Schedules",
+    "routes": [
+      {
+        "route": "/publishing/schedules",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/schedules.component.ts",
+        "protected": true,
+        "chapter": "P085",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Schedules"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/publishing/schedules/new",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/schedules.component.ts",
+        "protected": true,
+        "chapter": "P085",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/schedules.component.ts",
+    "source_sha256": "bbcfaec3ee7a81f4e0a32dbf058f688183f2076535015af9725e4afc780bfe1b",
+    "template_sha256": "676df091a0c061ca61c3a524918a533e6432372243bddb819fe7de5d8659d681",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 13,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P086",
+    "name": "Schedule detail",
+    "routes": [
+      {
+        "route": "/publishing/schedules/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/schedule-details.component.ts",
+        "protected": true,
+        "chapter": "P086",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/schedule-details.component.ts",
+    "source_sha256": "323657309f13af4bf5cb8b51a75a5f2f46f93b052f1e60d5cf3b6d2caa2fcc87",
+    "template_sha256": "5b0c912928ef332eb8b21dfeedca508ed7d6ff79d8b23834c211ba2fa54b1fe6",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 1,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P087",
+    "name": "Jobs",
+    "routes": [
+      {
+        "route": "/publishing/jobs",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/jobs.component.ts",
+        "protected": true,
+        "chapter": "P087",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Jobs"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/jobs.component.ts",
+    "source_sha256": "693cd2f52697eb0758e216ca62d53b067865a8e0fe6c697abe025114f9295747",
+    "template_sha256": "81ace6a31ffb2945cf0f8eb3a879fbe919fcd74733d1cf7a6a8bd35df1312b6c",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 4,
+    "actions": 3,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P088",
+    "name": "Job timeline",
+    "routes": [
+      {
+        "route": "/publishing/jobs/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/job-details.component.ts",
+        "protected": true,
+        "chapter": "P088",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/job-details.component.ts",
+    "source_sha256": "ae88926c108d57ad364f55dd30a613d81187a538a9435821a6113e37c014a77b",
+    "template_sha256": "8e67b21328560d918c06f0aef6b11a5c61abe7944bd61bae2fa8370df86515d0",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 4,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P089",
+    "name": "Publishing workers",
+    "routes": [
+      {
+        "route": "/operations/workers",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/workers.component.ts",
+        "protected": true,
+        "chapter": "P089",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/workers.component.ts",
+    "source_sha256": "2f812552923c5ab7ae5d94c819593e4ee76920f4cd511ef25e6c3dfb8ad56e22",
+    "template_sha256": "09ec635c35e7be8679f7c9a72d0dcfa0fe930f20049dba68dd40c4c12db7d07b",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 1,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P090",
+    "name": "Worker detail",
+    "routes": [
+      {
+        "route": "/operations/workers/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/publishing/worker-details.component.ts",
+        "protected": true,
+        "chapter": "P090",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/publishing/worker-details.component.ts",
+    "source_sha256": "d1f10a62f44a7e6983faf2ead7e9089aac92d75bc89705a68b15c7936eaabf6f",
+    "template_sha256": "0aa64f18f937868f9582c51559070afcf92c8b39acd1a93491dc4cdb5de1805d",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 1,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P091",
+    "name": "Workflows",
+    "routes": [
+      {
+        "route": "/workflows",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/workflows/workflow-list.component.ts",
+        "protected": true,
+        "chapter": "P091",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Workflows"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/workflows/workflow-list.component.ts",
+    "source_sha256": "2c17b63c4e2c2a638038fd416032eea8e0ec97b5a99f3ae6152e20e345096777",
+    "template_sha256": "03c25c6236b84b70d490e3c9116f1790bd38a91f9202ff043d73285e2860f877",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 8,
+    "actions": 7,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P092",
+    "name": "Create Product Content Workflow",
+    "routes": [
+      {
+        "route": "/workflows/new",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/workflows/workflow-new.component.ts",
+        "protected": true,
+        "chapter": "P092",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/workflows/workflow-new.component.ts",
+    "source_sha256": "96efd1c41b35978c45280a7c8996c0637dd7329034a65cb908518511d98b6117",
+    "template_sha256": "915480e960a027ce6193e43445d19469c99b2f01a383a44fd47718ce0d9b7699",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 7,
+    "actions": 4,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P093",
+    "name": "Workflow detail",
+    "routes": [
+      {
+        "route": "/workflows/:id",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/workflows/workflow-details.component.ts",
+        "protected": true,
+        "chapter": "P093",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/workflows/workflow-details.component.ts",
+    "source_sha256": "0c3ffbb7a40915ba2fd186deb29bdc87dd91c7074cf4436a61917510c2cb41f4",
+    "template_sha256": "9bf7133365aa4352efcca5db74cb262dff506182b50e1e9e31e81b00b71cb80f",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 10,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P094",
+    "name": "Approvals",
+    "routes": [
+      {
+        "route": "/approvals",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/approvals.component.ts",
+        "protected": true,
+        "chapter": "P094",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Approvals"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/operations/approvals.component.ts",
+    "source_sha256": "670b14b8086dfb764a3f6b6efa690e256b540cfe36946787c03653ca5d456c81",
+    "template_sha256": "bcedf9e207256faa0ab183d4c3303ee79dee360deb86e222649ac5b715a47600",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 3,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P095",
+    "name": "Operations Control Center",
+    "routes": [
+      {
+        "route": "/operations",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/control-center.component.ts",
+        "protected": true,
+        "chapter": "P095",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Operations"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/operations/jobs",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/control-center.component.ts",
+        "protected": true,
+        "chapter": "P095",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/operations/providers",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/control-center.component.ts",
+        "protected": true,
+        "chapter": "P095",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/operations/storage",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/control-center.component.ts",
+        "protected": true,
+        "chapter": "P095",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/operations/security",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/control-center.component.ts",
+        "protected": true,
+        "chapter": "P095",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/operations/releases",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/control-center.component.ts",
+        "protected": true,
+        "chapter": "P095",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/operations/configuration",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/control-center.component.ts",
+        "protected": true,
+        "chapter": "P095",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/operations/control-center.component.ts",
+    "source_sha256": "caebb1999189157b7178833c74a65c0058dd88ef2af18be4c1ffb796e8a0c21f",
+    "template_sha256": "5521bf9f6e156d9792b46557c5d2fed65df9d4905acdc80e377345cae665afdb",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 18,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P096",
+    "name": "System Doctor and operational health",
+    "routes": [
+      {
+        "route": "/operations/health",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/health.component.ts",
+        "protected": true,
+        "chapter": "P096",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "System Doctor"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/operations/health.component.ts",
+    "source_sha256": "7b0ab8f0b1995143a26943c70468e6d233084e5afa03025666d1e5e7cf544d90",
+    "template_sha256": "bd745fa66b935ae1a6f72cb8c7af92e822e82c050c822779b30df0320873faa6",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 5,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P097",
+    "name": "Failure Recovery Center",
+    "routes": [
+      {
+        "route": "/operations/recovery",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/recovery.component.ts",
+        "protected": true,
+        "chapter": "P097",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Recovery"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/operations/recovery.component.ts",
+    "source_sha256": "389fa95b966646dd1e2107a561309e0972bc013192f601e6a56698a9808e97d8",
+    "template_sha256": "d520e24ce1c9aa686566fcc67b18a8009ef3097564d763a3edf56b0c5580393e",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 2,
+    "actions": 2,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P098",
+    "name": "Backups",
+    "routes": [
+      {
+        "route": "/operations/backups",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/backups.component.ts",
+        "protected": true,
+        "chapter": "P098",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/operations/backups.component.ts",
+    "source_sha256": "1eed1ffbbfd2ddc07c7bfafab255e69f792dc779747027b0473a6ce704ec0818",
+    "template_sha256": "b9674be78cc4b9b7add582d58de258d4bd57d1c994a4469b7786205838b09ff1",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 3,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P099",
+    "name": "Execution History",
+    "routes": [
+      {
+        "route": "/operations/audit",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/execution-history.component.ts",
+        "protected": true,
+        "chapter": "P099",
+        "verification": "Requires authentication or special context",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/execution-history",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/execution-history.component.ts",
+        "protected": true,
+        "chapter": "P099",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Execution History"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/operations/execution-history.component.ts",
+    "source_sha256": "fa2fff6b89a957d4d7dbfec02440fdd9a9eaae6e5de801ea4b08a8812e669ad3",
+    "template_sha256": "e0543d904736d2e488c4aeb3f31f3960459f2fc0b5a8dfd4fe433775e5a9e83d",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 7,
+    "actions": 6,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P100",
+    "name": "Provider integrations",
+    "routes": [
+      {
+        "route": "/settings/providers",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/provider-settings.component.ts",
+        "protected": true,
+        "chapter": "P100",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Provider Integrations"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/operations/provider-settings.component.ts",
+    "source_sha256": "78978814d5fc59b83fea0779611ef56f6e138f0f7b0a4de39c390af7b4c5c645",
+    "template_sha256": "f910a28ad6f78dfe5bc25b8a7c56a46248909fe35517dbf2d9ab604b984dd06b",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 0,
+    "actions": 1,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P101",
+    "name": "Settings",
+    "routes": [
+      {
+        "route": "/settings",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/settings.component.ts",
+        "protected": true,
+        "chapter": "P101",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Settings"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      },
+      {
+        "route": "/settings/:section",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/operations/settings.component.ts",
+        "protected": true,
+        "chapter": "P101",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      }
+    ],
+    "source": "apps/web/src/app/operations/settings.component.ts",
+    "source_sha256": "45287883137477e446dca4dafde3c4686edc242632dc1e24b25f16f2684c63c8",
+    "template_sha256": "9e01cd00bd7034b02cb0bf803c062809fe426e373c017e1054137fafa7bfe498",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 16,
+    "actions": 7,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P102",
+    "name": "Supplier Shortlisting",
+    "routes": [
+      {
+        "route": "/intelligence/supplier-shortlisting",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/supplier-shortlisting.component.ts",
+        "protected": true,
+        "chapter": "P102",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Shortlists"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/supplier-shortlisting.component.ts",
+    "source_sha256": "b7ca0ac2d7d1ba5bbdb6365c3f34c25721f11884f85c609a8535c396e906b602",
+    "template_sha256": "7e977a904c9281b523fcbb5e05a112261ea84d712a73c5a1f9c96823f87f2843",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 1,
+    "actions": 8,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P103",
+    "name": "Supplier portfolios and resilience",
+    "routes": [
+      {
+        "route": "/intelligence/supplier-portfolios/:portfolioId",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/supplier-portfolio-workspace.component.ts",
+        "protected": true,
+        "chapter": "P103",
+        "verification": "Dynamic route requiring a specific record",
+        "navigation": [],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "Requires legitimate owned persisted identifiers; no current authorized synthetic session."
+      },
+      {
+        "route": "/intelligence/supplier-portfolios",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/supplier-portfolio-workspace.component.ts",
+        "protected": true,
+        "chapter": "P103",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Portfolio & Resilience"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/supplier-portfolio-workspace.component.ts",
+    "source_sha256": "a85f69256582c5b45466c30cdf858f35a63d867b2f77ce73ae250e85c98e37a9",
+    "template_sha256": "d3d498be3ba8b5ee6db55bd85295830040b3e7a336848f846c4486b9286d0fc2",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 6,
+    "actions": 11,
+    "walkthrough_reviewed": false
+  },
+  {
+    "page_id": "P104",
+    "name": "Suppliers",
+    "routes": [
+      {
+        "route": "/intelligence/cross-marketplace",
+        "kind": "PAGE",
+        "redirect": null,
+        "component": "apps/web/src/app/intelligence/cross-marketplace-supplier.component.ts",
+        "protected": true,
+        "chapter": "P104",
+        "verification": "Requires authentication or special context",
+        "navigation": [
+          "Suppliers"
+        ],
+        "source_evidence": "apps/web/src/app/app.routes.ts",
+        "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+        "source_reviewed": true,
+        "browser_observed": false,
+        "test_execution": "NOT EXECUTED",
+        "reason": "authGuard declared; access and rendering not exercised."
+      }
+    ],
+    "source": "apps/web/src/app/intelligence/cross-marketplace-supplier.component.ts",
+    "source_sha256": "5af3166ec21f73a741c9411ff26f8d6c3feb9263ddd6cf91eb7cbd4ac30350b9",
+    "template_sha256": "0f8536cdb22021bc734a6e72c7b94300be0cf5f866a9b03bf9d59bdb64657116",
+    "verification": "Not verified",
+    "source_reviewed": true,
+    "current_ui_verified": false,
+    "fields": 1,
+    "actions": 20,
+    "walkthrough_reviewed": true
+  }
+]
