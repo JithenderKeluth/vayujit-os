@@ -32,6 +32,7 @@ describe('Catalog canonical economics presentation', () => {
         {
           provide: ActivatedRoute,
           useValue: {
+            fragment: of(null),
             paramMap: of(convertToParamMap({ id: 'product-a' })),
             snapshot: {
               paramMap: convertToParamMap({ id: 'product-a' }),

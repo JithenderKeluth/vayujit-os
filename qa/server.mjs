@@ -1,6 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { safeGoalGuidancePayload } from './persisted-goal-guidance-profile.mjs';
 import { wp7aPath, safeWp7aPayload } from './wp7a-safety.mjs';
 import { wp7a3Path, safeWp7a3Payload } from './wp7a3-safety.mjs';
 import { wp7a4Path, safeWp7a4Payload } from './wp7a4-safety.mjs';
@@ -26,7 +27,8 @@ export function proxyFailureDiagnostic(error) {
 }
 
 // Serve the actual production Angular build; proxy only to this run's API.
-export async function serve(port, apiPort, phase = '1', control = null) {
+export async function serve(port, apiPort, phase = '1', control = null, options = {}) {
+  if (phase === 'GOAL_GUIDANCE' && !/^[a-f0-9]{16}$/.test(options.goalToken || '')) throw Error('GOAL_PROXY_TOKEN_REQUIRED');
   const seventh = phase === 'WP7A7';
   const assessment = seventh && ['WP7B','WP7BR1'].includes(process.env.QA_WORK_PACKAGE);
   const sixth = seventh || phase === 'WP7A6';
@@ -37,7 +39,9 @@ export async function serve(port, apiPort, phase = '1', control = null) {
   if (extended) phase = 'WP7A';
   // WP6B reuses exactly WP6A's local-only preparation policy, not live execution.
   if (phase === 'WP6B') phase = 'WP6A';
-  const root = path.resolve('dist/apps/web/browser');
+  const root = path.resolve(options.root || 'dist/apps/web/browser');
+  if (options.root && (!['HANDOFF','GOAL_GUIDANCE'].includes(phase) || !root.startsWith(path.resolve('tmp') + path.sep)))
+    throw new Error('QA_STATIC_ROOT_DENIED');
   await fs.access(path.join(root, 'index.html'));
   const origin = `http://127.0.0.1:${port}`;
   const mime = {
@@ -88,6 +92,21 @@ export async function serve(port, apiPort, phase = '1', control = null) {
         url.pathname === '/__qa/witness' || url.pathname.startsWith('/__qa/wp7a/') || (extended && (url.pathname.startsWith('/__qa/wp7a2/') || (third && url.pathname.startsWith('/__qa/wp7a3/')))) || (fourth && url.pathname.startsWith('/__qa/wp7a4/')) || (sixth && url.pathname.startsWith('/__qa/wp7a6/')) || (seventh && url.pathname.startsWith('/__qa/wp7a7/'))
       ) {
         let buffered;
+        if (phase === 'GOAL_GUIDANCE' && req.method === 'POST') {
+          const chunks = [];
+          let length = 0;
+          for await (const chunk of req) {
+            length += chunk.length;
+            if (length > 100000) throw Error('QA_BODY_TOO_LARGE');
+            chunks.push(chunk);
+          }
+          buffered = Buffer.concat(chunks);
+          const payload = buffered.length ? JSON.parse(buffered.toString()) : {};
+          if (!safeGoalGuidancePayload(url.pathname, payload, options.goalToken)) {
+            res.writeHead(403).end();
+            return;
+          }
+        }
         if (
           ((assessment && wp7bPreviewPath(url.pathname,req.method)) || (seventh && wp7a7Path(url.pathname,req.method)) || (sixth && wp7a6Path(url.pathname,req.method)) || (fifth && wp7a5Path(url.pathname,req.method)) || (fourth && wp7a4Path(url.pathname,req.method)) || (third && wp7a3Path(url.pathname,req.method)) || (extended && wp7a2Path(url.pathname,req.method)) || (phase === 'WP7A' && (wp7aPath(url.pathname, req.method) || url.pathname.endsWith('/runs'))) || url.pathname === '/api/v1/intelligence/suppliers/research' ||
             /^\/api\/v1\/intelligence\/business-agent\/goals\/[a-f0-9-]+\/runs$/.test(

@@ -17,6 +17,8 @@ import { IntelligenceService } from './intelligence.service';
 import { SupplierJourneyNavComponent } from './supplier-journey-nav.component';
 import { ProductOpportunityService } from './product-opportunity.service';
 import { CrossMarketplaceService } from './cross-marketplace.service';
+import { legacyQuoteComparison, type LegacyQuoteComparison } from './legacy-quote-comparison';
+import { savedQuoteComparison, type SavedQuoteComparison } from './saved-quote-comparison';
 
 @Component({
   selector: 'app-sourcing-workspace',
@@ -123,7 +125,9 @@ import { CrossMarketplaceService } from './cross-marketplace.service';
           </article>
           <article>
             <span>Suppliers</span
-            ><strong>{{ supplierOptions().length ? 'AVAILABLE FOR REVIEW' : 'NEEDS REVIEW' }}</strong
+            ><strong>{{
+              supplierOptions().length ? 'AVAILABLE FOR REVIEW' : 'NEEDS REVIEW'
+            }}</strong
             ><small>{{ supplierOptions().length }} supplier(s) carried from research</small>
           </article>
           <article>
@@ -221,6 +225,16 @@ import { CrossMarketplaceService } from './cross-marketplace.service';
               min="1"
               [(ngModel)]="requirement.payload.target_quantity"
           /></label>
+          <label
+            >Requested quantity unit
+            <select name="target-unit" [(ngModel)]="requirement.payload.target_unit">
+              <option value="">UNKNOWN — select explicitly</option>
+              <option value="PIECE">Piece</option>
+              <option value="KG">Kilogram</option>
+              <option value="LITRE">Litre</option>
+              <option value="METRE">Metre</option>
+            </select>
+          </label>
           <label
             >Target market <input name="market" [(ngModel)]="requirement.payload.target_market"
           /></label>
@@ -372,22 +386,152 @@ import { CrossMarketplaceService } from './cross-marketplace.service';
             <input
               name="quote-price"
               required
-              type="number"
-              min="0"
-              step="0.00000001"
+              type="text"
+              inputmode="decimal"
+              pattern="[0-9]+([.][0-9]{1,4})?"
               [(ngModel)]="quote.unit_price" /></label
           ><label
             >MOQ
             <small class="field-help">Unknown until supplied by the seller</small>
             <input name="quote-moq" required type="number" min="1" [(ngModel)]="quote.moq" /></label
           ><label
-            >Quote valid until (optional ISO timestamp)
+            >Quote valid until (optional ISO timestamp; include Z or a timezone offset)
             <input
               name="quote-valid-until"
               [(ngModel)]="quoteValidUntil"
               placeholder="Leave blank if unknown"
-            /> </label
-          ><button
+            />
+          </label>
+          <label
+            ><input name="explicit-terms" type="checkbox" [(ngModel)]="explicitTerms" /> Record
+            explicit commercial terms (optional; seller-entered, unverified)</label
+          >
+          @if (explicitTerms) {
+            <fieldset class="form-grid">
+              <legend>Recorded merchandise price basis — not landed cost</legend>
+              <p>
+                Use the original supplier quote. Only identical units with pack size 1 and matching
+                currencies/delivery terms can be ordered by price. No pack conversion or FX occurs.
+              </p>
+              <label
+                >Quoted unit
+                <select name="terms-unit" [(ngModel)]="commercialTerms.unit">
+                  <option value="">UNKNOWN</option>
+                  <option value="PIECE">Piece</option>
+                  <option value="KG">Kilogram</option>
+                  <option value="LITRE">Litre</option>
+                  <option value="METRE">Metre</option>
+                  <option value="PACK">Pack (conversion unsupported)</option>
+                </select></label
+              >
+              <label
+                >Quoted pack / identity size (1 for a single declared unit)
+                <input
+                  name="terms-pack"
+                  type="number"
+                  min="1"
+                  step="1"
+                  [(ngModel)]="commercialTerms.pack_size"
+              /></label>
+              <label
+                >Pricing
+                <select name="terms-pricing" [(ngModel)]="commercialTerms.pricing">
+                  <option value="FLAT">Flat recorded price</option>
+                  <option value="TIERS">Inclusive quantity tiers</option>
+                </select></label
+              >
+              @if (commercialTerms.pricing === 'TIERS') {
+                <p>
+                  Enter thresholds in increasing order, in the quoted unit. The greatest threshold
+                  at or below the requested quantity applies; below the first tier is ineligible.
+                </p>
+                @for (tier of quoteTiers; track $index) {
+                  <label
+                    >Tier {{ $index + 1 }} minimum quantity
+                    <input
+                      [name]="'tier-quantity-' + $index"
+                      [attr.name]="'tier-quantity-' + $index"
+                      type="number"
+                      min="1"
+                      step="1"
+                      [(ngModel)]="tier.quantity"
+                      required
+                  /></label>
+                  <label
+                    >Tier {{ $index + 1 }} original price in {{ quote.currency }} per quoted unit
+                    <input
+                      [name]="'tier-amount-' + $index"
+                      [attr.name]="'tier-amount-' + $index"
+                      type="text"
+                      inputmode="decimal"
+                      pattern="[0-9]+([.][0-9]{1,4})?"
+                      [(ngModel)]="tier.amount"
+                      required
+                  /></label>
+                }
+                <button
+                  type="button"
+                  (click)="quoteTiers.push({ quantity: null, amount: '' })"
+                  [disabled]="quoteTiers.length >= 50"
+                >
+                  Add quantity tier
+                </button>
+                <button
+                  type="button"
+                  (click)="quoteTiers.pop()"
+                  [disabled]="quoteTiers.length <= 1"
+                >
+                  Remove last tier
+                </button>
+              }
+              <label
+                >Freight in recorded price
+                <select name="terms-freight" [(ngModel)]="commercialTerms.freight">
+                  <option value="UNKNOWN">UNKNOWN</option>
+                  <option value="INCLUDED">Included as quoted</option>
+                  <option value="EXCLUDED">Excluded — not zero or free</option>
+                </select></label
+              >
+              <label
+                >Quoted incoterm
+                <select name="terms-incoterm" [(ngModel)]="commercialTerms.incoterm">
+                  <option value="">UNKNOWN</option>
+                  @for (term of incoterms; track term) {
+                    <option [value]="term">{{ term }}</option>
+                  }
+                </select></label
+              >
+              <label
+                >Exact quoted delivery / pickup basis
+                <input
+                  name="terms-delivery"
+                  maxlength="240"
+                  [(ngModel)]="commercialTerms.delivery_basis"
+                  placeholder="Location and scope as stated in the quote"
+              /></label>
+              <label
+                >Lead time in days (UNKNOWN if blank)
+                <input
+                  name="terms-lead"
+                  type="number"
+                  min="0"
+                  max="3650"
+                  step="1"
+                  [(ngModel)]="commercialTerms.lead_time_days"
+              /></label>
+              <label
+                >Original quote / evidence reference
+                <textarea
+                  name="terms-source"
+                  required
+                  minlength="3"
+                  maxlength="2000"
+                  [(ngModel)]="commercialTerms.source_note"
+                ></textarea>
+              </label>
+            </fieldset>
+          }
+          <button
             type="submit"
             [disabled]="busy() || !quote.supplier_id || !(quote.rfq_id || rfqId())"
           >
@@ -529,6 +673,306 @@ import { CrossMarketplaceService } from './cross-marketplace.service';
           Compare suppliers and scenarios on cost, MOQ, lead time, evidence completeness, risk, and
           important unknowns. The workspace never picks a winner automatically.
         </p>
+        <p>
+          A shared currency does not establish comparable quantity, tier, unit, pack, delivery or
+          freight terms. Older quotes without those authoritative links remain UNKNOWN; no cheapest
+          or best offer is designated here.
+        </p>
+        <button
+          type="button"
+          (click)="reviewComparability()"
+          [disabled]="!rfqId() || comparisonLoading() || savedComparisonBusy() || !!scopeError()"
+        >
+          Review quote comparability
+        </button>
+        @if (!rfqId()) {
+          <p>Select the exact saved local pricing draft above before reviewing its quotes.</p>
+        }
+        @if (comparisonLoading()) {
+          <p role="status">Loading the selected pricing draft's comparison…</p>
+        }
+        @if (comparisonError()) {
+          <p role="alert">{{ comparisonError() }}</p>
+        }
+        @if (comparison(); as result) {
+          <section class="panel" aria-label="Quote comparability result">
+            <h3>Legacy field-only gate: {{ result.status }}</h3>
+            @if (result.recorded_price_comparison; as scoped) {
+              <p>
+                Explicit recorded-price assessment: {{ scoped.status }}. Legacy diagnostics below
+                apply only to unstructured fields; the separate scoped calculation follows them.
+                Neither result is supplier approval or landed-cost readiness.
+              </p>
+            }
+            <p>
+              Requested quantity: {{ result.requested_quantity.value ?? 'UNKNOWN' }} · Requirement
+              version {{ result.requested_quantity.requirement_version }}
+            </p>
+            <ul>
+              @for (reason of result.reasons; track $index) {
+                <li>{{ reason }}</li>
+              }
+            </ul>
+            @for (row of result.rows; track row.quote_id) {
+              <article>
+                <h4>{{ row.quote_reference }} · v{{ row.version }} · {{ row.eligibility }}</h4>
+                <p>
+                  {{ supplierLabel(row.supplier_id) }} · Original quoted price:
+                  {{ row.original.unit_price ?? 'UNKNOWN' }}
+                  {{ row.original.currency ?? 'UNKNOWN' }}
+                </p>
+                <ul>
+                  @for (dimension of row.dimensions; track dimension.key) {
+                    <li>
+                      <strong>{{ dimension.label }} — {{ dimension.state }}:</strong>
+                      {{ dimension.reason }}
+                    </li>
+                  }
+                </ul>
+                <details>
+                  <summary>Original recorded quote and evidence (unverified)</summary>
+                  <pre
+                    tabindex="0"
+                    role="region"
+                    [attr.aria-label]="'Original record for ' + row.quote_reference"
+                    >{{ row.original | json }}</pre
+                  >
+                </details>
+              </article>
+            }
+            <p>
+              Legacy gate above: No normalized price or conversion was calculated. Original terms
+              and evidence remain in the quote records. A HUMAN choice does not establish
+              equivalence or authorize a purchase.
+            </p>
+            @if (result.recorded_price_comparison; as recorded) {
+              <section aria-label="Explicit recorded price normalization">
+                <h3>Explicit recorded price basis: {{ recorded.status }}</h3>
+                <p>
+                  Separate from the legacy gate above. This is recorded merchandise price, not
+                  landed cost, profitability or best supplier. Excluded freight remains unknown in
+                  total economics.
+                </p>
+                <ul>
+                  @for (reason of recorded.reasons; track $index) {
+                    <li>{{ reason }}</li>
+                  }
+                </ul>
+                @for (row of recorded.rows; track row.quote_id) {
+                  <article>
+                    <h4>Quote {{ row.quote_id }}</h4>
+                    <ul>
+                      @for (reason of row.reasons; track $index) {
+                        <li>{{ reason }}</li>
+                      }
+                    </ul>
+                    @if (row.normalized; as n) {
+                      <p>
+                        Identity-normalized recorded unit price: {{ n.unit_price }}
+                        {{ n.currency }} / {{ n.quantity_unit }}. Requested quantity merchandise
+                        total: {{ n.requested_quantity_total }} {{ n.currency }}.
+                      </p>
+                      <p>
+                        Basis: {{ n.conversion_basis }}; factor {{ n.conversion_factor }}. Freight
+                        {{ n.freight }}; {{ n.incoterm }}; {{ n.delivery_basis }}. Lead time
+                        {{ n.lead_time_days }} days. Calculation {{ n.calculation_version }}.
+                      </p>
+                    }
+                  </article>
+                }
+                @if (recorded.ranking_eligible) {
+                  <h4>Recorded unit-price order (ties share a rank; advisory only)</h4>
+                  <ol>
+                    @for (rank of recorded.ranking; track rank.quote_id) {
+                      <li>Price rank {{ rank.rank }} — quote {{ rank.quote_id }}</li>
+                    }
+                  </ol>
+                }
+                <p>{{ recorded.human_limit }}</p>
+              </section>
+            }
+            <a routerLink="/intelligence/sourcing-economics" [queryParams]="economicsQuery()"
+              >Review authoritative Economics inputs</a
+            >
+          </section>
+        }
+        <section aria-label="Saved comparison history">
+          <h3>Save and reopen comparison evidence</h3>
+          <p>
+            Saving records the evaluated inputs and advisory result, including blocked or empty
+            sets. It is not HUMAN selection, landed-cost readiness, provider authorization or
+            publishing. Recompute creates a new record; it never replaces history.
+          </p>
+          <button type="button" (click)="saveCurrentComparison()" [disabled]="!canSaveComparison()">
+            Save reviewed comparison
+          </button>
+          @if (!comparison()?.evaluation_fingerprint) {
+            <p>
+              Review the exact current pricing draft before saving. A missing API fingerprint cannot
+              support a durable save.
+            </p>
+          }
+          @if (recomputeParent()) {
+            <p role="status">
+              Fresh preview prepared for recomputation of {{ recomputeParent() }}. Review it, then
+              explicitly save a new snapshot.
+            </p>
+          }
+          <button
+            type="button"
+            (click)="loadComparisonHistory()"
+            [disabled]="!rfqId() || savedComparisonBusy()"
+          >
+            Load saved comparison history
+          </button>
+          <label
+            >Saved comparison ID (or choose a listed version)<input
+              name="saved-comparison-id"
+              [(ngModel)]="savedComparisonId"
+              maxlength="36"
+          /></label>
+          <button
+            type="button"
+            (click)="openSavedComparison(savedComparisonId)"
+            [disabled]="!savedComparisonId.trim() || savedComparisonBusy()"
+          >
+            Open saved comparison
+          </button>
+          @if (savedComparisonBusy()) {
+            <p role="status">Loading or saving comparison evidence…</p>
+          }
+          @if (savedComparisonError()) {
+            <p role="alert">{{ savedComparisonError() }}</p>
+          }
+          <ul>
+            @for (item of comparisonHistory(); track item.id) {
+              <li>
+                Version {{ item.version }} · {{ item.evaluated_at }}
+                <button
+                  type="button"
+                  (click)="openSavedComparison(item.id)"
+                  [disabled]="savedComparisonBusy()"
+                >
+                  Open saved version {{ item.version }}
+                </button>
+              </li>
+            }
+          </ul>
+          @if (comparisonHistoryLoaded() && !comparisonHistory().length) {
+            <p>No saved comparison exists for this exact pricing draft.</p>
+          }
+          @if (savedComparison(); as saved) {
+            <section aria-label="Frozen saved comparison">
+              <h3>Saved comparison v{{ saved.version }} — {{ saved.freshness.status }}</h3>
+              <p>
+                Freshness is checked when this snapshot is read, not continuously. Refresh it before
+                relying on current dependencies.
+              </p>
+              <p>
+                Snapshot {{ saved.id }}. Product {{ saved.product_id }}. Pricing draft
+                {{ saved.rfq_id }} v{{ saved.payload.rfq.version }}. Evaluated
+                {{ saved.evaluated_at }}. Original result remains frozen even when dependencies
+                change.
+              </p>
+              <ul>
+                @for (reason of saved.freshness.reasons; track $index) {
+                  <li>{{ reason }}</li>
+                }
+              </ul>
+              <button
+                type="button"
+                (click)="openSavedComparison(saved.id)"
+                [disabled]="savedComparisonBusy()"
+              >
+                Refresh saved comparison freshness
+              </button>
+              <button
+                type="button"
+                (click)="recomputeSavedComparison()"
+                [disabled]="
+                  savedComparisonBusy() ||
+                  !!scopeError() ||
+                  saved.rfq_id !== rfqId() ||
+                  saved.product_id !== requirement.product_id
+                "
+              >
+                Recompute as a new comparison
+              </button>
+              <p>
+                Requested quantity
+                {{ saved.payload.projection.requested_quantity.value ?? 'UNKNOWN' }}
+                {{
+                  saved.payload.projection.recorded_price_comparison?.requested_unit ?? 'UNKNOWN'
+                }}; pinned requirement v{{
+                  saved.payload.projection.requested_quantity.requirement_version
+                }}.
+              </p>
+              <p>Frozen legacy decision: {{ saved.payload.projection.status }}.</p>
+              <ul>
+                @for (reason of saved.payload.projection.reasons; track $index) {
+                  <li>{{ reason }}</li>
+                }
+              </ul>
+              <details>
+                <summary>Frozen dependency lineage and source versions</summary>
+                <p>
+                  Original version snapshots and any missing legacy-version gaps are retained here,
+                  without inventing replacement evidence.
+                </p>
+                <pre tabindex="0" role="region" aria-label="Frozen comparison dependency lineage">{{
+                  saved.payload | json
+                }}</pre>
+              </details>
+              @for (row of saved.payload.projection.rows; track row.quote_id) {
+                <details>
+                  <summary>Frozen quote {{ row.quote_reference }} v{{ row.version }}</summary>
+                  <p>
+                    Quote {{ row.quote_id }}; original {{ row.original.unit_price ?? 'UNKNOWN' }}
+                    {{ row.original.currency ?? 'UNKNOWN' }}.
+                  </p>
+                  <pre
+                    tabindex="0"
+                    role="region"
+                    [attr.aria-label]="'Frozen original evidence for ' + row.quote_reference"
+                    >{{ row.original | json }}</pre
+                  >
+                </details>
+              }
+              @if (saved.payload.projection.recorded_price_comparison; as result) {
+                <p>
+                  Frozen recorded-price decision: {{ result.status }}. Calculation
+                  {{ result.version }}. Unsupported FX/pack conversions remain blocked.
+                </p>
+                <ul>
+                  @for (reason of result.reasons; track $index) {
+                    <li>{{ reason }}</li>
+                  }
+                </ul>
+                @for (row of result.rows; track row.quote_id) {
+                  <p>
+                    Quote {{ row.quote_id }}:
+                    @if (row.normalized; as n) {
+                      {{ n.unit_price }} {{ n.currency }} / {{ n.quantity_unit }}; total
+                      {{ n.requested_quantity_total }}; {{ n.conversion_basis }} factor
+                      {{ n.conversion_factor }}.
+                    }
+                  </p>
+                  <ul>
+                    @for (reason of row.reasons; track $index) {
+                      <li>{{ reason }}</li>
+                    }
+                  </ul>
+                }
+                <ol>
+                  @for (rank of result.ranking; track rank.quote_id) {
+                    <li>Saved advisory price rank {{ rank.rank }} — {{ rank.quote_id }}</li>
+                  }
+                </ol>
+                <p>{{ result.human_limit }}</p>
+              }
+            </section>
+          }
+        </section>
         <div class="comparison-callout">
           <strong>{{
             quotes().length
@@ -587,6 +1031,11 @@ import { CrossMarketplaceService } from './cross-marketplace.service';
         <p>
           Proceed means launch preparation only. It never creates a purchase order, receipt,
           payment, listing, or supplier message.
+        </p>
+        <p>
+          HUMAN selection does not make incomplete or incompatible quotes comparable. Review the
+          exact quote version and record an evidenced cost basis in Economics; no cheapest/best
+          designation or automatic quote-to-cost import is performed.
         </p>
         @if (!lastScenario()) {
           <app-blocked-state
@@ -762,6 +1211,20 @@ import { CrossMarketplaceService } from './cross-marketplace.service';
       .phase-tabs a {
         font-weight: 700;
       }
+      #quotes {
+        --vj-focus: var(--vj-color-brand-strong);
+      }
+      #comparison {
+        --vj-focus: var(--vj-color-brand-strong);
+        overflow-wrap: anywhere;
+      }
+      #comparison article strong {
+        font-size: inherit;
+      }
+      #comparison h3,
+      #comparison h4 {
+        overflow-wrap: anywhere;
+      }
       .workflow-step {
         scroll-margin-top: 1rem;
       }
@@ -910,6 +1373,22 @@ export class SourcingWorkspaceComponent {
   private readonly suppliers = inject(CrossMarketplaceService);
   private readonly destroyRef = inject(DestroyRef);
   private scopeEpoch = 0;
+  private comparisonEpoch = 0;
+  readonly comparison = signal<LegacyQuoteComparison | null>(null);
+  readonly comparisonError = signal('');
+  readonly comparisonLoading = signal(false);
+  readonly savedComparison = signal<SavedQuoteComparison | null>(null);
+  readonly savedComparisonBusy = signal(false);
+  readonly savedComparisonError = signal('');
+  readonly comparisonHistory = signal<Array<{ id: string; version: number; evaluated_at: string }>>(
+    [],
+  );
+  readonly comparisonHistoryLoaded = signal(false);
+  readonly recomputeParent = signal<string | null>(null);
+  savedComparisonId = '';
+  private savedEpoch = 0;
+  private comparisonSaveKey = '';
+  private readonly economicsSupplierId = signal<string | null>(null);
   private routeScope = '';
   readonly scopeError = signal('');
   readonly savedRFQs = signal<Record<string, unknown>[]>([]);
@@ -941,7 +1420,13 @@ export class SourcingWorkspaceComponent {
   readonly requirement = {
     product_id: '',
     opportunity_id: '',
-    payload: { category: '', target_quantity: 1, target_market: '', maximum_moq: null },
+    payload: {
+      category: '',
+      target_quantity: 1,
+      target_unit: '',
+      target_market: '',
+      maximum_moq: null,
+    },
   };
   readonly rfq = { requirement_id: '', supplier_ids_text: '', title: 'Local sourcing request' };
   readonly quote = {
@@ -949,10 +1434,23 @@ export class SourcingWorkspaceComponent {
     supplier_id: '',
     quote_reference: '',
     currency: 'INR',
-    unit_price: null as number | null,
+    unit_price: null as string | number | null,
     moq: null as number | null,
   };
   quoteValidUntil = '';
+  explicitTerms = false;
+  readonly incoterms = ['EXW', 'FCA', 'FOB', 'CFR', 'CIF', 'DAP', 'DDP'];
+  readonly commercialTerms = {
+    unit: '',
+    pack_size: null as number | null,
+    pricing: 'FLAT',
+    freight: 'UNKNOWN',
+    incoterm: '',
+    delivery_basis: '',
+    lead_time_days: null as number | null,
+    source_note: '',
+  };
+  readonly quoteTiers = [{ quantity: null as number | null, amount: '' }];
   readonly sample = { rfq_id: '', supplier_id: '', quantity: 1 };
   readonly scenario = {
     requirement_id: '',
@@ -971,14 +1469,22 @@ export class SourcingWorkspaceComponent {
         .split(',')
         .filter(Boolean);
       const key = `${id || ''}:${supplierIds.join(',')}`;
-      if (key === this.routeScope) return;
+      if (key === this.routeScope) {
+        const selectedRFQ = params.get('rfq_id') || '';
+        if (selectedRFQ !== this.rfqId() && this.savedRFQs().length) {
+          void this.selectRFQ(selectedRFQ);
+        }
+        return;
+      }
       this.routeScope = key;
       const epoch = ++this.scopeEpoch;
+      this.resetComparability();
       this.busy.set(false);
       this.error.set('');
       this.requirementKey = `requirement-${crypto.randomUUID()}`;
       this.rfqKey = `rfq-${crypto.randomUUID()}`;
       this.selectedContext.set(null);
+      this.economicsSupplierId.set(null);
       this.supplierOptions.set([]);
       this.scopeError.set('');
       this.requirements.set([]);
@@ -1040,6 +1546,7 @@ export class SourcingWorkspaceComponent {
         throw new Error('SUPPLIER_CONTEXT_MISMATCH');
       const details = await Promise.all(supplierIds.map((sid) => this.suppliers.detail(sid)));
       if (epoch !== this.scopeEpoch) return;
+      this.economicsSupplierId.set(supplierIds.length === 1 ? supplierIds[0] : null);
       this.supplierOptions.set(
         details.flatMap((supplier) =>
           supplier.identity.supplier_ids.map((sourceId, index) => ({
@@ -1086,6 +1593,7 @@ export class SourcingWorkspaceComponent {
           product: context.product,
           marketplace: context.marketplace,
           market: context.market,
+          ...(this.economicsSupplierId() ? { supplier_id: this.economicsSupplierId()! } : {}),
         }
       : {};
   }
@@ -1180,6 +1688,7 @@ export class SourcingWorkspaceComponent {
   }
   async createQuote(): Promise<void> {
     const epoch = this.scopeEpoch;
+    const selectedRFQ = this.rfqId();
     if (this.quote.unit_price === null || this.quote.moq === null) {
       this.error.set('Enter a supplier unit price and MOQ before recording a quote.');
       return;
@@ -1198,10 +1707,32 @@ export class SourcingWorkspaceComponent {
         ...this.quote,
         currency: this.quote.currency.trim().toUpperCase(),
         valid_until: this.quoteValidUntil.trim() || null,
+        ...(this.explicitTerms
+          ? {
+              commercial_terms: {
+                ...this.commercialTerms,
+                unit: this.commercialTerms.unit || null,
+                incoterm: this.commercialTerms.incoterm || null,
+                delivery_basis: this.commercialTerms.delivery_basis || null,
+                price_tiers:
+                  this.commercialTerms.pricing === 'TIERS'
+                    ? this.quoteTiers.map((t) => ({ ...t }))
+                    : [],
+              },
+              expected_previous_version: Math.max(
+                0,
+                ...this.quotes()
+                  .filter((r) => r['supplier_id'] === this.quote.supplier_id)
+                  .map((r) => Number(r['version']) || 0),
+              ),
+            }
+          : {}),
       };
       const digest = await crypto.subtle.digest(
         'SHA-256',
-        new TextEncoder().encode(JSON.stringify(request)),
+        new TextEncoder().encode(
+          JSON.stringify({ ...request, expected_previous_version: undefined }),
+        ),
       );
       const replayKey =
         'seller-quote-' +
@@ -1213,7 +1744,21 @@ export class SourcingWorkspaceComponent {
         payload: { input_method: 'SELLER_ENTERED', verification: 'UNVERIFIED' },
         evidence_refs: [],
       });
-      if (epoch !== this.scopeEpoch) return;
+      if (epoch !== this.scopeEpoch || selectedRFQ !== this.rfqId()) return;
+      this.comparisonEpoch++;
+      this.comparison.set(null);
+      this.comparisonLoading.set(false);
+      const saved = this.savedComparison();
+      if (saved)
+        this.savedComparison.set({
+          ...saved,
+          freshness: {
+            status: 'UNKNOWN',
+            reasons: [
+              'Quotes changed locally. Refresh this saved snapshot to check its dependencies; its result is unchanged.',
+            ],
+          },
+        });
       await this.refreshQuotes();
     });
   }
@@ -1243,6 +1788,7 @@ export class SourcingWorkspaceComponent {
     );
   }
   async selectRFQ(id: string): Promise<void> {
+    this.resetComparability();
     if (id && !this.savedRFQs().some((row) => row['id'] === id)) {
       this.scopeError.set(
         'This pricing draft does not belong to the current product. No alternative was selected.',
@@ -1259,6 +1805,205 @@ export class SourcingWorkspaceComponent {
       replaceUrl: true,
     });
     await this.refreshQuotes();
+  }
+  private resetComparability(): void {
+    ++this.comparisonEpoch;
+    this.comparison.set(null);
+    this.comparisonError.set('');
+    this.comparisonLoading.set(false);
+    ++this.savedEpoch;
+    this.savedComparison.set(null);
+    this.comparisonHistory.set([]);
+    this.comparisonHistoryLoaded.set(false);
+    this.savedComparisonBusy.set(false);
+    this.savedComparisonError.set('');
+    this.recomputeParent.set(null);
+    this.savedComparisonId = '';
+    this.comparisonSaveKey = '';
+  }
+  async reviewComparability(): Promise<void> {
+    const id = this.rfqId();
+    if (
+      this.comparisonLoading() ||
+      this.savedComparisonBusy() ||
+      this.scopeError() ||
+      !id ||
+      !this.savedRFQs().some((row) => row['id'] === id)
+    )
+      return;
+    const epoch = ++this.comparisonEpoch;
+    this.comparisonLoading.set(true);
+    this.comparisonError.set('');
+    this.comparison.set(null);
+    try {
+      const result = legacyQuoteComparison(await this.service.compareSourcingQuotes(id), id);
+      if (epoch !== this.comparisonEpoch || id !== this.rfqId()) return;
+      if (!result) throw new Error('COMPARISON_CONTRACT_UNAVAILABLE');
+      this.comparison.set(result);
+      this.comparisonSaveKey = `saved-comparison-${crypto.randomUUID()}`;
+      this.recomputeParent.set(null);
+    } catch (error) {
+      if (epoch !== this.comparisonEpoch || id !== this.rfqId()) return;
+      this.comparisonError.set(
+        error instanceof HttpErrorResponse && error.status === 404
+          ? 'This pricing draft is unavailable in the current owner context. No alternative quote was substituted.'
+          : 'Quote comparability could not be established safely. Refresh this product and its exact saved draft, then retry. An older currency-only response is not evidence of comparability.',
+      );
+    } finally {
+      if (epoch === this.comparisonEpoch) this.comparisonLoading.set(false);
+    }
+  }
+  canSaveComparison(): boolean {
+    const version = this.savedRFQs().find((r) => r['id'] === this.rfqId())?.['version'];
+    return (
+      !!this.comparison()?.evaluation_fingerprint &&
+      !!this.requirement.product_id &&
+      !!this.rfqId() &&
+      Number.isInteger(version) &&
+      Number(version) > 0 &&
+      !this.scopeError() &&
+      !this.comparisonLoading() &&
+      !this.savedComparisonBusy() &&
+      !this.busy()
+    );
+  }
+  async saveCurrentComparison(): Promise<void> {
+    if (!this.canSaveComparison()) return;
+    const epoch = this.savedEpoch,
+      id = this.rfqId(),
+      product = this.requirement.product_id;
+    const fingerprint = this.comparison()!.evaluation_fingerprint!;
+    const request = {
+      product_id: product,
+      expected_rfq_version: this.savedRFQs().find((r) => r['id'] === id)!['version'],
+      expected_evaluation_fingerprint: fingerprint,
+      idempotency_key: this.comparisonSaveKey,
+      recompute_of: this.recomputeParent(),
+    };
+    this.savedComparisonBusy.set(true);
+    this.savedComparisonError.set('');
+    try {
+      const value = await this.service.saveSourcingComparison(id, request);
+      if (epoch !== this.savedEpoch) return;
+      const saved = savedQuoteComparison(value, product, id);
+      if (
+        !saved ||
+        saved.payload.projection.evaluation_fingerprint !== fingerprint ||
+        saved.recompute_of !== request.recompute_of
+      )
+        throw new Error('SAVED_COMPARISON_CONTEXT_MISMATCH');
+      this.savedComparison.set(saved);
+      this.savedComparisonId = saved.id;
+    } catch (error) {
+      if (epoch === this.savedEpoch) {
+        const response: unknown = error instanceof HttpErrorResponse ? error.error : null;
+        const detail =
+          typeof response === 'object' && response !== null && 'detail' in response
+            ? response.detail
+            : null;
+        const versionMissing =
+          typeof detail === 'object' &&
+          detail !== null &&
+          'code' in detail &&
+          detail.code === 'QUOTE_VERSION_EVIDENCE_UNAVAILABLE';
+        this.savedComparisonError.set(
+          versionMissing
+            ? 'An original quote version or evidence snapshot is missing or inconsistent. Record or review a new explicit quote version in Quotes; retrying the same preview cannot repair history. No saved comparison was changed.'
+            : error instanceof HttpErrorResponse && error.status === 409
+              ? 'The reviewed dependencies or save key changed. Review the exact current comparison again, then explicitly save; no history was overwritten.'
+              : 'Comparison was not confirmed saved. Check the API and required schema migration, then retry the same reviewed action. No approval was performed.',
+        );
+      }
+    } finally {
+      if (epoch === this.savedEpoch) this.savedComparisonBusy.set(false);
+    }
+  }
+  async loadComparisonHistory(): Promise<void> {
+    if (!this.rfqId() || this.savedComparisonBusy()) return;
+    const epoch = this.savedEpoch,
+      id = this.rfqId(),
+      product = this.requirement.product_id;
+    this.savedComparisonBusy.set(true);
+    this.savedComparisonError.set('');
+    try {
+      const response = await this.service.sourcingComparisonHistory(id);
+      if (epoch !== this.savedEpoch) return;
+      const rows = response['items'];
+      if (
+        !Array.isArray(rows) ||
+        !rows.every(
+          (r: unknown) =>
+            typeof r === 'object' &&
+            r !== null &&
+            'id' in r &&
+            typeof r.id === 'string' &&
+            'rfq_id' in r &&
+            r.rfq_id === id &&
+            'product_id' in r &&
+            (!product || r.product_id === product) &&
+            'version' in r &&
+            Number.isInteger(r.version) &&
+            'evaluated_at' in r &&
+            typeof r.evaluated_at === 'string',
+        )
+      )
+        throw new Error('HISTORY_SCOPE_MISMATCH');
+      this.comparisonHistory.set(
+        rows as Array<{ id: string; version: number; evaluated_at: string }>,
+      );
+      this.comparisonHistoryLoaded.set(true);
+    } catch {
+      if (epoch === this.savedEpoch)
+        this.savedComparisonError.set(
+          'Saved history is unavailable or mismatched; this is not an empty result. Check the API and schema migration.',
+        );
+    } finally {
+      if (epoch === this.savedEpoch) this.savedComparisonBusy.set(false);
+    }
+  }
+  async openSavedComparison(id: string): Promise<void> {
+    if (this.savedComparisonBusy()) return;
+    if (!/^[a-f0-9-]{36}$/i.test(id.trim())) {
+      this.savedComparisonError.set(
+        'Enter an exact saved comparison UUID. No alternative was selected.',
+      );
+      return;
+    }
+    const epoch = this.savedEpoch,
+      rfq = this.rfqId(),
+      product = this.requirement.product_id;
+    this.savedComparisonBusy.set(true);
+    this.savedComparisonError.set('');
+    try {
+      this.savedComparison.set(null);
+      const raw = await this.service.sourcingComparisonSnapshot(id.trim());
+      if (epoch !== this.savedEpoch) return;
+      const saved = savedQuoteComparison(raw, product, rfq);
+      if (!saved || saved.id !== id.trim()) throw new Error('SAVED_SCOPE_MISMATCH');
+      this.savedComparison.set(saved);
+      this.savedComparisonId = saved.id;
+    } catch {
+      if (epoch === this.savedEpoch)
+        this.savedComparisonError.set(
+          'That saved comparison is unavailable or belongs to another scope. No other Product or version was substituted.',
+        );
+    } finally {
+      if (epoch === this.savedEpoch) this.savedComparisonBusy.set(false);
+    }
+  }
+  async recomputeSavedComparison(): Promise<void> {
+    const saved = this.savedComparison();
+    if (
+      !saved ||
+      this.savedComparisonBusy() ||
+      saved.product_id !== this.requirement.product_id ||
+      saved.rfq_id !== this.rfqId() ||
+      this.scopeError()
+    )
+      return;
+    await this.reviewComparability();
+    if (this.comparison() && this.savedComparison()?.id === saved.id)
+      this.recomputeParent.set(saved.id);
   }
   async createSample(): Promise<void> {
     await this.run(async () => {
@@ -1305,7 +2050,7 @@ export class SourcingWorkspaceComponent {
         error instanceof HttpErrorResponse && error.status === 409
           ? 'The saved requirement, pricing draft or replay changed. Reload this product and review the current version before preparing a new explicit request. No approval or supplier contact was performed.'
           : error instanceof HttpErrorResponse && error.status === 422
-            ? 'Check the required fields: supplier identity, currency, unit price, MOQ and any expiry timestamp. Leave unknown terms blank; do not invent them.'
+            ? 'Check supplier, currency, price (maximum 4 decimals), MOQ and expiry; explicit terms also need an evidence reference and unique increasing tier thresholds. Leave unknown terms blank; do not invent them.'
             : 'The sourcing operation could not be completed safely. Check the authenticated API, then reload this product and its saved local draft before retrying.',
       );
     } finally {

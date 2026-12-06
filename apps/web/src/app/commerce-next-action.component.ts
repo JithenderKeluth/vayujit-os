@@ -1,5 +1,6 @@
 ﻿import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { commerceGoalParams } from './commerce-action-context';
 import type { CommerceNextAction } from './commerce-journey.types';
 
 @Component({
@@ -14,7 +15,12 @@ import type { CommerceNextAction } from './commerce-journey.types';
         <h3>{{ action.title }}</h3>
         <p>{{ action.detail }}</p>
       </div>
-      <a class="op-button" [routerLink]="action.route">Open workspace</a>
+      <a
+        class="op-button"
+        [routerLink]="action.route"
+        [queryParams]="goalParams(action.route, action.entity_id)"
+        >Open workspace</a
+      >
     </section>
   }`,
   styles: [
@@ -54,5 +60,6 @@ import type { CommerceNextAction } from './commerce-journey.types';
   ],
 })
 export class CommerceNextActionComponent {
+  readonly goalParams = commerceGoalParams;
   @Input() action: CommerceNextAction | null = null;
 }

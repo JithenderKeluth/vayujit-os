@@ -13,19 +13,30 @@
           <small>Workspace owner</small>
         </div>
       </div>
-      <button class="logout-button" type="button" (click)="logout()">Log out</button>
+      <button class="logout-button" type="button" [disabled]="loggingOut()" (click)="logout()">
+        Log out
+      </button>
     </aside>
     <div class="app-main">
       <nav class="skip-navigation" aria-label="Skip navigation">
-        <a class="skip-link" href="#main-content" (click)="focusMainContent($event)">Skip to main content</a>
+        <a class="skip-link" href="#main-content" (click)="focusMainContent($event)"
+          >Skip to main content</a
+        >
       </nav>
       @if (maintenance()) {
         <div class="maintenance-banner" role="alert">
           Maintenance mode is enabled. State-changing business operations are temporarily blocked.
         </div>
       }
-      <details #mobileMenu class="mobile-menu" (keydown.escape)="closeMobileMenu($event, mobileMenu)">
+      <details
+        #mobileMenu
+        class="mobile-menu"
+        (keydown.escape)="closeMobileMenu($event, mobileMenu)"
+      >
         <summary>Application menu</summary>
+        <button class="logout-button" type="button" [disabled]="loggingOut()" (click)="logout()">
+          Log out
+        </button>
         <app-seller-navigation label="Mobile primary navigation" />
       </details>
       <header class="context-header">

@@ -12,8 +12,12 @@ test('R5 production change is precisely one local reschedule focus declaration',
  assert.equal(hash(before),pre.original_campaign_css_sha256);
  assert.match(css,/\.reschedule-panel \{\s*--vj-focus: var\(--vj-color-brand-strong\);/);
 });
-test('R5 preserves authentication, global theme, scheduling and API source hashes',async()=>{
- for(const [file,expected]of Object.entries(pre.preserved_sources))assert.equal(hash(await fs.readFile(file)),expected,file);
+test('historical R5 source fingerprints remain apart from the separately authorized A1 auth border',async()=>{
+ for(const [file,expected]of Object.entries(pre.preserved_sources)){
+  const source=await fs.readFile(file,'utf8');
+  const preserved=file==='apps/web/src/app/auth/auth-page.component.ts'?source.replace(/        border-color: var\(--vj-color-muted\);\r?\n/,''):source;
+  assert.equal(hash(preserved),expected,file);
+ }
 });
 test('old gold fails and existing brand-strong clears authored3:1 threshold',()=>{
  assert.ok(contrastRatio([224,154,54],[255,255,255])<3);

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-18",
+  "finding_id": "GOAL-REPLAY-TRUST-COPY",
+  "classification": "RESOLVED_OFFLINE_PRESENTATION / NO NEW DATABASE OR LIVE-PROVIDER CERTIFICATION",
+  "report": "docs/product-extension/research-trust-copy.md",
+  "pre_edit_state_table_recorded": true,
+  "authority": {
+    "journey": "CommerceJourney.trust is a classification derived from recorded goal/candidate provenance or configured fallback; UNKNOWN does not prove absent provenance/evidence",
+    "current_configuration": "Existing ExternalResearchPolicy API, not a provider connectivity or execution probe",
+    "presentation": "Two pure shared string helpers; no eligibility/authorization output or new model",
+    "arbitrary_label_text_is_not_state_authority": true,
+    "origin_ambiguity_preserved": true,
+    "readiness_HUMAN_review_connection_execution_and_publication_kept_separate": true
+  },
+  "files": {
+    "application": ["apps/web/src/app/shared/research-trust-presentation.ts","apps/web/src/app/commerce-journey-context.component.ts","apps/web/src/app/intelligence/business-agent-workspace.component.ts"],
+    "tests": ["apps/web/src/app/shared/research-trust-presentation.spec.ts","qa/research-trust-cases.mjs","qa/research-trust-offline.mjs","qa/unit/research-trust-copy.test.mjs"],
+    "backend_schema_auth_or_mobile_logout_changes": false
+  },
+  "actual_results": {
+    "before_reproduction": {"pass":2,"fail":0,"report":"tmp/qa-trust-copy-evidence/evidence-before-1794974801720/report.json","provenance":"Recaptured against retained pre-change bundle after evidence-output separation; original early artifacts were removed by build cleanup, not reconstructed"},
+    "focused_Angular": {"pass":80,"fail":0,"files":7,"new_presentation_tests":42},
+    "full_Angular_final": {"pass":520,"fail":0,"skipped":0,"files":94},
+    "Node_QA": {"pass":210,"fail":0,"skipped":0,"new_copy_matrix_tests":7},
+    "trust_browser": {"pass":54,"fail":0,"matrix_states":26,"reload_checks":2,"viewports":[[1440,1000],[390,844]],"browser":"Chrome 157.0.8103.78","axe_scans":52,"axe_violations":0,"axe_incomplete":0,"page_errors":0,"external_origin_attempts":0,"fixture_goal_mutations":0,"servers_stopped":[true,true],"browser_closed":true,"report":"tmp/qa-trust-copy-evidence/evidence-after-1794974805728/report.json"},
+    "selected_goal_offline_regression": {"pass":16,"fail":0,"report":"tmp/qa-goal-context/evidence-after-1794974257147/report.json"},
+    "preserved_handoff_offline_regression": {"pass":54,"fail":0,"report":"tmp/qa-handoff-offline/evidence-integrated-replay-1794974257135/report.json","axe_scans":20,"axe_violations":0,"incomplete_scan_occurrences":6,"manual_review_entries":4},
+    "build": {"status":"PASS","initial_bundle_kb":426.32},
+    "full_lint": {"status":"PASS","errors":0,"existing_campaign_warnings":2},
+    "final_changed_file_lint": {"status":"PASS","errors":0,"warnings":0},
+    "TypeScript_noEmit":"PASS","Node_syntax":"PASS","changed_code_Prettier":"PASS","git_diff_check":"PASS"
+  },
+  "coverage_limits": {
+    "authentication_and_persistence": "SIMULATED in current browser checks; historical completed selected-goal PostgreSQL proof preserved, not rerun",
+    "new_database_lifecycles":0,"protected_configuration_loaded":false,"provider_calls":0,"permanent_golden_changes":0,
+    "manual_screen_reader_native_zoom_and_non_text_focus_contrast": "NOT newly verified; broader WP7B gates retained",
+    "modeled_contract_negatives": "Missing/contradictory inputs and unsupported strings are defensive fixture cases, not claims of real provider outages or production state occurrence",
+    "backend_mode_origin": "Unchanged; projected classification may use configured fallback. No historical-origin claim or new API contract."
+  },
+  "mobile_logout": {"id":"GOAL-REPLAY-MOBILE-LOGOUT-UI","status":"OPEN — FOLLOWING PACKAGE, NOT IMPLEMENTED","backlog":"docs/product-extension/backlog.json#scoped_follow_ups","source_unchanged":true,"future_real_database_test_requires_fresh_authorization":true},
+  "prior_preservation": {"original_VEX_candidates":52,"acceptance_criteria_unchanged":true,"three_handoff_sources_unchanged":true,"selected_goal_loading_races_navigation_confirmation_logic_unchanged":true,"manual_textarea_passes_and_original_axe_uncertainty_retained":true,"WP7B_GateB":"NOT PASSED","backup":"PARKED"},
+  "stop": "No mobile logout implementation, next package, branch, commit or push"
+}

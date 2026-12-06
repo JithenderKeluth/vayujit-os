@@ -6,8 +6,8 @@ import {contrastRatio} from '../wp7br1-contrast.mjs';
 const pre=JSON.parse(await fs.readFile('tmp/qa-wp7br4/preflight.json','utf8'));
 const auth=await fs.readFile('apps/web/src/app/auth/auth-page.component.ts','utf8');
 const global=await fs.readFile('apps/web/src/styles.css','utf8');
-test('R4 production change is exactly one local focus-token declaration',()=>{
- const before=auth.replace(/        --vj-focus: var\(--vj-color-brand-strong\);\r?\n/,'');
+test('historical R4 focus-only fingerprint is preserved apart from the separately authorized A1 input border',()=>{
+ const before=auth.replace(/        border-color: var\(--vj-color-muted\);\r?\n/,'').replace(/        --vj-focus: var\(--vj-color-brand-strong\);\r?\n/,'');
  assert.equal(crypto.createHash('sha256').update(before).digest('hex'),pre.original_auth_sha256);
 });
 test('R4 does not change the global token or dark navigation theme',()=>{

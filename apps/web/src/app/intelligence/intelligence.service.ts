@@ -942,7 +942,9 @@ export class IntelligenceService {
     );
   }
   sourcingRFQs(): Promise<Record<string, unknown>> {
-    return firstValueFrom(this.http.get<Record<string, unknown>>(`${this.base}/sourcing/rfqs`, this.options));
+    return firstValueFrom(
+      this.http.get<Record<string, unknown>>(`${this.base}/sourcing/rfqs`, this.options),
+    );
   }
   createSourcingQuote(payload: Record<string, unknown>): Promise<Record<string, unknown>> {
     return firstValueFrom(
@@ -957,6 +959,34 @@ export class IntelligenceService {
     return firstValueFrom(
       this.http.get<Record<string, unknown>>(
         `${this.base}/sourcing/rfqs/${rfqId}/compare`,
+        this.options,
+      ),
+    );
+  }
+  saveSourcingComparison(
+    rfqId: string,
+    payload: Record<string, unknown>,
+  ): Promise<Record<string, unknown>> {
+    return firstValueFrom(
+      this.http.post<Record<string, unknown>>(
+        `${this.base}/sourcing/rfqs/${rfqId}/comparisons`,
+        payload,
+        this.options,
+      ),
+    );
+  }
+  sourcingComparisonHistory(rfqId: string): Promise<Record<string, unknown>> {
+    return firstValueFrom(
+      this.http.get<Record<string, unknown>>(
+        `${this.base}/sourcing/rfqs/${rfqId}/comparisons`,
+        this.options,
+      ),
+    );
+  }
+  sourcingComparisonSnapshot(id: string): Promise<Record<string, unknown>> {
+    return firstValueFrom(
+      this.http.get<Record<string, unknown>>(
+        `${this.base}/sourcing/comparison-snapshots/${id}`,
         this.options,
       ),
     );

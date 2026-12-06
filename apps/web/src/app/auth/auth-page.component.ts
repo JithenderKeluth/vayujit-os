@@ -137,6 +137,7 @@ import { authReturnUrl } from './auth-return-url';
       input {
         width: 100%;
         max-width: 100%;
+        border-color: var(--vj-color-muted);
       }
       button {
         border: 0;

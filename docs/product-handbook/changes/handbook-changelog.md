@@ -1,5 +1,15 @@
 # Handbook changelog
 
+## 16 November 2026 — edition 1.0 candidate
+
+- Continued the full reference handbook; preserved all prior Word files, the compact guide and the frozen unified source byte-for-byte.
+- Reconciled 150 page routes, six redirects, 104 families, 693 fields and 131 unchanged component sources. Classified access/context prerequisites without claiming current browser accessibility or test execution.
+- Reconciled the older 21-review/9-test report to the already existing 26-review/11-test baseline; added 38 source semantic reviews for a total of 64. Fully verified current field contracts remain zero.
+- Expanded bounded beginner walkthroughs for core intelligence, opportunity, dashboard, supplier, due-diligence and sourcing pages. Preserved all 20 chapters, six authored journeys and 24 prompts; added an end-to-end stage/evidence map without claiming fresh execution.
+- Retained 19 historical synthetic screenshots unchanged; zero fresh captures. Added a twelve-entry screenshot plan and exact safe-environment/authorization prerequisites. No expired QA authority reused.
+- Generated the requested v1.0 filename with explicit candidate labelling using the existing file-package fallback; no Office automation. Native rendering, actual page count, TOC and visual review remain NOT VERIFIED.
+- Updated current page/field/action/screenshot/feature registers, coverage, gaps and maintenance commands; archived prior registers and quality receipts. No app code, database, Docker, provider, commercial action, branch, commit or push operation.
+
 ## 6 November 2026 — separate compact practical edition
 
 - Created `VAYUJIT_OS_Product_Handbook_Compact.docx`, without replacing the detailed handbook.

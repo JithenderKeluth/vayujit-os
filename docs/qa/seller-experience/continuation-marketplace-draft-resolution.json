@@ -1,0 +1,112 @@
+{
+  "date": "2026-11-17",
+  "finding_id": "SE-HANDOFF-CONTEXT-003",
+  "severity": "MEDIUM",
+  "priority": "P2",
+  "status": "RESOLVED_OFFLINE_FRONTEND_CONTRACT",
+  "accessibility_status": "NOT VERIFIED",
+  "current_reconciliation": {
+    "date": "2026-11-18",
+    "status": "RESOLVED_SCOPED_HANDOFF_WITH_PERSISTED_POSITIVE_RETEST",
+    "report": "docs/qa/seller-experience/continuation-certification-reconciliation.md",
+    "gate": "docs/qa/seller-experience/continuation-certification-reconciliation.json",
+    "acceptance": "Prepare local draft retains the exact Product and supported destination fragment, focuses that destination card after rendering/reload, and never silently selects an unsupported alternative.",
+    "evidence": [
+      "tmp/qa-handoff-offline/evidence-marketplace-after-1794887244986/report.json",
+      "tmp/qa-handoff-offline/evidence-integrated-replay-1794888859167/report.json",
+      "tmp/qa-persisted-handoff/e2a8290dcd01c191/browser-report.json",
+      "tmp/qa-persisted-handoff/e2a8290dcd01c191/readback-proof.json"
+    ],
+    "text_contrast_adjudication": {
+      "status": "MEASURED_SC_1_4_3_PASS_AXE_INCOMPLETE",
+      "evidence": "tmp/qa-handoff-offline/evidence-textarea-contrast-1794891176184/report.json",
+      "controls": ["#catalog-draft-amazon_in textarea[maxlength=\"20000\"]", "#catalog-draft-amazon_in textarea[spellcheck=\"false\"]"],
+      "states": ["normal", "hover", "focused", "selected-text", "validation-error-focused"],
+      "viewports": [1440, 390],
+      "measured_passes": 20,
+      "ordinary_text_ratio": 14.798385782792908,
+      "selected_text_ratio": 10.635937697265398,
+      "required_ratio": 4.5,
+      "original_axe_incompletes_preserved": true
+    },
+    "boundary": "The two historical manual-review entries below are adjudicated only for measured text contrast. Focus/borders, native zoom, speech, other states/themes and broader WP7B rows are not closed. URL destination restoration is not a saved last-destination preference. Original dated accessibility_status/manual_review and simulated persistence fields remain historical."
+  },
+  "first_gap": "Product survives Catalog to marketplace preparation, but destination-specific Prepare local draft loses destination on return to generic Catalog drafts section.",
+  "fix": "Existing Product route with whitelisted destination fragment, labelled existing card, reactive post-render focus and unsupported-destination no-substitution fallback.",
+  "new_api_or_access_rule": false,
+  "previous_two_handoffs_preserved_and_replayed": true,
+  "fixture_sha256": "650b15071be9b1a6e5d745b49c9552a22c5027cdff9762e05cf6b087326cab11",
+  "baseline": {
+    "report": "tmp/qa-handoff-offline/evidence-marketplace-before-1794887102104/report.json",
+    "checks_passed": 40,
+    "meaning": "Includes two destination-loss reproduction assertions, not successful destination handoff",
+    "build_index_sha256": "ba37862b2dfaefc45cce7620148a40cef67f4bc2103e2634e22a0dbe3e91f7c1",
+    "axe_scans": 12,
+    "axe_violations": 0,
+    "axe_incomplete_rule_occurrences": 2
+  },
+  "after": {
+    "report": "tmp/qa-handoff-offline/evidence-marketplace-after-1794887244986/report.json",
+    "status": "FUNCTIONAL_PASS_ACCESSIBILITY_NOT_VERIFIED",
+    "functional_checks_passed": 50,
+    "viewports": ["1440x1000", "390x844"],
+    "build_index_sha256": "edab361177fc353fac1c3fbb6aea3ca397dfe1f0e7f3f8d0f29855b5541d7c12",
+    "axe_scans": 20,
+    "axe_violations": 0,
+    "axe_incomplete_rule_occurrences": 6,
+    "manual_review_records": 4,
+    "unique_unverified_controls": 2,
+    "expected_denial_responses_per_viewport": 6,
+    "unexpected_console_page_network_errors": 0,
+    "external_requests_attempted": 0,
+    "owned_servers_stopped": true,
+    "owned_browser_stopped": true
+  },
+  "manual_review": [
+    {
+      "selector": "textarea[maxlength=\"20000\"]",
+      "control": "Amazon draft Description",
+      "rule": "color-contrast",
+      "status": "NOT VERIFIED",
+      "reason": "Axe background/partial-obscuration uncertainty remains after scrolling/focus/rescan; also reproduced in pre-fix bundle."
+    },
+    {
+      "selector": "textarea[spellcheck=\"false\"]",
+      "control": "Amazon draft Compliance JSON",
+      "rule": "color-contrast",
+      "status": "NOT VERIFIED",
+      "reason": "Same uncertainty in baseline and corrected renders; no contrast PASS claimed."
+    }
+  ],
+  "tests": {
+    "focused_angular_pass_included_in_full": 69,
+    "full_angular_pass": 460,
+    "full_angular_files": 91,
+    "fixture_tests_pass": 7,
+    "production_build": "PASS",
+    "initial_bundle_kb": 426.06,
+    "focused_eslint_typescript_qa_format": "PASS",
+    "scoped_diff_check": "PASS"
+  },
+  "persistence": "SIMULATED_IN_MEMORY_RELOAD_ONLY",
+  "synthetic_writes_per_viewport": [
+    "economic_context",
+    "local_amazon_draft",
+    "version_checked_draft_currency_correction"
+  ],
+  "safety": {
+    "database_operations": 0,
+    "permanent_data_changes": 0,
+    "live_provider_calls": 0,
+    "approval_or_publishing_mutations": 0,
+    "existing_process_interruptions": 0,
+    "docker_operations": 0,
+    "branches_commits_pushes": 0
+  },
+  "not_certified": [
+    "PostgreSQL persistence, actual owner isolation or canonical server recalculation",
+    "Provider authorization, connectivity, acceptance or publishing",
+    "Whole-application accessibility, Narrator or native zoom",
+    "Production readiness or parked backup certification"
+  ]
+}

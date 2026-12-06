@@ -1,5 +1,7 @@
 # WP7B consolidated accessibility backlog and R5 closure
 
+18 November 2026 documentation reconciliation: [current evidence and deduplicated remaining gaps](continuation-certification-reconciliation.md), [machine gate](continuation-certification-reconciliation.json). Added Catalog text-contrast measurements and real-authenticated handoff/INR/cleanup evidence are scoped supplements, **not promotions of any of the 40 WP7B groups**. The 9 PASS / 1 FAIL / 30 NOT VERIFIED baseline, original criteria, raw axe incompletes and R5 evidence/fingerprints remain intact. A1 remains the recommended separately authorized next correction; no new broad R6 cycle or execution is started.
+
 Assessment date: 2026-11-06. Planning/documentation only. This is an index and
 forward plan, not another remediation cycle, new execution authorization, or a
 replacement for historical evidence.

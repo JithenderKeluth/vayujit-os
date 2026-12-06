@@ -1,5 +1,9 @@
 [CmdletBinding()]
-param([ValidatePattern('^VAYUJIT_OS_Complete_Product_Handbook(?:_Edition_0_9|_Reference_Draft(?:_0_9_1)?)?\.docx$')][string]$OutputName='VAYUJIT_OS_Complete_Product_Handbook_Reference_Draft_0_9_1.docx')
+param(
+    [ValidatePattern('^VAYUJIT_OS_Complete_Product_Handbook(?:_Edition_0_9|_Reference_Draft(?:_0_9_1)?|_v1\.0)?\.docx$')][string]$OutputName='VAYUJIT_OS_Complete_Product_Handbook_Reference_Draft_0_9_1.docx',
+    [ValidateSet('source/book.json','v1.0/book.json')][string]$BookSource='source/book.json',
+    [ValidateSet('quality/generation.json','v1.0/generation.json')][string]$ReceiptPath='quality/generation.json'
+)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
@@ -9,7 +13,9 @@ Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..'))
 $handbook = Join-Path $repo 'docs\product-handbook'
-$book = Get-Content -LiteralPath (Join-Path $handbook 'source\book.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if($BookSource -eq 'v1.0/book.json' -and ($OutputName -ne 'VAYUJIT_OS_Complete_Product_Handbook_v1.0.docx' -or $ReceiptPath -ne 'v1.0/generation.json')){throw 'CANDIDATE_MUST_NOT_OVERWRITE_REFERENCE'}
+if($OutputName -eq 'VAYUJIT_OS_Complete_Product_Handbook_v1.0.docx' -and $BookSource -ne 'v1.0/book.json'){throw 'CANDIDATE_SOURCE_REQUIRED'}
+$book = Get-Content -LiteralPath (Join-Path $handbook $BookSource) -Raw -Encoding UTF8 | ConvertFrom-Json
 $output = Join-Path $handbook $OutputName
 $body = New-Object Text.StringBuilder
 $relationships = New-Object 'Collections.Generic.List[string]'
@@ -124,5 +130,5 @@ try {
     foreach($m in $media){[void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip,$m.path,('word/media/'+$m.name),[IO.Compression.CompressionLevel]::Optimal)}
 } finally {$zip.Dispose();$stream.Dispose()}
 $receipt=[ordered]@{status='GENERATED_NOT_RENDERED';builder='Windows native OOXML fallback';chapters=$chapterNumber;images=$imageNumber;heading_count=$headingNumber;bytes=(Get-Item -LiteralPath $output).Length;output=('docs/product-handbook/'+$OutputName);application_operations=0;database_operations=0}
-$receipt|ConvertTo-Json -Depth 5|Set-Content -LiteralPath (Join-Path $handbook 'quality\generation.json') -Encoding UTF8
+$receipt|ConvertTo-Json -Depth 5|Set-Content -LiteralPath (Join-Path $handbook $ReceiptPath) -Encoding UTF8
 $receipt|ConvertTo-Json -Depth 5

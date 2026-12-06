@@ -1,16 +1,26 @@
 # Documentation gaps and required authority
 
-This edition is not a fully verified current-build handbook. No stale session was reopened and no database or provider was accessed.
+Updated 16 November 2026 for the **1.0 candidate**. This edition is not a verified current-build release. No stale session was reopened and no database or provider was accessed. The older reference and compact guide are preserved.
 
 ## Blocking current captures
 
-Browser access host unavailable. R5 cleanup is complete; its authority is expired/retired. No fresh synthetic session was approved at generation. A separate explicit bounded authorization is required before creating/cleaning a synthetic QA database and owned screenshot runtime on the dedicated QA instance. No permanent or unrelated target may be substituted. Authentication must use normal authorities.
+Browser access host is unavailable. A desktop VAYUJIT window is running, but no safe synthetic environment identity was established; it was not opened or captured. No verified current route, fresh screenshot or current field submission is claimed. R5/other retired QA authority must not be reused.
+
+Minimum safe capture environment: provide an already-running, explicitly approved synthetic frontend/API URL with current environment/build provenance, a normal authenticated QA owner session, and legitimate existing synthetic records for the twelve priority contexts in `../v1.0/screenshot-capture-plan.json`. Its loopback endpoint, owner isolation, synthetic provenance and disabled live/provider effects must be established before capture. Only read-only navigation, disclosures/dropdowns and screenshots are in scope; no save/create/ingest/analyze/discover/approve/confirm actions.
+
+If such an environment does not already exist, separate written approval is needed for a bounded marker-protected synthetic QA setup and guarded cleanup on the approved dedicated QA instance, including the exact target, lifecycle guards, prepared fixtures, owned runtime and no-provider restrictions. This task does **not** grant or execute that lifecycle. No permanent, golden, business or unrelated database may be substituted. If browser access remains unavailable, the owner can supply safely captured screenshots with URL, synthetic provenance, build, viewport, date and state metadata instead; they still require review.
+
+## Rendering and generation limits
+
+The managed document dependency loader, python-docx and safe bundled renderer are unavailable. The candidate uses the existing file-based native OOXML package-library fallback. No installation or Office process was used. Native Word/COM automation is prohibited. Visual rendering, actual page count, Word-open and TOC cached values remain NOT VERIFIED; the candidate is not a polished/verified release. A separately available supported file-based document-library runtime and approved isolated renderer are still needed for full acceptance.
 
 ## Source census limits
 
-693 declared fields include conditional/shared controls. Source names/options/attributes are recorded, not proof of rendering. 26 fields have manually reviewed semantic overrides; other descriptions explicitly identify unverified purpose/effect/constraints instead of inventing business rules. Dynamic dropdown options, API-only validation, route-specific modes, icon-only names and complete action side effects require human/source/runtime review. Default-deny and HUMAN controls must not be removed to document them.
+693 declared fields include conditional/shared controls. There are now 64 source semantic reviews (26 retained plus 38 new), not 64 fully verified field contracts. All 693 have explicit field records/defaults or unknowns in `../v1.0/field-verification.json`. Initial literal defaults may be replaced by journey/loading state; declared dropdowns include conditional options and placeholders. Zero fields are fully documented and verified across actual state, backend rules and submission effects. Dynamic labels/options, API-only validation, section visibility, route modes and side effects remain gaps. No application tests were run. Same-name spec candidates are not evidence of current passing tests. Default-deny and HUMAN controls must not be removed to document them.
 
-## Missing screenshots by page family
+## Families without even a retained historical screenshot
+
+All 104 families still lack fresh verified screenshots. The list below additionally identifies families with no reviewed historical image in the existing manifest; it is not the complete fresh-capture backlog.
 
 - P002 Supplier engagement — /intelligence/supplier-engagement
 - P003 Trend Intelligence — /intelligence/trends, /intelligence/trends/:contextId

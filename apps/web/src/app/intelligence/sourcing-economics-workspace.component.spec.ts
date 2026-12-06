@@ -1,10 +1,73 @@
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, provideRouter } from '@angular/router';
+import { EMPTY } from 'rxjs';
 import { SourcingEconomicsWorkspaceComponent } from './sourcing-economics-workspace.component';
+import { CommerceJourneyService } from '../commerce-journey.service';
+import { vi } from 'vitest';
 
 describe('SourcingEconomicsWorkspaceComponent', () => {
+  async function handoff() {
+    await TestBed.configureTestingModule({
+      imports: [SourcingEconomicsWorkspaceComponent],
+      providers: [
+        provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
+        { provide: CommerceJourneyService, useValue: { active: vi.fn().mockResolvedValue(null) } },
+      ],
+    }).compileComponents();
+    // Render controlled scope states without an asynchronous route bootstrap overwriting them.
+    vi.spyOn(TestBed.inject(ActivatedRoute), 'queryParamMap', 'get').mockReturnValue(EMPTY);
+    const fixture = TestBed.createComponent(SourcingEconomicsWorkspaceComponent);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.componentInstance.opportunityId = 'opportunity-a';
+    fixture.componentInstance.scopeLoading.set(false);
+    return { fixture, component: fixture.componentInstance, root: fixture.nativeElement as HTMLElement };
+  }
+
+  it('opens the linked Product in Catalog, never the opportunity ID', async () => {
+    const { fixture, component, root } = await handoff();
+    component.selectedProductId = 'product-a';
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    const link = Array.from(root.querySelectorAll('a')).find((a) => a.textContent?.trim() === 'Open in Catalog');
+    expect(link?.getAttribute('href')).toBe('/catalog/product-a');
+    expect(root.textContent).toContain('not provider authorization or permission to publish');
+  });
+
+  it.each(['missing', 'loading', 'unavailable'])('has no Catalog action for %s product scope', async (state) => {
+    const { fixture, component, root } = await handoff();
+    component.selectedProductId = state === 'missing' ? null : 'old-product';
+    component.scopeLoading.set(state === 'loading');
+    component.scopeError.set(state === 'unavailable' ? 'Unavailable context' : '');
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(root.querySelector('a[href^="/catalog/"]')).toBeNull();
+    if (state === 'missing') {
+      expect(root.textContent).toContain('No linked Catalog product is available');
+      expect(root.querySelector('a[href="/intelligence/product-opportunities/opportunity-a"]')).not.toBeNull();
+    }
+  });
+
+  it('hides the old Catalog href during scope revalidation and opens only the refreshed Product', async () => {
+    const { fixture, component, root } = await handoff();
+    component.selectedProductId = 'product-a';
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    expect(root.querySelector('a[href="/catalog/product-a"]')).not.toBeNull();
+    component.scopeLoading.set(true);
+    fixture.detectChanges();
+    expect(root.querySelector('a[href^="/catalog/"]')).toBeNull();
+    component.selectedProductId = 'product-b';
+    component.scopeLoading.set(false);
+    fixture.changeDetectorRef.markForCheck();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(root.querySelector('a[href="/catalog/product-a"]')).toBeNull();
+    expect(root.querySelector('a[href="/catalog/product-b"]')).not.toBeNull();
+  });
+
   it('renders evidence-first input guidance and keeps unknown distinct from zero', async () => {
     await TestBed.configureTestingModule({
       imports: [SourcingEconomicsWorkspaceComponent],

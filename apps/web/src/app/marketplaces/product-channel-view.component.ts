@@ -10,7 +10,7 @@ import { BreadcrumbsComponent } from '../shared/breadcrumbs.component';
 import { CommerceJourneyNavComponent } from '../shared/commerce-journey-nav.component';
 import { ErrorStateComponent } from '../shared/state-components';
 import { CatalogService } from '../catalog/catalog.service';
-import type { CatalogListingDraft, CatalogProductDetails } from '@vayujit/shared';
+import type { CatalogChannel, CatalogListingDraft, CatalogProductDetails } from '@vayujit/shared';
 import { SellerMoneyPipe } from '../intelligence/seller-financial-format';
 import type { BreadcrumbItem } from '../shared/ux-foundation.types';
 import {
@@ -171,9 +171,16 @@ export function marketplaceProjectionKey(channel: string): string | null {
                   <td>{{ row.intelligence?.readiness || 'Not generated' }}</td>
                   <td>{{ row.intelligence?.search_score ?? '-' }}</td>
                   <td>
-                    <a [routerLink]="['/catalog', productId]" fragment="drafts-title"
-                      >Prepare local draft</a
-                    >
+                    @if (catalogDraftChannel(row.marketplace); as channel) {
+                      <a
+                        [routerLink]="['/catalog', productId]"
+                        [fragment]="'catalog-draft-' + channel"
+                        [attr.aria-label]="'Prepare local draft for ' + row.marketplace"
+                        >Prepare local draft</a
+                      >
+                    } @else {
+                      <p>Local Catalog draft preparation is unavailable for this destination.</p>
+                    }
                     @if (row.listing) {
                       <a [routerLink]="channelPath(row.marketplace, row.listing!.id)"
                         >Review saved listing</a
@@ -297,6 +304,10 @@ export class ProductChannelViewComponent {
     return listingId
       ? `/marketplaces/listings/${listingId}/${marketplace}`
       : this.registry[marketplace] || '/marketplaces';
+  }
+  catalogDraftChannel(marketplace: string): CatalogChannel | null {
+    if (marketplace === 'amazon' || marketplace === 'amazon_in') return 'amazon_in';
+    return marketplace === 'flipkart' ? 'flipkart' : null;
   }
   async load(): Promise<void> {
     const epoch = ++this.epoch,

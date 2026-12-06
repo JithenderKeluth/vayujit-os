@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
+from decimal import Decimal
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+from vayujit_api.intelligence.quote_commercial_terms import TERMS_KEY, RecordedCommercialTerms
 
 
 class SourcingModel(BaseModel):
@@ -86,19 +89,36 @@ class QuoteCreate(SourcingModel):
     quote_date: datetime | None = None
     valid_until: datetime | None = None
     currency: str = Field(min_length=3, max_length=3)
-    unit_price: float = Field(ge=0)
+    unit_price: Decimal = Field(ge=0, max_digits=18, decimal_places=4, allow_inf_nan=False)
     moq: int = Field(gt=0)
     payload: dict[str, object] = Field(default_factory=dict)
     evidence_refs: list[object] = Field(default_factory=list)
     lines: list[dict[str, Any]] = Field(default_factory=list)
     idempotency_key: str | None = Field(default=None, min_length=3, max_length=180)
+    commercial_terms: RecordedCommercialTerms | None = None
+    expected_previous_version: int | None = Field(default=None, strict=True, ge=0)
+
+    @model_validator(mode="after")
+    def typed_quote_timezones(self) -> QuoteCreate:
+        if self.commercial_terms is not None:
+            for value in (self.quote_date, self.valid_until):
+                if value is not None and (value.tzinfo is None or value.utcoffset() is None):
+                    raise ValueError("Explicit commercial quote dates require a timezone.")
+        return self
+
+    @field_validator("payload")
+    @classmethod
+    def reserved_terms(cls, value: dict[str, object]) -> dict[str, object]:
+        if TERMS_KEY in value:
+            raise ValueError("Use the typed commercial_terms field, not its reserved payload key.")
+        return value
 
     @field_validator("currency")
     @classmethod
     def currency_code(cls, v):
         return (
             v.upper()
-            if v.isalpha()
+            if v.isascii() and v.isalpha()
             else (_ for _ in ()).throw(ValueError("Currency must be alphabetic."))
         )
 
@@ -120,6 +140,14 @@ class QuoteResponse(SourcingModel):
     evidence_refs: list[object]
     created_at: datetime
     idempotency_key: str | None
+
+
+class QuoteComparisonSave(SourcingModel):
+    product_id: uuid.UUID
+    expected_rfq_version: int = Field(strict=True, ge=1)
+    expected_evaluation_fingerprint: str = Field(pattern=r"^[a-f0-9]{64}$")
+    idempotency_key: str = Field(min_length=3, max_length=180)
+    recompute_of: uuid.UUID | None = None
 
 
 class SampleRequestCreate(SourcingModel):

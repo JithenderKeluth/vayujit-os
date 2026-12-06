@@ -16,6 +16,13 @@ export class CommerceJourneyService {
     return response.journey;
   }
 
+  async get(id: string): Promise<CommerceJourney> {
+    const response = await firstValueFrom(
+      this.http.get<{ journey: CommerceJourney }>(`${this.base}/${encodeURIComponent(id)}`),
+    );
+    return response.journey;
+  }
+
   async nextAction(id: string): Promise<CommerceNextAction> {
     const response = await firstValueFrom(
       this.http.get<{ next_action: CommerceNextAction }>(`${this.base}/${id}/next-action`),

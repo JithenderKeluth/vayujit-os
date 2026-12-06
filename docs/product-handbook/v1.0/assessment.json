@@ -1,0 +1,1356 @@
+{
+  "edition": "1.0 candidate",
+  "date": "16 November 2026",
+  "revision": "e816206614a27c5ebda3ade4c0fd0153a9113ad9",
+  "baseline_edition": "0.9.1",
+  "baseline_report_reconciled": {
+    "older_semantic_reviews": 21,
+    "reconciled_semantic_reviews": 26,
+    "older_self_tests": 9,
+    "reconciled_self_tests": 11
+  },
+  "counts": {
+    "chapters": 20,
+    "page_families": 104,
+    "page_routes": 150,
+    "redirects": 6,
+    "declared_routes": 156,
+    "indexed_fields": 693,
+    "source_semantic_reviews": 64,
+    "fully_documented_verified_fields": 0,
+    "verified_accessible_pages": 0,
+    "fresh_screenshots": 0,
+    "historical_screenshots": 19,
+    "authored_journeys": 6,
+    "currently_completed_verified_journeys": 0,
+    "preserved_example_prompts": 24,
+    "currently_verified_example_prompts": 0
+  },
+  "classification": "V1.0 CANDIDATE / CURRENT UI SCREENSHOTS AND VISUAL VERIFICATION INCOMPLETE",
+  "browser": {
+    "inventory_checked": true,
+    "browser_access_host": "UNAVAILABLE",
+    "native_desktop_app": "Running but synthetic provenance not established; not opened or captured.",
+    "fresh_capture_attempted": false
+  },
+  "office": {
+    "automation_used": false,
+    "rendering": "NOT VERIFIED",
+    "file_based_builder": "Existing native OOXML file-package library; no Word process or COM. Managed document dependencies and python-docx unavailable; no installation performed."
+  },
+  "application_tests_executed": 0,
+  "source_snapshot": [
+    {
+      "file": "apps/web/src/app/intelligence/sourcing-economics-workspace.component.ts",
+      "source_sha256": "ed55d30974fecb0d9e104637d991e3214e70cd960c14791b012c9a839f3e0daf",
+      "template_file": "apps/web/src/app/intelligence/sourcing-economics-workspace.component.ts",
+      "template_sha256": "68c51e55a2d7ab00e99c050bc71cb7050d45a602016f9adf461ae650e97dd052",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/sourcing-economics-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/supplier-engagement-workspace.component.ts",
+      "source_sha256": "c7cf1def80b4d51279b91089b23791991fa40b946626b2ebca8b6ad88ed20130",
+      "template_file": "apps/web/src/app/intelligence/supplier-engagement-workspace.component.ts",
+      "template_sha256": "504d4675991059bccc522355f5d41d933e4f935ccb860bb4380ef45c04b242a6",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/supplier-engagement-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/trend-intelligence-workspace.component.ts",
+      "source_sha256": "e71bd6ba0dd0fd003f15da37933f37d859ad9d5eaad4b98412c1b77a65e4e58b",
+      "template_file": "apps/web/src/app/intelligence/trend-intelligence-workspace.component.ts",
+      "template_sha256": "2dc044a17cb3cb605ab01b669b2fe68eb1674c7188071b792407bcf746fee325",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/trend-intelligence-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/seller-research.component.ts",
+      "source_sha256": "36c8f335d7b0b4fbb2b14f98213a26f5c677b2f7207953e606b3577f01b39012",
+      "template_file": "apps/web/src/app/intelligence/seller-research.component.ts",
+      "template_sha256": "f0cc9b0c95b6cbd80d5a0438a7616f9ac1a9bddb1b79007d33ba0fbb07b9d535",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/business-agent-workspace.component.ts",
+      "source_sha256": "40613bee9138f7ca4fb855a96af0d1efe6df65ffd27030fd58be81dce42d0708",
+      "template_file": "apps/web/src/app/intelligence/business-agent-workspace.component.ts",
+      "template_sha256": "00aed5da6519c5ced914493ac9583b8198d1c32c96fc26e4bbe4c7fdfe2e1371",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/business-agent-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/sourcing-scenarios.component.ts",
+      "source_sha256": "3aa3a35d445d21fe42e2ff67c9ff1ddee99bb92b2b1f739758f322139993503a",
+      "template_file": "apps/web/src/app/intelligence/sourcing-scenarios.component.ts",
+      "template_sha256": "4f58d8ab1184703c2988ee51dd487e57df42c131aefc1f66a3b9d62d8c198bd5",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/sourcing-scenarios.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/review-intelligence-workspace.component.ts",
+      "source_sha256": "861c8948625f843e92e355d4290e05c2b38c37adf908f3a427b1a36835634787",
+      "template_file": "apps/web/src/app/intelligence/review-intelligence-workspace.component.ts",
+      "template_sha256": "7ce06d4eea89b1453dbdacde2a490b43ac2c44e1d45046c7bb0bd98b1a335b1a",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/review-intelligence-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/competitor-intelligence-workspace.component.ts",
+      "source_sha256": "fd0d79b31a6659f8a3ea00984f78b9f92a17a2a11cc63dfc6e3b1e9199727f2a",
+      "template_file": "apps/web/src/app/intelligence/competitor-intelligence-workspace.component.ts",
+      "template_sha256": "c649d11b1b66ce55cf15c59d9c2581aa84eb3bb08040b7983c0c2897a28a3664",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/competitor-intelligence-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/product-opportunity-workspace.component.ts",
+      "source_sha256": "7ac39f1a369e068afbac88cb227ee04ef239351dd3962f3569ef00efe100b012",
+      "template_file": "apps/web/src/app/intelligence/product-opportunity-workspace.component.ts",
+      "template_sha256": "6a06c825e71b45bb379c0277c21a8b541783aa4100c4b5caf40643ee1f4a9b6b",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/product-opportunity-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/auth/auth-page.component.ts",
+      "source_sha256": "7e12bf6ba6acfb414045c50a45ae8a5208ccecd2bd047ca6dec4e936456df4f2",
+      "template_file": "apps/web/src/app/auth/auth-page.component.ts",
+      "template_sha256": "691884662dc0af143b887fe94ec697eb40b13cef35e5c3d2381732711aeaa18a",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ads/ads-workspace.component.ts",
+      "source_sha256": "83ddac2eaa72be03e5219b3389818d37ffe619a64127eaaf4b1fcf1838a7ab7b",
+      "template_file": "apps/web/src/app/ads/ads-workspace.component.ts",
+      "template_sha256": "c562d7849af52c7a0e773460ad02a65c9426e7a2e11336d2b6ebdbe1ef192834",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/ads/ads-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ads/marketing-plan.component.ts",
+      "source_sha256": "5483027a2dfa9bf462f275f84ef67885abb16995ec048a87a858f58481eeb73a",
+      "template_file": "apps/web/src/app/ads/marketing-plan.component.ts",
+      "template_sha256": "8f71aa8213dbf14e2bf39396351abc8718892c24473701b4bb6fb02626eb908c",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/ads/marketing-plan.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ads/ads-optimization.component.ts",
+      "source_sha256": "ef1c03c3ad50ca04c447820103d63c86869df97b2509d30a8092ae80a1504900",
+      "template_file": "apps/web/src/app/ads/ads-optimization.component.ts",
+      "template_sha256": "230d3696f6df56cb9239433d2caf1e03c262f0ad0d48e7134b414ef147702f39",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/ads/ads-optimization.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/operations/dashboard.component.ts",
+      "source_sha256": "267937a87d43980dd439e85714153e1632c43b0798792899c1f9bd972bd168a8",
+      "template_file": "apps/web/src/app/operations/dashboard.component.ts",
+      "template_sha256": "820ba6d9ec0f568ea940d685183151c719fa1f5e0ed6e42283126c36423ca9ed",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/operations/dashboard.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/operations/action-center.component.ts",
+      "source_sha256": "0755ffc6cb129ac1893b4e4a6ae9e28d1fd64254f48a4b9f626b4670fe156016",
+      "template_file": "apps/web/src/app/operations/action-center.component.ts",
+      "template_sha256": "87f4acd9471720341fdb7cd7b9cf6098bcd7359b189bc54723807d6f6f79bcb9",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/operations/action-center.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/operations/launch-readiness.component.ts",
+      "source_sha256": "9a91f906f592194c1c2d006e9256e0801cb85a770149fe5458429bcf2f6652c4",
+      "template_file": "apps/web/src/app/operations/launch-readiness.component.ts",
+      "template_sha256": "59d24dcdcbc181698dfaaecb4c8c0323b9fa10e79c55dec1226c414228a1562a",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/operations/launch-readiness.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/sourcing-workspace.component.ts",
+      "source_sha256": "39f55d3294b41ff383cc7a034c8b9f8199f100eabf16851250c954b197aa1068",
+      "template_file": "apps/web/src/app/intelligence/sourcing-workspace.component.ts",
+      "template_sha256": "806e998d48296018c89df2eceb47d09ad2e2f9c1560f911d51d5082c8c18dae0",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/sourcing-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/alibaba-discovery.component.ts",
+      "source_sha256": "492968c59e84479f5bedd00d96becab9d71fc46c848fda599478d16bbc833d50",
+      "template_file": "apps/web/src/app/intelligence/alibaba-discovery.component.ts",
+      "template_sha256": "d3d99db1b920fdb0d93751d4396722780479975a7bc05bc1e79b16a9fa9a98d9",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/alibaba-discovery.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/indiamart-discovery.component.ts",
+      "source_sha256": "874074504b468de5dd374f62d3667de3dfe49718e6a7dd693d54914f2ea40989",
+      "template_file": "apps/web/src/app/intelligence/indiamart-discovery.component.ts",
+      "template_sha256": "84019dcbfa7611eefcb56169a3bb4eb29983aea8e341a90baecdffe8743105a9",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/indiamart-discovery.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/tradeindia-discovery.component.ts",
+      "source_sha256": "8faf4968ae7fe51c2928b941b390b68d58a2f638f88ccd53763a71d5c43ac469",
+      "template_file": "apps/web/src/app/intelligence/tradeindia-discovery.component.ts",
+      "template_sha256": "af349528480a5ebef307ab40c438738dea8fb0300d3267a8b5b2172672b24ae5",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/tradeindia-discovery.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/global-sources-discovery.component.ts",
+      "source_sha256": "cf1dad2e481795fc9f2fc8db6fd25ad4c6b7bb7ce6c77d7a13bc407d0043a67c",
+      "template_file": "apps/web/src/app/intelligence/global-sources-discovery.component.ts",
+      "template_sha256": "6520d0dc3ec0711bb6c0d366c9079dacb11bf375cba65754db59817b8fc01dbf",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/global-sources-discovery.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/website-intelligence.component.ts",
+      "source_sha256": "505bd49a3a6e43028b487dc6f4c17be2509f55265a5a9390d8e357c2f054a5ee",
+      "template_file": "apps/web/src/app/intelligence/website-intelligence.component.ts",
+      "template_sha256": "6f0c155c4bf3c6b4b4a27224ce38ee212246b96f0d844089ca8dd2d34cdd7ba2",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/website-intelligence.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/external-research-workspace.component.ts",
+      "source_sha256": "76077d951dd467d5e68021b1d33745c388d2e267868464ca63317a5aa5bc70e9",
+      "template_file": "apps/web/src/app/intelligence/external-research-workspace.component.ts",
+      "template_sha256": "36c511d0ca5a2cf5dcbcbd4e234f0e17284607d48b01207c4545779296703ee9",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/external-research-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/autonomous-research.component.ts",
+      "source_sha256": "084b7330e16f291b6e1927f4db79fe27a322eb1590641e9302c465d9b502d528",
+      "template_file": "apps/web/src/app/intelligence/autonomous-research.component.ts",
+      "template_sha256": "9ace2122d846d1a64623ea971a27d56cfc1e16d5a143d8cbd7a3ca127bc44f5d",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/autonomous-research.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/supplier-due-diligence.component.ts",
+      "source_sha256": "bce4a3f8fbfc28013c897649c2d33a1aea867f1b7512c9495eace64f5abfcce8",
+      "template_file": "apps/web/src/app/intelligence/supplier-due-diligence.component.ts",
+      "template_sha256": "fb0ada365288096de78eec424d46373d732b3bca064a3df7d978fb8ab6762f33",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/supplier-due-diligence.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/intelligence-workspace.component.ts",
+      "source_sha256": "f42280a25a3183253c1a4eb0aada4ec4d8d19e391876062eb5c281562028eb1a",
+      "template_file": "apps/web/src/app/intelligence/intelligence-workspace.component.ts",
+      "template_sha256": "b80e4f987d215473e45adcfa09e9ca00ffe62919148eb0f1da71bfda17250014",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/intelligence-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/campaigns/campaign-list.component.ts",
+      "source_sha256": "7590e7639e8b2e5d668e8aa9f26a2765b0aa40d931f185e4d7a9695cd480a9f4",
+      "template_file": "apps/web/src/app/campaigns/campaign-list.component.ts",
+      "template_sha256": "463abd7c5ba309357d83d9fa97f66ad438859358e865ba577a804d454e193f2f",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/campaigns/campaign-form.component.ts",
+      "source_sha256": "1ae7e23b5abe6f2cb054fc75a8f0061198f980d105a28a76426b9645a5d3f8b8",
+      "template_file": "apps/web/src/app/campaigns/campaign-form.component.ts",
+      "template_sha256": "1c2ff6d2c3cebedeaf165544fa190a10c3f2173802b7431c93214e51870b8a6a",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/campaigns/campaign-video.component.ts",
+      "source_sha256": "d4f068157f1567b4cbcb2e363976f4cda7272029deda5e8eec9a9829dfb48468",
+      "template_file": "apps/web/src/app/campaigns/campaign-video.component.ts",
+      "template_sha256": "26ba08ba8b5035d7947650d94ec271f7dfed9685beb00f3788211b96cb330c3e",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/campaigns/activity-form.component.ts",
+      "source_sha256": "d73dbec9146c313f55901de36fed859a7d242a27b04a9160b50761dab003b08c",
+      "template_file": "apps/web/src/app/campaigns/activity-form.component.ts",
+      "template_sha256": "d803d45fecbd4b339e553ab98abbdba24bf3fd002c8d70f7a7223b2850567c47",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/campaigns/dependency-editor.component.ts",
+      "source_sha256": "7d84e15a0cd06f3267c65976e5b2108c6069b9f9d3a5f3be25b9439fbfca99d0",
+      "template_file": "apps/web/src/app/campaigns/dependency-editor.component.ts",
+      "template_sha256": "1423525d658a68d38116f1c0cfe2937905d51ffd7447f8aa4910685f0e25fd55",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/campaigns/campaign-detail.component.ts",
+      "source_sha256": "5a67c032b1e3c11a97658b82433ca1f05231e576c181610c1e0711b19ccc3fb5",
+      "template_file": "apps/web/src/app/campaigns/campaign-detail.component.ts",
+      "template_sha256": "21e05145fa6b6e5149fbbc19c4d5ebaec5f6f7f0f57f769f2430c3d713dc9cac",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/campaigns/content-calendar.component.ts",
+      "source_sha256": "5411190cd4f11431c9754e371dbb18eddd1d2d1a0fef8f2f38076177f40785a3",
+      "template_file": "apps/web/src/app/campaigns/content-calendar.component.ts",
+      "template_sha256": "2e9a3e6d0940fdc7b03e309e4445a969e3939551b3055081537258460d65318e",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/social/social-workspace.component.ts",
+      "source_sha256": "692877c010fc896ef46d0d9ea5da53ef7cd65a8e1bfbb64a28945815ea40fa70",
+      "template_file": "apps/web/src/app/social/social-workspace.component.ts",
+      "template_sha256": "f11af40687038299c4a3e46c9eb16d4aa1119fcd9df76a980d219b88145cc662",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/social/social-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/marketplace-home.component.ts",
+      "source_sha256": "6e639c74061e9ba21ea5f0356ddcf8e0abf3d00fa2c6a16c6241e70c3449fc9d",
+      "template_file": "apps/web/src/app/marketplaces/marketplace-home.component.ts",
+      "template_sha256": "0d437be79c3ae4bb606763d4f26b33bc72902ff40589a745c231e941e2e1b9ff",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/marketplace-video.component.ts",
+      "source_sha256": "e1dd195d5c87f86a219c6810764e8ffd33daf597c74589081d23cf8527aa45c3",
+      "template_file": "apps/web/src/app/marketplaces/marketplace-video.component.ts",
+      "template_sha256": "fa014110169da6c0823f9b65af846f86655296ef1d04f31e54805777b1b5c7f8",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/flipkart-workspace.component.ts",
+      "source_sha256": "4a4b76c2e6c312e071fd47dcb6de3af0bf2c5ede45a9946e0dd9fd8eb142b873",
+      "template_file": "apps/web/src/app/marketplaces/flipkart-workspace.component.ts",
+      "template_sha256": "e6f1b89cf0314fad44fc775035d57dce0895441988cc6b03c62d16dc262e2bda",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/marketplaces/flipkart-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/meesho-workspace.component.ts",
+      "source_sha256": "72d665b018f4a77973ac1756539ca305834ea5cce4f4b838e0096cef5dddad87",
+      "template_file": "apps/web/src/app/marketplaces/meesho-workspace.component.ts",
+      "template_sha256": "9ff8d2f60a411c2368684b6ad303604712db848cb4a2d315032a0036cc2f51a3",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/marketplaces/meesho-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/amazon-workspace.component.ts",
+      "source_sha256": "6e0f7b95477e6464e855ee9ac96becd0afcd24755fdaece8ac07a4686c054880",
+      "template_file": "apps/web/src/app/marketplaces/amazon-workspace.component.ts",
+      "template_sha256": "8bf61e53e3f38ab74ee954ee1d3b3cd04b4c945f066e30d4c813edf96b08ec11",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/marketplaces/amazon-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/marketplace-accounts.component.ts",
+      "source_sha256": "3b69737c2563c542dcb940628e6c12b59f1852052fa940c23594bdb26d6a7b3e",
+      "template_file": "apps/web/src/app/marketplaces/marketplace-accounts.component.ts",
+      "template_sha256": "41d22e40cbb1b1f80a6e06e45e819910feb39cb6bb9e1668ab4578437174ee82",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/marketplaces/marketplace-accounts.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/marketplace-listings.component.ts",
+      "source_sha256": "ecb0f233a788408e7ab0aceeb2ff7147a7435cd7830e2847bd93c57f33679562",
+      "template_file": "apps/web/src/app/marketplaces/marketplace-listings.component.ts",
+      "template_sha256": "b30849ab6322d4014ca8cf7b69176c50f5eaefd5cae926377c037aca58a5266e",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/opening-stock.component.ts",
+      "source_sha256": "47975f709c8c9b3b561269e40d39f355789cd338384a8e992a17757eae53771c",
+      "template_file": "apps/web/src/app/marketplaces/opening-stock.component.ts",
+      "template_sha256": "eac6f9dd59de0b46ed1e6fc92f6a0bf8a7f48b249ab48f69190daab1d8aab819",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/marketplaces/opening-stock.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/unified-inventory.component.ts",
+      "source_sha256": "9224cef19665788327e81bf058adf31e2c15d39856bf60b4c0a21adc68cc0f49",
+      "template_file": "apps/web/src/app/marketplaces/unified-inventory.component.ts",
+      "template_sha256": "a68190d3ae599a7533a58d92a2088a91a0cad80e05ef80e4e15eda85646a8388",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/unified-orders.component.ts",
+      "source_sha256": "4b39ca8e0b076dbe763f71aff9b42c9353c3ea1b6b69d6e9582032380a92c32c",
+      "template_file": "apps/web/src/app/marketplaces/unified-orders.component.ts",
+      "template_sha256": "d2c96a0372c4ee0df5ba031116075f1cc81ece7af9303e600669c24ef5b23f0d",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/marketplace-settlements.component.ts",
+      "source_sha256": "2544fb8fe7d388ebe736933d5478310c2c1b3d5f93fa7e9c113ab0830a042848",
+      "template_file": "apps/web/src/app/marketplaces/marketplace-settlements.component.ts",
+      "template_sha256": "4c9a5c30d7fb8bae3a2b40b7de18a4c37849db43f5ac65f6fbc572583cff6c04",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/marketplace-analytics.component.ts",
+      "source_sha256": "eb85b3d92711428ddec84199fb3014dcba2303565b3c291ca2a872d245dd01af",
+      "template_file": "apps/web/src/app/marketplaces/marketplace-analytics.component.ts",
+      "template_sha256": "176fda57780bbb8f024073a26f48b0e7d03eeca763d4125cbaeb2cd3c1580b9c",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/financial-workspace.component.ts",
+      "source_sha256": "43735411f45a0d44e2a364516d2ccc871ebff9dacd48a8dd2c9660e02e0a397b",
+      "template_file": "apps/web/src/app/marketplaces/financial-workspace.component.ts",
+      "template_sha256": "c164785245548b067f79242922c45ee15f5d4d59ac13c90f63d7aa603b8d982d",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/brands/brand-list.component.ts",
+      "source_sha256": "5ab41282fea88289d5fbc0166230b369c7a8256b803ea590a87d43b8a3aa8dd0",
+      "template_file": "apps/web/src/app/brands/brand-list.component.ts",
+      "template_sha256": "d90c9cb787109628a1cd6787e0f23528c65366dc2dd1e62b8c55ed2d787fceeb",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/brands/brand-form.component.ts",
+      "source_sha256": "19787d63e418a2031ba9dbcb29ac8fcff68c593f28c9c697b9d9c18fb6e3035a",
+      "template_file": "apps/web/src/app/brands/brand-form.component.ts",
+      "template_sha256": "f2d4be431e034de7b43c4d56a947a406f96787227fa5f3b39da50eb091653f08",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/brands/brand-details.component.ts",
+      "source_sha256": "4e48ca2f92a2c1ca54eeb75c8452838c8717403d0425363a9f259593a878479b",
+      "template_file": "apps/web/src/app/brands/brand-details.component.ts",
+      "template_sha256": "9011f2fb9f62d44a6dcf81ae9aa480103ca2adeb23d1d3c440422bb8f2dd4d6b",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/products/product-list.component.ts",
+      "source_sha256": "db3e8a7de33c287308547021c26f6dede4c640560fe18cb110d43b5962fbb013",
+      "template_file": "apps/web/src/app/products/product-list.component.ts",
+      "template_sha256": "0f4652c0370d9193078dae0a46efd21868aea8765287fa305d207b003ae19088",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/catalog/catalog-workspace.component.ts",
+      "source_sha256": "0b61772ac8f7196cc8bcb5defb81454b90a5845027867af6c1baa79ee5271555",
+      "template_file": "apps/web/src/app/catalog/catalog-workspace.component.ts",
+      "template_sha256": "1a4855023bc0cf8f85dcd48324ca2cd2b845f950513330633ddcbf9dae218580",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/products/product-form.component.ts",
+      "source_sha256": "926e1b8ad54b021d6bd27f6d98b617cd9c8e3deb254f4c56805c5f9715a0fa4d",
+      "template_file": "apps/web/src/app/products/product-form.component.ts",
+      "template_sha256": "ad08db826158c4f8f05436a8c98692e2c6aebb9326b98c18f300118d4ff62c2f",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/product-channel-view.component.ts",
+      "source_sha256": "03489b1e001a87cbbb76b4d3501e0176aac98b598016ccd280cf96dcad3d83dd",
+      "template_file": "apps/web/src/app/marketplaces/product-channel-view.component.ts",
+      "template_sha256": "c292afe873a02e20e974bb6a53fab41fde0712d124cbf3aed47cc2d459bf424e",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/products/product-media.component.ts",
+      "source_sha256": "52b48188fb430a564defdb200b8bdec37ebb38f5014f34e015add43dc5227e04",
+      "template_file": "apps/web/src/app/products/product-media.component.ts",
+      "template_sha256": "4f8c8bac59db6c8b7d1d3f3ebcb36f9567ed9fed4f4a296158edd60440f726f5",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/products/product-details.component.ts",
+      "source_sha256": "502e6a54efe850ea8f83c98b2de68b9a00e2e1364108e491d1f53441f99c3ec2",
+      "template_file": "apps/web/src/app/products/product-details.component.ts",
+      "template_sha256": "54a8200df9abdbcdc7fb95bebb39d06d79fd78236ead1eda5fc62df3a456fa5d",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/ai-home.component.ts",
+      "source_sha256": "92d66e046d21581300d375a5969070a9a0ccc2b8b0da953d622803a00f177849",
+      "template_file": "apps/web/src/app/ai/ai-home.component.ts",
+      "template_sha256": "7057eed2949f7b3cb2a7ffcf5a3318d6ad8d6d6d48b11b8bfed3e1cbb2296840",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/ai-generate.component.ts",
+      "source_sha256": "d12c363a75dc449219108e03e99e066df037f0565d219422ed21d10f423bb3ef",
+      "template_file": "apps/web/src/app/ai/ai-generate.component.ts",
+      "template_sha256": "8ea75ed6a90a830f2d8d9057ea31f033a0cf08e378b0baa176496783dbf344a6",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/ai-studio.component.ts",
+      "source_sha256": "f60047ffa359783179039045ab8eb8ce81b8fd7708c2cad6da4d2ac33d082433",
+      "template_file": "apps/web/src/app/ai/ai-studio.component.ts",
+      "template_sha256": "83cd02f42381232db0754873d212a16b09b02d07b1bf2aa25f438d158910d40d",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/ai-image-review.component.ts",
+      "source_sha256": "c2cb71bf36d39c513b51911d6f6e6f9e839adf6911897e6f69a403df60b2f508",
+      "template_file": "apps/web/src/app/ai/ai-image-review.component.ts",
+      "template_sha256": "0722cb15c0d551027d9f2068d080143a6b80116a7beb353fe2029701f9743259",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/ai/ai-image-review.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/ai-video-bulk.component.ts",
+      "source_sha256": "4afbfc57bd0e06b1492380ff0acb5a5caea104b0652f75f24c38b45e9c9242c7",
+      "template_file": "apps/web/src/app/ai/ai-video-bulk.component.ts",
+      "template_sha256": "429a03cc199e375fdd7daa48c3f47002fc81e4f0e4b325e3c5d76724f2489e98",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/ai-video.component.ts",
+      "source_sha256": "190661b521d969542d1c505347c7624d153d9d4b8bc35733030ce1d429acfab6",
+      "template_file": "apps/web/src/app/ai/ai-video.component.ts",
+      "template_sha256": "ba2f49528986a1bdf666a027ba97bb8f37bf406bacfae48a0ccb62a4fa9cfb9e",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/ai/ai-video.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/ai-image-bulk.component.ts",
+      "source_sha256": "664ff32f778f68e6baae7c54110dd8540266008f3e515a2d4182930de1e30717",
+      "template_file": "apps/web/src/app/ai/ai-image-bulk.component.ts",
+      "template_sha256": "ec6dbc848f50d0903bb97f3e7f62fc8733dae3e469e11e03fdf29279c9d589f6",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/ai/ai-image-bulk.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/ai-image-studio.component.ts",
+      "source_sha256": "2ff149ba1fa93223dd14814d185e09617d4c97a941289cc8a356fb82d063516e",
+      "template_file": "apps/web/src/app/ai/ai-image-studio.component.ts",
+      "template_sha256": "da6fc9da56bf2409289a244c15c00167c7c05727753d9b9cbe9f521295a83c38",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/ai-seo.component.ts",
+      "source_sha256": "d8dc2f2bfa6dac10a3314f9e30a982f91e3fa4a3ebf272db13348d40f331f2f8",
+      "template_file": "apps/web/src/app/ai/ai-seo.component.ts",
+      "template_sha256": "b11445b4f59f0846ac51cbd82f25f05f8acabf3cfc9f16156eb95c6eb31f49a3",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/ai-bulk.component.ts",
+      "source_sha256": "ea50315af5242da361136f365be92fbc5b097b5194e05589bd47f747b09a9c7f",
+      "template_file": "apps/web/src/app/ai/ai-bulk.component.ts",
+      "template_sha256": "b8e0f216192aff51143cfdf503732ee23b6d03484b2fef250619d5a284990c86",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/ai/ai-bulk.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/ai-artifact.component.ts",
+      "source_sha256": "c6bdfa5cb6e412bf58e66b1b7c553c5f6e9a4e04a41547a5ccb76bc990442091",
+      "template_file": "apps/web/src/app/ai/ai-artifact.component.ts",
+      "template_sha256": "91da28d541f4df9c359cd68e6e736e1bdd927d5b04cb34cdbc80016d94fdb54b",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/ai/ai-artifact.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/ai-history.component.ts",
+      "source_sha256": "4f0b606d584cfee21c9294e0329b0431e9499b03b00e396a02ad406f4b60251c",
+      "template_file": "apps/web/src/app/ai/ai-history.component.ts",
+      "template_sha256": "8d94292f15a23445354cf371c55153045697ad7774226e9fc85b3883d9289304",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/ai/ai-history.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/brand-voice-workspace.component.ts",
+      "source_sha256": "32e10047f863bb3f8de92c8d1923707dc3bf1a6f7bc44312c874fd20783cd97a",
+      "template_file": "apps/web/src/app/ai/brand-voice-workspace.component.ts",
+      "template_sha256": "afc909e5c21f84d8c7b14f3d45a882b94d8344dfb9a87f6f554217d66b3c8b6b",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/preset-workspace.component.ts",
+      "source_sha256": "47eedd1ac280c012b3deb5c4d4c7e4f73bcc3fd8772a548181fb54076ef4d75f",
+      "template_file": "apps/web/src/app/ai/preset-workspace.component.ts",
+      "template_sha256": "72d00601e6a036812063874c85ebedece0af254605fd0bf814255d55a516b524",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/ai-usage.component.ts",
+      "source_sha256": "280015037d466401da371dcb90814adec68493ee86872ce82cc998b66bfbb908",
+      "template_file": "apps/web/src/app/ai/ai-usage.component.ts",
+      "template_sha256": "7f0dd35ed46244a66c696d233b4aa7766a47cf0e323f450145f1ce61900fabc2",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/ai/ai-provider-settings.component.ts",
+      "source_sha256": "bfb9ca5c1203bbe31f1040f87b14b4a936d12ae9544862572fe76c69226dba09",
+      "template_file": "apps/web/src/app/ai/ai-provider-settings.component.ts",
+      "template_sha256": "e9c9345920d2cff25287f81cf67a58122ab3450caec9a2fc829df0496b0f49ef",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/wordpress-settings.component.ts",
+      "source_sha256": "2f8d8be6b0346c63c683bca933460056cf1d71d8e68733dfdeebc142e5ebfcfa",
+      "template_file": "apps/web/src/app/publishing/wordpress-settings.component.ts",
+      "template_sha256": "d5081f1952f9222c926b67f21e61cc1269f215b8c604007c535b592cd1494f01",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/shopify-settings.component.ts",
+      "source_sha256": "8c8a2a066662f06d9caca63e06d0ee78677c66ed3a120caf75461617a0e054c5",
+      "template_file": "apps/web/src/app/publishing/shopify-settings.component.ts",
+      "template_sha256": "f621552ae430bbb7df670eba9f250b5cfebfbc71a5d4164f50063d8a2c6c7d73",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/publishing/shopify-settings.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/media/media-list.component.ts",
+      "source_sha256": "5c0b9219c0617a71ff27ea2d967b29738479a05d3b7c2cb987324edcf2be21c2",
+      "template_file": "apps/web/src/app/media/media-list.component.ts",
+      "template_sha256": "cdba05286640db0da9b28fa4f3f7b67f193e27c1cb7026d6821847d7310110af",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/media/media-list.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/media/media-upload.component.ts",
+      "source_sha256": "767deaf654717633c3e5cdbe66f6dfdc2747339104d8bf566076d61d55b0a033",
+      "template_file": "apps/web/src/app/media/media-upload.component.ts",
+      "template_sha256": "e7addacb1f7abf14a59c14126bba7225c6cc577aef30869e9cdf46b7667d26dd",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/media/media-upload.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/media/media-details.component.ts",
+      "source_sha256": "09341c84d548d4c206923bee41b2766d132143f0c5e802077a09532eea3c31cc",
+      "template_file": "apps/web/src/app/media/media-details.component.ts",
+      "template_sha256": "6d02c7422fc8c1342fd3d8525ba3a60433407101edc5e5ebfd63b996f03dc49f",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/publishing-dashboard.component.ts",
+      "source_sha256": "b028cc384985a4f70705351b482d234529f4b014f38debd25a10b4f5e364090c",
+      "template_file": "apps/web/src/app/publishing/publishing-dashboard.component.ts",
+      "template_sha256": "812d2d4609e8e82e07228d9c2e2b466c080bd161589967b9f67629acb652b7b5",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/destination-list.component.ts",
+      "source_sha256": "0d43decfe0b5a46b11090d93ebdf8b5b0a1b3e065823cc76f144978d0c034162",
+      "template_file": "apps/web/src/app/publishing/destination-list.component.ts",
+      "template_sha256": "63f708af0f10c8586352d607dd8581ed479e48ddec20432ee5504dcb50703252",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/destination-form.component.ts",
+      "source_sha256": "e0292f769ba7f23cbcdd209a738fc0c549531abc457a145d9771c4b26ceb9d1e",
+      "template_file": "apps/web/src/app/publishing/destination-form.component.ts",
+      "template_sha256": "e77185152428b35a37c0249a8f05d91d63e350a937f7f8247205cfeb34c5e6d3",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/destination-details.component.ts",
+      "source_sha256": "c0819e77f1a4182b83b38e9b8e152c2fa48d119633102b4bc34299600a7acfac",
+      "template_file": "apps/web/src/app/publishing/destination-details.component.ts",
+      "template_sha256": "26ffef8ee573dff4110c4eb7d4b1357d1c7965b8d752d69e5c2247b0aff86319",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/publish-new.component.ts",
+      "source_sha256": "9e833f011be9917354563e1ddee72869c740742b24d05a514c588254a4f7dd85",
+      "template_file": "apps/web/src/app/publishing/publish-new.component.ts",
+      "template_sha256": "b1ae1c7e6ab5305be666912690569cfb0aaf7baf3bdf780d908d50d974a745b3",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/publishing/publish-new.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/execution-list.component.ts",
+      "source_sha256": "101519672b46d267f0de18ed370da323f0bc7e53cd8ae0e7e1f59e0c06689502",
+      "template_file": "apps/web/src/app/publishing/execution-list.component.ts",
+      "template_sha256": "2c118e653fa5b8e517c327f3d2339218f61008185956517c57581665a3ef2334",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/execution-details.component.ts",
+      "source_sha256": "73174717cdd8f036c120e6b5a0877fef1f30260941173fd02de5d7ac69521465",
+      "template_file": "apps/web/src/app/publishing/execution-details.component.ts",
+      "template_sha256": "0c779e770c91895a091d964dacbbaa4e6fdccdf683504c5ab5435e056f0d166c",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/schedules.component.ts",
+      "source_sha256": "bbcfaec3ee7a81f4e0a32dbf058f688183f2076535015af9725e4afc780bfe1b",
+      "template_file": "apps/web/src/app/publishing/schedules.component.ts",
+      "template_sha256": "676df091a0c061ca61c3a524918a533e6432372243bddb819fe7de5d8659d681",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/schedule-details.component.ts",
+      "source_sha256": "323657309f13af4bf5cb8b51a75a5f2f46f93b052f1e60d5cf3b6d2caa2fcc87",
+      "template_file": "apps/web/src/app/publishing/schedule-details.component.ts",
+      "template_sha256": "5b0c912928ef332eb8b21dfeedca508ed7d6ff79d8b23834c211ba2fa54b1fe6",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/jobs.component.ts",
+      "source_sha256": "693cd2f52697eb0758e216ca62d53b067865a8e0fe6c697abe025114f9295747",
+      "template_file": "apps/web/src/app/publishing/jobs.component.ts",
+      "template_sha256": "81ace6a31ffb2945cf0f8eb3a879fbe919fcd74733d1cf7a6a8bd35df1312b6c",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/job-details.component.ts",
+      "source_sha256": "ae88926c108d57ad364f55dd30a613d81187a538a9435821a6113e37c014a77b",
+      "template_file": "apps/web/src/app/publishing/job-details.component.ts",
+      "template_sha256": "8e67b21328560d918c06f0aef6b11a5c61abe7944bd61bae2fa8370df86515d0",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/workers.component.ts",
+      "source_sha256": "2f812552923c5ab7ae5d94c819593e4ee76920f4cd511ef25e6c3dfb8ad56e22",
+      "template_file": "apps/web/src/app/publishing/workers.component.ts",
+      "template_sha256": "09ec635c35e7be8679f7c9a72d0dcfa0fe930f20049dba68dd40c4c12db7d07b",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/worker-details.component.ts",
+      "source_sha256": "d1f10a62f44a7e6983faf2ead7e9089aac92d75bc89705a68b15c7936eaabf6f",
+      "template_file": "apps/web/src/app/publishing/worker-details.component.ts",
+      "template_sha256": "0aa64f18f937868f9582c51559070afcf92c8b39acd1a93491dc4cdb5de1805d",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/workflows/workflow-list.component.ts",
+      "source_sha256": "2c17b63c4e2c2a638038fd416032eea8e0ec97b5a99f3ae6152e20e345096777",
+      "template_file": "apps/web/src/app/workflows/workflow-list.component.ts",
+      "template_sha256": "03c25c6236b84b70d490e3c9116f1790bd38a91f9202ff043d73285e2860f877",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/workflows/workflow-new.component.ts",
+      "source_sha256": "96efd1c41b35978c45280a7c8996c0637dd7329034a65cb908518511d98b6117",
+      "template_file": "apps/web/src/app/workflows/workflow-new.component.ts",
+      "template_sha256": "915480e960a027ce6193e43445d19469c99b2f01a383a44fd47718ce0d9b7699",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/workflows/workflow-details.component.ts",
+      "source_sha256": "0c3ffbb7a40915ba2fd186deb29bdc87dd91c7074cf4436a61917510c2cb41f4",
+      "template_file": "apps/web/src/app/workflows/workflow-details.component.ts",
+      "template_sha256": "9bf7133365aa4352efcca5db74cb262dff506182b50e1e9e31e81b00b71cb80f",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/operations/approvals.component.ts",
+      "source_sha256": "670b14b8086dfb764a3f6b6efa690e256b540cfe36946787c03653ca5d456c81",
+      "template_file": "apps/web/src/app/operations/approvals.component.ts",
+      "template_sha256": "bcedf9e207256faa0ab183d4c3303ee79dee360deb86e222649ac5b715a47600",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/operations/control-center.component.ts",
+      "source_sha256": "caebb1999189157b7178833c74a65c0058dd88ef2af18be4c1ffb796e8a0c21f",
+      "template_file": "apps/web/src/app/operations/control-center.component.ts",
+      "template_sha256": "5521bf9f6e156d9792b46557c5d2fed65df9d4905acdc80e377345cae665afdb",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/operations/control-center.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/operations/health.component.ts",
+      "source_sha256": "7b0ab8f0b1995143a26943c70468e6d233084e5afa03025666d1e5e7cf544d90",
+      "template_file": "apps/web/src/app/operations/health.component.ts",
+      "template_sha256": "bd745fa66b935ae1a6f72cb8c7af92e822e82c050c822779b30df0320873faa6",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/operations/recovery.component.ts",
+      "source_sha256": "389fa95b966646dd1e2107a561309e0972bc013192f601e6a56698a9808e97d8",
+      "template_file": "apps/web/src/app/operations/recovery.component.ts",
+      "template_sha256": "d520e24ce1c9aa686566fcc67b18a8009ef3097564d763a3edf56b0c5580393e",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/operations/backups.component.ts",
+      "source_sha256": "1eed1ffbbfd2ddc07c7bfafab255e69f792dc779747027b0473a6ce704ec0818",
+      "template_file": "apps/web/src/app/operations/backups.component.ts",
+      "template_sha256": "b9674be78cc4b9b7add582d58de258d4bd57d1c994a4469b7786205838b09ff1",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/operations/execution-history.component.ts",
+      "source_sha256": "fa2fff6b89a957d4d7dbfec02440fdd9a9eaae6e5de801ea4b08a8812e669ad3",
+      "template_file": "apps/web/src/app/operations/execution-history.component.ts",
+      "template_sha256": "e0543d904736d2e488c4aeb3f31f3960459f2fc0b5a8dfd4fe433775e5a9e83d",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/operations/provider-settings.component.ts",
+      "source_sha256": "78978814d5fc59b83fea0779611ef56f6e138f0f7b0a4de39c390af7b4c5c645",
+      "template_file": "apps/web/src/app/operations/provider-settings.component.ts",
+      "template_sha256": "f910a28ad6f78dfe5bc25b8a7c56a46248909fe35517dbf2d9ab604b984dd06b",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/operations/settings.component.ts",
+      "source_sha256": "45287883137477e446dca4dafde3c4686edc242632dc1e24b25f16f2684c63c8",
+      "template_file": "apps/web/src/app/operations/settings.component.ts",
+      "template_sha256": "9e01cd00bd7034b02cb0bf803c062809fe426e373c017e1054137fafa7bfe498",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/supplier-shortlisting.component.ts",
+      "source_sha256": "b7ca0ac2d7d1ba5bbdb6365c3f34c25721f11884f85c609a8535c396e906b602",
+      "template_file": "apps/web/src/app/intelligence/supplier-shortlisting.component.ts",
+      "template_sha256": "7e977a904c9281b523fcbb5e05a112261ea84d712a73c5a1f9c96823f87f2843",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/supplier-shortlisting.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/supplier-portfolio-workspace.component.ts",
+      "source_sha256": "a85f69256582c5b45466c30cdf858f35a63d867b2f77ce73ae250e85c98e37a9",
+      "template_file": "apps/web/src/app/intelligence/supplier-portfolio-workspace.component.ts",
+      "template_sha256": "d3d498be3ba8b5ee6db55bd85295830040b3e7a336848f846c4486b9286d0fc2",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/supplier-portfolio-workspace.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/cross-marketplace-supplier.component.ts",
+      "source_sha256": "5af3166ec21f73a741c9411ff26f8d6c3feb9263ddd6cf91eb7cbd4ac30350b9",
+      "template_file": "apps/web/src/app/intelligence/cross-marketplace-supplier.component.ts",
+      "template_sha256": "0f8536cdb22021bc734a6e72c7b94300be0cf5f866a9b03bf9d59bdb64657116",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/cross-marketplace-supplier.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/app.component.ts",
+      "source_sha256": "45620875cd58350a81229d950cc8815f0a851b05f034e26938670d70ea4c4d02",
+      "template_file": "apps/web/src/app/app.component.html",
+      "template_sha256": "54d126d52825fe96c0fcb421ad1c331c1f5e8e0eea3adf30a0becbdf92d49292",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/app.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/campaigns/catch-up-dialog.component.ts",
+      "source_sha256": "2704ba469de2a3534a39b99337641f9d31bd1dcc0ca69940cd9138c0fc540265",
+      "template_file": "apps/web/src/app/campaigns/catch-up-dialog.component.ts",
+      "template_sha256": "62e0a50df2fc4029b5e8d9e84ec01690d9225ab746502e02089aebc242a7d5c3",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/campaigns/reschedule-dialog.component.ts",
+      "source_sha256": "f3ecfd6fab401a8f49c568818ae60f6da7530eb4b133f858f375934224ca7d33",
+      "template_file": "apps/web/src/app/campaigns/reschedule-dialog.component.ts",
+      "template_sha256": "e6bc45bc2e352b241260daa64b44fede2b6ed2f743c1b2d8110efd733f670e56",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/campaigns/reschedule-dialog.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/catalog/catalog-cost-estimate.component.ts",
+      "source_sha256": "d6518e5e5102e57686d614e1e2a954de17ac805bc5dfdb59468c354f11620b83",
+      "template_file": "apps/web/src/app/catalog/catalog-cost-estimate.component.ts",
+      "template_sha256": "b41125d69e53c1ea71c4696d7eb4cdafdb2a11b83ed908c609d2ef18577fa8fd",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/commerce-journey-context.component.ts",
+      "source_sha256": "e70af0f287b6df82ce35f47c6fe098e93f2847f122daef74937161d28a3cae5a",
+      "template_file": "apps/web/src/app/commerce-journey-context.component.ts",
+      "template_sha256": "28dc0f5c106798162592032005c0579da76462e32b0141dfabf55ce2702e067b",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/commerce-journey-stepper.component.ts",
+      "source_sha256": "6d81d5b22048b4495e1c4c3023fb22578b0fe3d13c9ae2f368ccdccb6257868b",
+      "template_file": "apps/web/src/app/commerce-journey-stepper.component.ts",
+      "template_sha256": "c6ba1ec1fe9e085c3c3eee7acb7462185b46a4cb0cc5d28f71b64916e3a47d69",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/commerce-journey-stepper.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/commerce-journey-summary.component.ts",
+      "source_sha256": "684b0695c9f004661f1ca954d57aff2b13004b42c4e73831c129c0cdac4fe6a2",
+      "template_file": "apps/web/src/app/commerce-journey-summary.component.ts",
+      "template_sha256": "80f285f93f4c38256c0e2c06a37bfd3772aee2b0560ce6d0ce27cea9596983e5",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/commerce-journey-summary.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/commerce-next-action.component.ts",
+      "source_sha256": "12a096d1f0560bdb839f1e7fac3c072ea0eb86171733f6baaee265aa2a6864fc",
+      "template_file": "apps/web/src/app/commerce-next-action.component.ts",
+      "template_sha256": "ba0e6df84231721ac74d6bf1c569d50bbed55dfc3a6a396bd41dce30bd33c9d3",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/commerce-next-action.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/economic-evidence-note.component.ts",
+      "source_sha256": "0824711f21dbe7672d2554418bc9252f5f2df5399f7f257eca136dcd1926d59f",
+      "template_file": "apps/web/src/app/intelligence/economic-evidence-note.component.ts",
+      "template_sha256": "4298c434f19fbf211534e44525dc4981f70c360f05fc50a2d1e778167e23bb65",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/economic-evidence-note.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/opportunity-next-actions.component.ts",
+      "source_sha256": "cabc451c999179019a6eedd8c83c489d2a8ff0652569dea922f000f134b0c13c",
+      "template_file": "apps/web/src/app/intelligence/opportunity-next-actions.component.ts",
+      "template_sha256": "6118a78ec28e2952ebd28cf8da2fd754b9028276c8fd803628ae2d0bce86ef33",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/product-discovery-review.component.ts",
+      "source_sha256": "0ad886c0586ca1487603f77f2aabf24e8fd33f58ddea95267dcf599f0f1f9c49",
+      "template_file": "apps/web/src/app/intelligence/product-discovery-review.component.ts",
+      "template_sha256": "891fc5924ed284e03742c4334eaf24466c3b42461148c58cb5a4fe6ac9e910c6",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/product-discovery-review.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/intelligence/supplier-journey-nav.component.ts",
+      "source_sha256": "85d9902443b4dec19c730d64339f01033a04d673301ed3b2935f77023a869a97",
+      "template_file": "apps/web/src/app/intelligence/supplier-journey-nav.component.ts",
+      "template_sha256": "d0caf6fd7b540e7f1aa4e437df2a881b77f011560981cb124574d8c7d21387f9",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/intelligence/supplier-journey-nav.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/marketplace-inventory.component.ts",
+      "source_sha256": "ad918808aeddf86937d464658dde2f1019344dcad8d8930f43acf953cc5698da",
+      "template_file": "apps/web/src/app/marketplaces/marketplace-inventory.component.ts",
+      "template_sha256": "4f66f6ad7803ad29df520f89d0c87b5cf534129ab7b9bd39098edb2ad4240ebd",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/marketplaces/marketplace-orders.component.ts",
+      "source_sha256": "f00c65409884fe756b3a185764b3ba417d95daccbd1a3f5e184e0a827cb0d967",
+      "template_file": "apps/web/src/app/marketplaces/marketplace-orders.component.ts",
+      "template_sha256": "08b6b71df09fccd8e7da9fd5015b04061879ef8e25ba30400c16561c995b7f01",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/operations/operations-home.component.ts",
+      "source_sha256": "8597fa40a14320268208306968520c49dcc9ab9d8be237e8d74ed000e22d6bfb",
+      "template_file": "apps/web/src/app/operations/operations-home.component.ts",
+      "template_sha256": "8e22016217c5896ca7fd1e127b5311c40cb63cc82d1d02a9f3f8e3a9b4177a33",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/attempt-timeline.component.ts",
+      "source_sha256": "5a8a0b10c7b8afb4c08560fd7e14b0ca1e9d6519d613d992a1e08e30af9653b6",
+      "template_file": "apps/web/src/app/publishing/attempt-timeline.component.ts",
+      "template_sha256": "62fb89132069553b438c671a14c2d0658988f4ecd222245593e857511d1f6fd6",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/publishing/attempt-timeline.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/publishing/publication-preview.component.ts",
+      "source_sha256": "10d2f7d922704fa33389d7cb9b2b6a61ba6259a5868c40ba5bc84d06ef9a973c",
+      "template_file": "apps/web/src/app/publishing/publication-preview.component.ts",
+      "template_sha256": "0a43fa91a0d6a601bf90082361e6c0a20c3d209ad918a2beaf5126ade74a8dc5",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/publishing/publication-preview.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/shared/breadcrumbs.component.ts",
+      "source_sha256": "3b5b9c4dfc71398b23b4145a9b29aa4e4152129fcbcf25cc473ef30a6fc6da8c",
+      "template_file": "apps/web/src/app/shared/breadcrumbs.component.ts",
+      "template_sha256": "f2217752773708c3463505758b24f03d5b9ca8102aa9ff22d4c2fbcb81fbd4d2",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/shared/business-entity-selectors.component.ts",
+      "source_sha256": "f48ef4626e506e8bda5b0027f89600b48703aba684d60b8c99487e6ae35c38f0",
+      "template_file": "apps/web/src/app/shared/business-entity-selectors.component.ts",
+      "template_sha256": "911133e15fcffa8b252054e027416f80e8aa2943d37e1e1e8452cce01af5618d",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/shared/business-entity-selectors.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/shared/commerce-journey-nav.component.ts",
+      "source_sha256": "896655c474a51d12b8effb7930e0ab7bdab4722ac3878e6bdfb1b791f7c3456b",
+      "template_file": "apps/web/src/app/shared/commerce-journey-nav.component.ts",
+      "template_sha256": "ea29993cfcba10bd3c014a72ade2357ff003f558843db3cf16a1d286c07b214d",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/shared/commerce-journey-nav.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/shared/evidence-card.component.ts",
+      "source_sha256": "b7764c0024e60b06bb5bd6dbaa3d0d2e6581d7efb2f16346fb7a3f6e0bf37436",
+      "template_file": "apps/web/src/app/shared/evidence-card.component.ts",
+      "template_sha256": "c8098b4709a958d6f1472e3119621070726aedce56518796988001d2f3c25fed",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/shared/evidence-card.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/shared/growth-journey-nav.component.ts",
+      "source_sha256": "3e335fd9780555b89862e148e58defa883c2a5e9561d666dec35d2f58592bbe1",
+      "template_file": "apps/web/src/app/shared/growth-journey-nav.component.ts",
+      "template_sha256": "9e11a70d2a5a3d8fde92aee6b44b03a13ccaf1408074299eadd902e7fb7223a5",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/shared/growth-journey-nav.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/shared/page-header.component.ts",
+      "source_sha256": "1be36c00bc3c890b5f7ec97fb5b1fcb802e8327f5a4ae513640418f7cda47dec",
+      "template_file": "apps/web/src/app/shared/page-header.component.ts",
+      "template_sha256": "b6e9a1f51f6a13d4ef130c8dd821b00ca4f52b18e51623ec4bb0fa2831f927a1",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/shared/seller-navigation.component.ts",
+      "source_sha256": "8bdd6f1b2ff7047d73435bdf1b97752eb19cea13560d9630cd8b53c13fe1970d",
+      "template_file": "apps/web/src/app/shared/seller-navigation.component.ts",
+      "template_sha256": "1e87e2628e22a81fe4a8c182182f775b1e593e204b09f160d0401c4c6c5e1564",
+      "unchanged_from_baseline": true,
+      "conventional_spec": "apps/web/src/app/shared/seller-navigation.component.spec.ts",
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/shared/state-components.ts",
+      "source_sha256": "23e1931dddd74eaaafe5d3f490df42c2eae9034d80eb35da0e8f680c56373829",
+      "template_file": "apps/web/src/app/shared/state-components.ts",
+      "template_sha256": "ab64876d69f47b3b31d757f764b7cb5358187b396b9918f43989cd89d2ed59db",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/shared/status-badge.component.ts",
+      "source_sha256": "53fbb88502c135ca84514bd34a990e4f48db457b473c61c648901bf9b3ff1d00",
+      "template_file": "apps/web/src/app/shared/status-badge.component.ts",
+      "template_sha256": "afe6099ad7c4c5aebfa4a28743c75f910bbb0beb1af29634da382666ceb1daaa",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    },
+    {
+      "file": "apps/web/src/app/workflows/workflow-timeline.component.ts",
+      "source_sha256": "ca1541faa7c0610cc5b78024976997917b918e0036eac3f5a3ee52eb1e71bc7d",
+      "template_file": "apps/web/src/app/workflows/workflow-timeline.component.ts",
+      "template_sha256": "018e37d60fdb198afc34d471238c88e20ef25881c2e57a157ac10ad07ff994dc",
+      "unchanged_from_baseline": true,
+      "conventional_spec": null,
+      "test_execution": "NOT EXECUTED",
+      "test_mapping_limit": "Same-name spec lookup only; absence is not proof of no test coverage."
+    }
+  ],
+  "route_sha256": "c4d4eeb923b5f339be85dbf55a53e14133214fc65c0590feb1ed51f0d914823c",
+  "lock_unchanged": true
+}

@@ -10,7 +10,6 @@ import pytest
 import test_ai_integration as integration_helpers
 from sqlalchemy import select
 from test_ai_integration import ORIGIN, setup_context
-
 from vayujit_api.identity.models import User
 from vayujit_api.intelligence.models import IntelligenceOpportunity
 from vayujit_api.intelligence.sourcing_models import (
@@ -227,7 +226,11 @@ def test_canonical_sourcing_e2e_lineage_timing_and_replay(client: Any) -> None:
         f"/api/v1/intelligence/sourcing/rfqs/{rfq['id']}/compare", headers=ORIGIN
     )
     assert comparison.status_code == 200
-    assert comparison.json()["status"] == "comparable"
+    assert comparison.json()["status"] == "NEEDS_EVIDENCE"
+    assert comparison.json()["comparable"] is False
+    assert comparison.json()["ranking_eligible"] is False
+    assert comparison.json()["ranking"] == []
+    assert all(row["normalized"]["unit_price"] is None for row in comparison.json()["rows"])
     negotiation = _post(
         client,
         "/api/v1/intelligence/sourcing/negotiations",

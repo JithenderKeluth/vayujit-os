@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-18",
+  "historical_offline_execution_record": true,
+  "subsequent_authorized_persistence_replay": "docs/product-extension/selected-goal-persisted-replay-results.json",
+  "baseline": "b7b7a77",
+  "audit": {
+    "items": 52,
+    "unique_ids": 52,
+    "acceptance_strings_match_source_plan": true,
+    "all_authority_test_evidence_paths_exist": true,
+    "counts": {"EXISTING VERIFIED": 7, "EXISTING PARTIAL": 36, "DEFECT": 4, "MISSING": 2, "DEFERRED": 3},
+    "scope": "Source/contract and retained bounded QA evidence audit, not 52 newly executed acceptance suites"
+  },
+  "package": {
+    "ids": ["VEX-003", "VEX-050"],
+    "root": "Shared guidance used newest active journey despite an explicit saved goal; shared Business Agent links omitted goal identity",
+    "authority": "Existing authenticated owner-scoped GET /api/v1/commerce-journeys/{id}",
+    "no_backend_or_schema_change": true,
+    "status": "VERIFIED OFFLINE / PERSISTED VERIFICATION BLOCKED",
+    "authentication": "SIMULATED; test-only login form and fixture state",
+    "url_context": "VERIFIED goal_id on entry/navigation/reload",
+    "save_reload": "VERIFIED IN FIXTURE MEMORY ONLY; not PostgreSQL",
+    "new_database_lifecycle_operations": 0,
+    "live_provider_actions": 0,
+    "permanent_golden_operations": 0
+  },
+  "pre_fix": {
+    "angular": {"passed": 3, "failed": 9, "total": 12},
+    "browser": {"passed": 4, "status": "DEFECT_REPRODUCED", "report": "tmp/qa-goal-context/evidence-before-1794944242185/report.json"}
+  },
+  "final_results": {
+    "focused_angular": {"passed": 39, "failed": 0, "files": 7},
+    "full_angular": {"passed": 478, "failed": 0, "skipped": 0, "files": 93},
+    "node_qa": {"passed": 188, "failed": 0, "skipped": 0, "includes_new_fixture_tests": 6},
+    "new_goal_scope_tests": 16,
+    "new_http_tests": 2,
+    "goal_browser": {
+      "passed": 16, "failed": 0,
+      "browser": "Chrome 157.0.8103.78",
+      "viewports": [[1440,1000],[390,844]],
+      "report": "tmp/qa-goal-context/evidence-after-1794944330828/report.json",
+      "axe_scans": 2, "axe_violations": 0, "axe_incomplete": 0,
+      "page_exceptions": 0, "external_origin_attempts": 0,
+      "servers_stopped": [true,true], "browser_closed": true
+    },
+    "three_preserved_handoffs": {
+      "passed": 54, "failed": 0,
+      "report": "tmp/qa-handoff-offline/evidence-integrated-replay-1794944057130/report.json",
+      "axe_scans": 20, "axe_violations": 0, "axe_incomplete_scan_occurrences": 6,
+      "manual_review_entries": 4,
+      "accessibility_disposition": "Original axe uncertainty retained; not full accessibility PASS",
+      "servers_stopped": [true,true], "browser_closed": true
+    },
+    "production_build": {"status": "PASS", "initial_bundle_kb": 426.32, "new_budget_warning_emitted": false},
+    "lint": {"status": "PASS", "errors": 0, "existing_campaign_lifecycle_warnings": 2},
+    "typescript_app_no_emit": "PASS",
+    "node_syntax": "PASS",
+    "changed_code_prettier": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "intermediate_failures_preserved": [
+    {"check": "Initial lint", "failure": "New HTTP test expect inference", "correction": "Explicit Vitest import; lint and affected tests rerun successfully"},
+    {"check": "Canonical-field fixture refinement", "report": "tmp/qa-goal-context/evidence-after-1794944245851/report.json", "passed": 1, "failed": 1, "failure": "Synthetic handler compared deserialized constraints array by reference", "correction": "Compare exact JSON values; JSON-roundtrip regression and all 188 self-tests plus final 16 browser checks pass; no production assertion suppressed"}
+  ],
+  "preserved_risks": ["WP7B Gate A inherited PASS; Gate B NOT PASSED; application INCOMPLETE", "Essential login boundary 2.0857912059328765:1 remains a confirmed defect", "Outstanding speech, native zoom and contrast-applicability checks", "Two Catalog manual text-contrast passes retained separately from axe incomplete results", "Historical Ads502", "PostgreSQL timestamp attribution", "Financial-history scope", "Live-provider/remote publication unsupported certification", "Parked PC-first backup/restore"],
+  "next_authorization": "Exactly one fresh signed/token-marked QA database on the existing attested dedicated loopback instance, one synthetic owner/two goals, providers DISABLED, real login and independent read-only context readback, guarded cleanup and independent absence; no old lifecycle authority reused",
+  "stop": "No next implementation package started; no branches, commits or pushes"
+}

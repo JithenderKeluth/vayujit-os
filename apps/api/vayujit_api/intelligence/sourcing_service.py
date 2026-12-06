@@ -48,8 +48,13 @@ def dump(row: object) -> dict[str, object]:
     return {k: v for k, v in vars(row).items() if k != "_sa_instance_state"}
 
 
-def get_owned(db: Session, model: Any, owner_id: uuid.UUID, row_id: uuid.UUID):
-    row = db.scalar(select(model).where(model.id == row_id, model.owner_id == owner_id))
+def get_owned(
+    db: Session, model: Any, owner_id: uuid.UUID, row_id: uuid.UUID, *, lock: bool = False
+):
+    query = select(model).where(model.id == row_id, model.owner_id == owner_id)
+    row = db.scalar(
+        query.with_for_update().execution_options(populate_existing=True) if lock else query
+    )
     if row is None:
         raise HTTPException(404, "Sourcing record not found.")
     return row
@@ -84,8 +89,28 @@ def _require_same_quote(db: Session, existing: SupplierQuote, data: QuoteCreate)
             SupplierQuoteVersion.version == existing.version,
         )
     )
-    if snapshot != data.model_dump(mode="json"):
+    submitted = _quote_snapshot(data)
+    if isinstance(snapshot, dict):
+        snapshot = dict(snapshot)
+        # A precondition is not new commercial content; a completed exact-key replay
+        # has already allocated its version. Preserve the original in the snapshot.
+        snapshot.pop("expected_previous_version", None)
+        submitted.pop("expected_previous_version", None)
+        # Historical JSON stored a float; exact Decimal equivalence keeps legacy replays.
+        from decimal import Decimal
+
+        snapshot["unit_price"] = str(Decimal(str(snapshot["unit_price"])).normalize())
+        submitted["unit_price"] = str(Decimal(str(submitted["unit_price"])).normalize())
+    if snapshot != submitted:
         raise HTTPException(409, "Quote replay changed; record a new explicit quote version.")
+
+
+def _quote_snapshot(data: QuoteCreate) -> dict[str, Any]:
+    snapshot = data.model_dump(mode="json")
+    for key in ("commercial_terms", "expected_previous_version"):
+        if snapshot.get(key) is None:
+            snapshot.pop(key, None)
+    return snapshot
 
 
 def create_requirement(db, owner, data):
@@ -292,6 +317,10 @@ def dispatch_rfq(db, owner, rfq, status):
 
 
 def create_quote(db, owner, data):
+    from vayujit_api.intelligence.quote_commercial_terms import TERMS_KEY
+
+    if data.commercial_terms is not None and data.expected_previous_version is None:
+        raise HTTPException(422, "Refresh supplier quotes and supply expected_previous_version.")
     if db.get_bind().dialect.name == "postgresql":
         # Serialize version allocation and exact-key replay independently. An
         # IntegrityError must never return a different request's quote version.
@@ -300,7 +329,7 @@ def create_quote(db, owner, data):
             f"sourcing-quote-version:{owner.id}:{data.rfq_id}:{data.supplier_id}",
         ):
             db.execute(text("SELECT pg_advisory_xact_lock(hashtext(:key))"), {"key": lock})
-    rfq = get_owned(db, RequestForQuote, owner.id, data.rfq_id)
+    rfq = get_owned(db, RequestForQuote, owner.id, data.rfq_id, lock=True)
     get_owned(db, Supplier, owner.id, data.supplier_id)
     if not db.scalar(
         select(RFQSupplier).where(
@@ -331,6 +360,19 @@ def create_quote(db, owner, data):
         )
     )
     version = int(prior or 0) + 1
+    if data.expected_previous_version is not None and data.expected_previous_version != int(
+        prior or 0
+    ):
+        raise HTTPException(
+            409, "Quote terms changed. Refresh and explicitly prepare a new quote version."
+        )
+    payload = dict(data.payload)
+    if data.commercial_terms is not None:
+        payload[TERMS_KEY] = {
+            "terms": data.commercial_terms.model_dump(mode="json"),
+            "provenance": "SELLER_ENTERED_UNVERIFIED",
+            "original_unit_price": str(data.unit_price),
+        }
     row = SupplierQuote(
         owner_id=owner.id,
         rfq_id=rfq.id,
@@ -342,7 +384,7 @@ def create_quote(db, owner, data):
         currency=data.currency.upper(),
         unit_price=data.unit_price,
         moq=data.moq,
-        payload=data.payload,
+        payload=payload,
         evidence_refs=data.evidence_refs,
         idempotency_key=data.idempotency_key,
         created_at=now(),
@@ -370,7 +412,7 @@ def create_quote(db, owner, data):
             owner_id=owner.id,
             quote_id=row.id,
             version=version,
-            snapshot=data.model_dump(mode="json"),
+            snapshot=_quote_snapshot(data),
             created_at=now(),
         )
     )
@@ -406,21 +448,64 @@ def create_quote(db, owner, data):
     return row
 
 
-def compare_quotes(db, owner, rfq_id):
+def compare_quotes(db: Session, owner: Any, rfq_id: uuid.UUID) -> dict[str, Any]:
+    from vayujit_api.intelligence.legacy_quote_comparability import (
+        project_legacy_quotes,
+    )
+
+    rfq = get_owned(db, RequestForQuote, owner.id, rfq_id)
+    snapshot = db.scalar(
+        select(SourcingRequirementVersion).where(
+            SourcingRequirementVersion.owner_id == owner.id,
+            SourcingRequirementVersion.requirement_id == rfq.requirement_id,
+            SourcingRequirementVersion.version == rfq.requirement_version,
+        )
+    )
     rows = list(
         db.scalars(
             select(SupplierQuote)
             .where(SupplierQuote.owner_id == owner.id, SupplierQuote.rfq_id == rfq_id)
-            .order_by(SupplierQuote.supplier_id, SupplierQuote.version)
+            .order_by(SupplierQuote.supplier_id, SupplierQuote.version, SupplierQuote.id)
         )
     )
-    currencies = {r.currency for r in rows}
-    return {
-        "rfq_id": str(rfq_id),
-        "comparable": len(currencies) <= 1,
-        "status": "comparable" if len(currencies) <= 1 else "NOT DIRECTLY COMPARABLE",
-        "quotes": [dump(r) for r in rows],
-    }
+    originals = [dump(r) for r in rows]
+    if rows:
+        lines = list(
+            db.scalars(
+                select(SupplierQuoteLine)
+                .where(
+                    SupplierQuoteLine.owner_id == owner.id,
+                    SupplierQuoteLine.quote_id.in_([r.id for r in rows]),
+                )
+                .order_by(
+                    SupplierQuoteLine.quote_id,
+                    SupplierQuoteLine.kind,
+                    SupplierQuoteLine.id,
+                )
+            )
+        )
+        for original in originals:
+            original["recorded_lines"] = [
+                dump(line) for line in lines if line.quote_id == original["id"]
+            ]
+    result = project_legacy_quotes(
+        rfq_id=str(rfq.id),
+        requirement_version=rfq.requirement_version,
+        requirement_payload=snapshot.payload if snapshot is not None else None,
+        quotes=originals,
+        evaluated_at=now(),
+    )
+    result["quotes"] = [dump(r) for r in rows]  # Original legacy envelope retained.
+    from vayujit_api.intelligence.recorded_quote_normalization import (
+        comparison_evaluation_fingerprint,
+        normalize_recorded_quotes,
+    )
+
+    result["recorded_price_comparison"] = normalize_recorded_quotes(
+        result, snapshot.payload if snapshot is not None else None
+    )
+    result["evaluation_fingerprint"] = comparison_evaluation_fingerprint(result)
+    return result
 
 
 def create_sample_request(db, owner, data):
@@ -1048,6 +1133,7 @@ MATERIAL_RFQ_FIELDS = {
 
 
 def revise_rfq(db, owner, rfq, payload):
+    rfq = get_owned(db, RequestForQuote, owner.id, rfq.id, lock=True)
     if rfq.dispatch_status == "sent_manually" or rfq.status in {
         "dispatched_manually",
         "closed",

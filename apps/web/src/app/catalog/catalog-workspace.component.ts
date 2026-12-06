@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { afterRenderEffect, ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal, viewChildren } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import type {
@@ -76,6 +76,12 @@ interface VariantEditState {
             retryLabel="Retry"
             (retry)="loadDetail()"
           />
+          <p>
+            This product may be missing, deleted or inaccessible to this account. No other product
+            was opened. Review your selected opportunity and its product link, or retry if access
+            has been restored.
+          </p>
+          <a routerLink="/intelligence/product-opportunities">Review product opportunities</a>
         } @else if (detail()) {
           <app-page-header
             eyebrow="Seller Catalog / Product master"
@@ -473,14 +479,29 @@ interface VariantEditState {
             <p class="muted">
               Create one seller-authored draft per channel. Drafts never create remote listings.
             </p>
+            @if (draftFragment()?.startsWith('catalog-draft-') && !requestedDraftChannel()) {
+              <p role="status">
+                The requested local draft destination is unavailable. No other destination was
+                selected. Choose a supported destination below to continue local preparation.
+              </p>
+            }
             <div class="channel-grid">
               @for (channel of channels; track channel) {
                 @let draft = draftFor(channel);
-                <article class="channel-card">
+                <article
+                  #draftCard
+                  class="channel-card"
+                  [id]="'catalog-draft-' + channel"
+                  [attr.aria-labelledby]="'catalog-draft-title-' + channel"
+                  tabindex="-1"
+                >
                   <div class="channel-header">
-                    <h3>{{ channelLabel(channel) }}</h3>
+                    <h3 [id]="'catalog-draft-title-' + channel">{{ channelLabel(channel) }}</h3>
                     <span class="badge">{{ draft?.status || 'not started' }}</span>
                   </div>
+                  @if (requestedDraftChannel() === channel) {
+                    <p role="note">Selected destination: {{ channelLabel(channel) }}. Local draft only.</p>
+                  }
                   @if (draft) {
                     <p>{{ draft.title || 'Untitled draft' }}</p>
                     <form class="draft-form" (ngSubmit)="saveDraft(draft)">
@@ -788,10 +809,15 @@ interface VariantEditState {
 })
 export class CatalogWorkspaceComponent {
   private readonly route = inject(ActivatedRoute);
+  private readonly draftCards = viewChildren<ElementRef<HTMLElement>>('draftCard');
   private readonly catalog = inject(CatalogService);
   private readonly productService = inject(ProductService);
   selectedId = this.route.snapshot.paramMap.get('id');
   readonly channels: readonly CatalogChannel[] = ['amazon_in', 'flipkart'];
+  readonly draftFragment = toSignal(this.route.fragment, { initialValue: null });
+  readonly requestedDraftChannel = computed(() =>
+    this.channels.find((channel) => this.draftFragment() === 'catalog-draft-' + channel) ?? null,
+  );
   readonly products = signal<PaginatedProductResponse | null>(null);
   readonly detail = signal<CatalogProductDetails | null>(null);
   readonly readiness = signal<CatalogReadiness | null>(null);
@@ -821,6 +847,12 @@ export class CatalogWorkspaceComponent {
   private scope = 0;
 
   constructor() {
+    afterRenderEffect(() => {
+      const product = this.detail();
+      const channel = this.requestedDraftChannel();
+      if (!product || !channel) return;
+      this.draftCards().find((card) => card.nativeElement.id === 'catalog-draft-' + channel)?.nativeElement.focus();
+    });
     this.route.paramMap.pipe(takeUntilDestroyed()).subscribe((params) => {
       this.selectedId = params.get('id');
       this.scope++;

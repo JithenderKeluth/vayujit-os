@@ -1,0 +1,243 @@
+[
+  {
+    "page_id": "P010",
+    "name": "Login and owner setup",
+    "routes": [
+      "/setup",
+      "/login"
+    ],
+    "states": [
+      "Empty login without autofilled credentials",
+      "Required-field instructions without submission"
+    ],
+    "source": "apps/web/src/app/auth/auth-page.component.ts",
+    "required_context": "Approved existing synthetic environment and normal authentication where required",
+    "prohibited": [
+      "No create/save/ingest/analyze/discover/approve/confirm actions",
+      "No credentials, cookies, tokens or business/customer data in captures"
+    ],
+    "status": "BLOCKED / SAFE CURRENT SESSION NOT ESTABLISHED"
+  },
+  {
+    "page_id": "P014",
+    "name": "Dashboard",
+    "routes": [
+      "/dashboard"
+    ],
+    "states": [
+      "Safe collection or empty state",
+      "Existing owned synthetic context/detail",
+      "Available form and declared dropdowns without saving",
+      "Existing result/UNKNOWN/blocked state where already persisted"
+    ],
+    "source": "apps/web/src/app/operations/dashboard.component.ts",
+    "required_context": "Approved existing synthetic environment and normal authentication where required",
+    "prohibited": [
+      "No create/save/ingest/analyze/discover/approve/confirm actions",
+      "No credentials, cookies, tokens or business/customer data in captures"
+    ],
+    "status": "BLOCKED / SAFE CURRENT SESSION NOT ESTABLISHED"
+  },
+  {
+    "page_id": "P005",
+    "name": "Business Agent",
+    "routes": [
+      "/intelligence/business-agent"
+    ],
+    "states": [
+      "Safe collection or empty state",
+      "Existing owned synthetic context/detail",
+      "Available form and declared dropdowns without saving",
+      "Existing result/UNKNOWN/blocked state where already persisted"
+    ],
+    "source": "apps/web/src/app/intelligence/business-agent-workspace.component.ts",
+    "required_context": "Approved existing synthetic environment and normal authentication where required",
+    "prohibited": [
+      "No create/save/ingest/analyze/discover/approve/confirm actions",
+      "No credentials, cookies, tokens or business/customer data in captures"
+    ],
+    "status": "BLOCKED / SAFE CURRENT SESSION NOT ESTABLISHED"
+  },
+  {
+    "page_id": "P004",
+    "name": "My research",
+    "routes": [
+      "/intelligence/research"
+    ],
+    "states": [
+      "Safe collection or empty state",
+      "Existing owned synthetic context/detail",
+      "Available form and declared dropdowns without saving",
+      "Existing result/UNKNOWN/blocked state where already persisted"
+    ],
+    "source": "apps/web/src/app/intelligence/seller-research.component.ts",
+    "required_context": "Approved existing synthetic environment and normal authentication where required",
+    "prohibited": [
+      "No create/save/ingest/analyze/discover/approve/confirm actions",
+      "No credentials, cookies, tokens or business/customer data in captures"
+    ],
+    "status": "BLOCKED / SAFE CURRENT SESSION NOT ESTABLISHED"
+  },
+  {
+    "page_id": "P009",
+    "name": "Product Opportunities",
+    "routes": [
+      "/intelligence/product-opportunities",
+      "/intelligence/product-opportunities/:opportunityId"
+    ],
+    "states": [
+      "Safe collection or empty state",
+      "Existing owned synthetic context/detail",
+      "Available form and declared dropdowns without saving",
+      "Existing result/UNKNOWN/blocked state where already persisted"
+    ],
+    "source": "apps/web/src/app/intelligence/product-opportunity-workspace.component.ts",
+    "required_context": "Legitimate prepared synthetic record reference",
+    "prohibited": [
+      "No create/save/ingest/analyze/discover/approve/confirm actions",
+      "No credentials, cookies, tokens or business/customer data in captures"
+    ],
+    "status": "BLOCKED / SAFE CURRENT SESSION NOT ESTABLISHED"
+  },
+  {
+    "page_id": "P003",
+    "name": "Trend Intelligence",
+    "routes": [
+      "/intelligence/trends",
+      "/intelligence/trends/:contextId"
+    ],
+    "states": [
+      "Safe collection or empty state",
+      "Existing owned synthetic context/detail",
+      "Available form and declared dropdowns without saving",
+      "Existing result/UNKNOWN/blocked state where already persisted"
+    ],
+    "source": "apps/web/src/app/intelligence/trend-intelligence-workspace.component.ts",
+    "required_context": "Legitimate prepared synthetic record reference",
+    "prohibited": [
+      "No create/save/ingest/analyze/discover/approve/confirm actions",
+      "No credentials, cookies, tokens or business/customer data in captures"
+    ],
+    "status": "BLOCKED / SAFE CURRENT SESSION NOT ESTABLISHED"
+  },
+  {
+    "page_id": "P008",
+    "name": "Competitor intelligence",
+    "routes": [
+      "/intelligence/competitors"
+    ],
+    "states": [
+      "Safe collection or empty state",
+      "Existing owned synthetic context/detail",
+      "Available form and declared dropdowns without saving",
+      "Existing result/UNKNOWN/blocked state where already persisted"
+    ],
+    "source": "apps/web/src/app/intelligence/competitor-intelligence-workspace.component.ts",
+    "required_context": "Approved existing synthetic environment and normal authentication where required",
+    "prohibited": [
+      "No create/save/ingest/analyze/discover/approve/confirm actions",
+      "No credentials, cookies, tokens or business/customer data in captures"
+    ],
+    "status": "BLOCKED / SAFE CURRENT SESSION NOT ESTABLISHED"
+  },
+  {
+    "page_id": "P007",
+    "name": "Customer review intelligence",
+    "routes": [
+      "/intelligence/reviews"
+    ],
+    "states": [
+      "Safe collection or empty state",
+      "Existing owned synthetic context/detail",
+      "Available form and declared dropdowns without saving",
+      "Existing result/UNKNOWN/blocked state where already persisted"
+    ],
+    "source": "apps/web/src/app/intelligence/review-intelligence-workspace.component.ts",
+    "required_context": "Approved existing synthetic environment and normal authentication where required",
+    "prohibited": [
+      "No create/save/ingest/analyze/discover/approve/confirm actions",
+      "No credentials, cookies, tokens or business/customer data in captures"
+    ],
+    "status": "BLOCKED / SAFE CURRENT SESSION NOT ESTABLISHED"
+  },
+  {
+    "page_id": "P026",
+    "name": "Winning product research",
+    "routes": [
+      "/intelligence"
+    ],
+    "states": [
+      "Safe collection or empty state",
+      "Existing owned synthetic context/detail",
+      "Available form and declared dropdowns without saving",
+      "Existing result/UNKNOWN/blocked state where already persisted"
+    ],
+    "source": "apps/web/src/app/intelligence/intelligence-workspace.component.ts",
+    "required_context": "Approved existing synthetic environment and normal authentication where required",
+    "prohibited": [
+      "No create/save/ingest/analyze/discover/approve/confirm actions",
+      "No credentials, cookies, tokens or business/customer data in captures"
+    ],
+    "status": "BLOCKED / SAFE CURRENT SESSION NOT ESTABLISHED"
+  },
+  {
+    "page_id": "P104",
+    "name": "Suppliers",
+    "routes": [
+      "/intelligence/cross-marketplace"
+    ],
+    "states": [
+      "Safe collection or empty state",
+      "Existing owned synthetic context/detail",
+      "Available form and declared dropdowns without saving",
+      "Existing result/UNKNOWN/blocked state where already persisted"
+    ],
+    "source": "apps/web/src/app/intelligence/cross-marketplace-supplier.component.ts",
+    "required_context": "Approved existing synthetic environment and normal authentication where required",
+    "prohibited": [
+      "No create/save/ingest/analyze/discover/approve/confirm actions",
+      "No credentials, cookies, tokens or business/customer data in captures"
+    ],
+    "status": "BLOCKED / SAFE CURRENT SESSION NOT ESTABLISHED"
+  },
+  {
+    "page_id": "P025",
+    "name": "Supplier Verification",
+    "routes": [
+      "/intelligence/due-diligence"
+    ],
+    "states": [
+      "Safe collection or empty state",
+      "Existing owned synthetic context/detail",
+      "Available form and declared dropdowns without saving",
+      "Existing result/UNKNOWN/blocked state where already persisted"
+    ],
+    "source": "apps/web/src/app/intelligence/supplier-due-diligence.component.ts",
+    "required_context": "Approved existing synthetic environment and normal authentication where required",
+    "prohibited": [
+      "No create/save/ingest/analyze/discover/approve/confirm actions",
+      "No credentials, cookies, tokens or business/customer data in captures"
+    ],
+    "status": "BLOCKED / SAFE CURRENT SESSION NOT ESTABLISHED"
+  },
+  {
+    "page_id": "P006",
+    "name": "Sourcing decisions and scenarios",
+    "routes": [
+      "/intelligence/sourcing-scenarios"
+    ],
+    "states": [
+      "Safe collection or empty state",
+      "Existing owned synthetic context/detail",
+      "Available form and declared dropdowns without saving",
+      "Existing result/UNKNOWN/blocked state where already persisted"
+    ],
+    "source": "apps/web/src/app/intelligence/sourcing-scenarios.component.ts",
+    "required_context": "Approved existing synthetic environment and normal authentication where required",
+    "prohibited": [
+      "No create/save/ingest/analyze/discover/approve/confirm actions",
+      "No credentials, cookies, tokens or business/customer data in captures"
+    ],
+    "status": "BLOCKED / SAFE CURRENT SESSION NOT ESTABLISHED"
+  }
+]

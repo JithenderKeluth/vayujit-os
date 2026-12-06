@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-18",
+  "status": "PREPARED_NON_DATABASE_TESTED_AWAITING_NEW_OWNER_AUTHORIZATION",
+  "historical_preparation_record": true,
+  "subsequent_authorized_execution": "docs/product-extension/selected-goal-persisted-replay-results.json",
+  "plan": "docs/product-extension/selected-goal-persisted-replay.md",
+  "authorization": {
+    "current_scope": "Adapter preparation and non-database checks only; stop before provisioning",
+    "new_lifecycle_covered": false,
+    "historical_completed_token": "e2a8290dcd01c191",
+    "historical_permission_reused": false,
+    "required_grant": "Exactly one fresh signed/token-marked database; migrations, one synthetic owner/two goals, real auth/context confirmation, independent read-only readback and guarded cleanup on the existing attested instance. Include starting only that container if necessary. No second DB or recovery."
+  },
+  "proposed_target": {
+    "container": "vayujit-qa-postgres",
+    "instance_id": "389b97d2-a4cd-4d9b-972e-6bb2bf5785eb",
+    "endpoint": "127.0.0.1:55432",
+    "role": "vayujit_qa_admin",
+    "admin_database": "postgres",
+    "database_pattern": "^vayujit_qa[a-f0-9]{16}_test$",
+    "maximum_fresh_databases": 1,
+    "current_runtime_attestation": "NOT EXECUTED",
+    "provider_mode": "DISABLED",
+    "schema_requirement": "Actual Alembic heads; no create_all or stamping fallback"
+  },
+  "prepared_adapter": {
+    "profile": "qa/persisted-goal-guidance-profile.mjs",
+    "browser": "qa/persisted-goal-guidance-browser.mjs",
+    "reused_controller": "qa/persisted-handoff-session.mjs",
+    "planned_assertion_groups": 11,
+    "viewports": [[1440,1000],[390,844]],
+    "authentication": "Real setup/login/logout and new browser contexts; NOT EXECUTED",
+    "url_restored": ["goal_id","login return URL"],
+    "postgresql_fields": ["id","owner_id","raw_goal","structured_goal","provenance","status","idempotency_key","created_at","updated_at"],
+    "independent_probes": ["schema","baseline","readback","absent"],
+    "persisted_selection_preference_claimed": false,
+    "active_order_caveat": "A is older by created_at; confirming A changes updated_at, so B is only asserted active before confirmation",
+    "negative_cases": ["valid missing UUID / real 404", "invalid UUID / no journey lookup", "logged-out known A / real 401 and protected-route redirect"],
+    "cross_owner_execution": "NOT INCLUDED; single-owner invariant preserved",
+    "cleanup_failure_policy": "CLEANUP BLOCKED; stop before recovery or another database"
+  },
+  "actual_preparation_results": {
+    "focused_new_and_existing_harness": {"pass":22,"fail":0,"skipped":0,"new_tests":13},
+    "all_node_qa": {"pass":201,"fail":0,"skipped":0,"includes_focused_tests":true},
+    "focused_angular": {"pass":39,"fail":0,"files":7},
+    "preserved_handoffs_offline": {"pass":54,"fail":0,"report":"tmp/qa-handoff-offline/evidence-integrated-replay-1794968873829/report.json","authentication":"SIMULATED","persistence":"SIMULATED","servers_stopped":[true,true],"browser_closed":true},
+    "syntax_and_embedded_python_ast": "PASS; no application import or database connection",
+    "read_only_sql_ast_check": "PASS",
+    "missing_approval_startup_and_redaction": "PASS; startup refused before protected config/database/session creation",
+    "changed_file_formatting": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "not_executed": ["current QA instance/database attestation", "container start", "database create/migrate/populate/drop", "new persisted browser replay", "real login/negative API runtime tests", "baseline/final PostgreSQL readback", "database absence/owned persisted-session resource proof"],
+  "new_lifecycle_operations": 0,
+  "protected_configuration_loaded": false,
+  "application_code_modified_in_preparation": false,
+  "limits": ["Mobile logout button is inside sidebar hidden below 700px; adapter explicitly records API-only logout, not keyboard UI PASS", "Fixture uses supported structured-goal API, not a full free-text parser certification", "No new foreign-owner, live-provider, manual accessibility or full application certification", "Historical handoff/contrast/gate/risk and parked backup evidence preserved"]
+}

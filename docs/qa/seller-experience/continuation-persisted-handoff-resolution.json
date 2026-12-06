@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-17",
+  "certification_reconciliation": {
+    "date": "2026-11-18",
+    "report": "docs/qa/seller-experience/continuation-certification-reconciliation.md",
+    "gate": "docs/qa/seller-experience/continuation-certification-reconciliation.json",
+    "evidence_refs": {
+      "real_auth_and_keyboard_handoffs": "tmp/qa-persisted-handoff/e2a8290dcd01c191/browser-report.json",
+      "independent_read_only_postgresql": "tmp/qa-persisted-handoff/e2a8290dcd01c191/readback-proof.json",
+      "migration_and_owned_runtime_cleanup": "tmp/qa-persisted-handoff/e2a8290dcd01c191/session-final.json",
+      "guarded_drop": "tmp/qa-persisted-handoff/e2a8290dcd01c191/cleanup.json",
+      "independent_absence": "tmp/qa-persisted-handoff/e2a8290dcd01c191/absent-proof.json",
+      "measured_text_contrast": "tmp/qa-handoff-offline/evidence-textarea-contrast-1794891176184/report.json"
+    },
+    "new_runtime_tests": 0,
+    "note": "Documentation-only evidence review. Original replay results are not rerun; browser pending-readback status is satisfied by the separate readback proof, not rewritten. WP7B Gate A stays inherited PASS; Gate B stays NOT PASSED (raw R5 FAIL); application certification stays INCOMPLETE."
+  },
+  "classification": "PERSISTED SELLER-HANDOFF REPLAY PASS / GUARDED CLEANUP PASS / NO LIVE-PROVIDER CERTIFICATION",
+  "scope": "one authorized disposable PostgreSQL database; synthetic evidence only",
+  "application_code_changed": false,
+  "run_token": "e2a8290dcd01c191",
+  "database": "vayujit_qae2a8290dcd01c191_test",
+  "instance_id": "389b97d2-a4cd-4d9b-972e-6bb2bf5785eb",
+  "endpoint": "127.0.0.1:55432",
+  "migration_heads": ["20261207_0150"],
+  "provider_mode": "DISABLED",
+  "authentication": "real setup and login; fresh browser contexts without copied storageState",
+  "browser": {"passed": 17, "failed": 0, "widths": [1440, 390]},
+  "qa_regressions": {"passed": 26, "failed": 0, "skipped": 0},
+  "angular": {"passed": 48, "failed": 0, "files": 4},
+  "build": "PASS",
+  "lint": "PASS_FOCUSED_QA",
+  "format": "PASS_NEW_QA_FILES",
+  "diff_check": "PASS",
+  "independent_readback": {
+    "status": "PASS",
+    "read_only": true,
+    "product_id": "05ea1f3f-4816-4813-865e-7fe0934644e6",
+    "opportunity_id": "b9e36336-32e3-4870-a7ca-dd594d2a212a",
+    "canonical_supplier_id": "b62724fa-2410-4e36-946b-e6fa931f9755",
+    "context_id": "4d7acb9b-c7fe-49de-a4cf-cd15aea89681",
+    "draft_id": "0aa8b87f-82ad-42ee-aa48-f586092c1ac7",
+    "channel": "amazon_in",
+    "intended_currency": "INR",
+    "version": 4,
+    "intended_price_amount": null,
+    "readiness": "BLOCKED",
+    "human_review": "not_reviewed",
+    "marketplace_accounts": 0,
+    "single_owner_constraint_preserved": true
+  },
+  "context_distinction": {
+    "url_restored": ["opportunity_id", "supplier_id", "economic_context_id", "catalog product route", "destination fragment"],
+    "database_verified": ["opportunity product reference", "economic context graph and base_currency", "draft product_id, channel, intended_currency and version"],
+    "last_destination_preference_claimed": false
+  },
+  "accessibility": {
+    "axe_scans": 4,
+    "violations": 0,
+    "incomplete_rule_occurrences": 2,
+    "original_textarea_incompletes_preserved": true,
+    "previous_measured_contrast_passes_preserved": true,
+    "full_wcag_certification_claimed": false
+  },
+  "cleanup": {
+    "status": "PASS",
+    "independent_database_absence": true,
+    "active_sessions": 0,
+    "signed_lifecycle": "DROPPED",
+    "child_exit": 0,
+    "owned_processes_remaining": [],
+    "owned_listeners_remaining": [],
+    "qa_browser_profiles_remaining": [],
+    "recovery_attempted": false,
+    "second_database_created": false
+  },
+  "evidence_directory": "tmp/qa-persisted-handoff/e2a8290dcd01c191",
+  "evidence": ["browser-report.json", "readback-proof.json", "session-final.json", "cleanup.json", "absent-proof.json", "browser-attempt-1.json through browser-attempt-7.json", "1440/390 screenshots"],
+  "remaining_limits": ["URL destination restoration is not a database last-destination preference", "API restart/crash recovery not exercised", "offline negative reference tests are not upgraded to persisted owner-isolation certification", "original axe incompletes and wider manual accessibility remain", "live provider, backup and full application certification not claimed"]
+}

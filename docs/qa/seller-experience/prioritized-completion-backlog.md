@@ -1,5 +1,29 @@
 # Prioritized seller-experience completion backlog
 
+2026-11-17 Catalog continuation: **SE-HANDOFF-CONTEXT-003 (MEDIUM/P2)** resolved
+offline: destination-specific preparation now opens the exact supported Catalog
+draft card on the same Product, preserving destination on reload. Both earlier
+handoff fixes replayed. Description/Compliance JSON textarea contrast remains
+NOT VERIFIED (also reproduced before this correction); no broad CSS remediation
+or certification upgrade. [Report](continuation-handoff-remediation.md) and
+[ledger](continuation-marketplace-draft-resolution.json). Provider/backup and
+historical risks remain unchanged.
+
+2026-11-17: **SE-HANDOFF-CONTEXT-002 (MEDIUM/P2)** resolved for the offline
+frontend contract. Economics now links its exact loaded Product to Catalog, with
+explicit missing/unavailable fallbacks. This closes the manually reopened Product
+navigation candidate noted below, not backend durability/provider certification.
+Earlier supplier handoff replay passed; [evidence](continuation-handoff-remediation.md).
+Historical accessibility, financial-history, Ads/timestamp and backup risks remain.
+
+2026-11-16 scoped continuation: **SE-HANDOFF-CONTEXT-001 (MEDIUM/P2)** resolved
+for the offline frontend contract. The opportunity evidence-card View Suppliers
+link now reuses the existing scoped handoff. Desktop/mobile, keyboard and fixture
+save/reload passed; [evidence and limits](continuation-handoff-remediation.md).
+Economics-to-Catalog still requires manual reopening of the linked Product in the
+tested view; a direct contextual action remains a candidate, not implemented here.
+No historical accessibility/backup/provider certification status is upgraded.
+
 WP6B follow-up: see [bounded corrections](wp6b-remediation.md),
 [manual accessibility](wp6b-accessibility-review.md),
 [precision/history policy](wp6b-financial-precision-policy.md) and
