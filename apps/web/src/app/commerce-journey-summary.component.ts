@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { commerceGoalParams } from './commerce-action-context';
 import type { CommerceJourney } from './commerce-journey.types';
 
 @Component({
@@ -41,9 +42,12 @@ import type { CommerceJourney } from './commerce-journey.types';
       }
     </div>
     @if (journey) {
-      <a class="op-button primary" [routerLink]="journey.next_action.route">{{
-        journey.next_action.title
-      }}</a>
+      <a
+        class="op-button primary"
+        [routerLink]="journey.next_action.route"
+        [queryParams]="goalParams(journey.next_action.route, journey.goal_id)"
+        >{{ journey.next_action.title }}</a
+      >
     } @else {
       <a class="op-button primary" routerLink="/intelligence/business-agent">Open Business Agent</a>
     }
@@ -103,6 +107,7 @@ import type { CommerceJourney } from './commerce-journey.types';
   ],
 })
 export class CommerceJourneySummaryComponent {
+  readonly goalParams = commerceGoalParams;
   @Input() journey: CommerceJourney | null = null;
 
   contextFacts(journey: CommerceJourney): Array<{ label: string; value: string }> {

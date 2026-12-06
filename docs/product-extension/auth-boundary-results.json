@@ -1,0 +1,30 @@
+{
+  "date":"2026-11-18",
+  "id":"VEX-051-A1-AUTH-BOUNDARY",
+  "parent_id":"VEX-051",
+  "historical_alias":"WP7B-R5-EMPTY-FIELD-BOUNDARY-001 / R2-C-12 subset",
+  "classification":"SCOPED_AUTH_BOUNDARY_RESOLVED_OFFLINE / PARENT_ACCESSIBILITY_INCOMPLETE",
+  "report":"docs/product-extension/auth-boundary-remediation.md",
+  "pre_edit_priority_review_and_plan":true,
+  "selected_over_quote_defect":"Confirmed all-login essential boundary release blocker; smallest one-line existing-token correction, no domain expansion. Quote defect remains high-priority/open with explicit missing-contract assessment.",
+  "application_changes":{"file":"apps/web/src/app/auth/auth-page.component.ts","change":"one auth-local input border-color: var(--vj-color-muted) declaration","auth_logic_global_theme_backend_unchanged":true},
+  "actual_checks":{
+    "before":{"pass":4,"fail":0,"measurements":8,"report":"tmp/qa-auth-boundary-evidence/before-1795023880067/report.json"},
+    "initial_focused_Angular":{"pass":79,"fail":0,"files":6,"new_tests_at_that_time":7},
+    "final_focused_Angular":{"pass":80,"fail":0,"files":6,"new_tests":8},
+    "final_full_Angular":{"pass":537,"fail":0,"skipped":0,"files":96,"new_tests":8},
+    "Node_QA":{"pass":218,"fail":0,"skipped":0,"new_tests":4},
+    "browser":{"pass":20,"fail":0,"blocked":0,"channels":{"chrome":"157.0.8103.78","msedge":"157.0.4341.60"},"viewports":[[1440,1000],[390,844]],"measurements":64,"axe_scans":12,"axe_violations":0,"axe_incomplete":0,"page_errors":0,"external_origin_attempts":0,"servers_stopped":[true,true,true,true],"owned_browsers_closed":true,"report":"tmp/qa-auth-boundary-evidence/after-1795024361610/report.json","scope":"OFFLINE_SYNTHETIC_AUTH_AND_PERSISTENCE_NO_DATABASE"},
+    "contrast":{"criterion":"SC 1.4.11 scoped enabled control boundary / authored focus vs measured adjacent backdrop","original_border":[155,185,189],"original_ratio":2.0857912059328765,"new_border":[80,107,116],"new_ratio":5.681259360424018,"background":[255,255,255],"preserved_focus_ratio":8.559089262681107,"required":3,"method":"Existing shared rendered computed-sRGB, verified background/alpha compositing and relative luminance; no opacity/overlay guessed"},
+    "production_build":{"status":"PASS","initial_bundle_kb":426.95},
+    "full_lint":{"status":"PASS","errors":0,"existing_campaign_warnings":2},
+    "changed_TypeScript_lint":{"status":"PASS","errors":0,"warnings":0},
+    "TypeScript_noEmit":"PASS","changed_source_Prettier":"PASS","Node_syntax":"PASS","JSON_validation":"PASS","git_diff_check":"PASS"
+  },
+  "covered_states":["login empty/invalid","hover/focus","password shown/hidden","401 rejection","503/network Angular failure","delayed duplicate login","exact older-goal return while newer exists","shared setup empty/focused/invalid-no-owner-creation"],
+  "baseline":{"items":52,"counts":{"EXISTING VERIFIED":7,"EXISTING PARTIAL":36,"DEFECT":4,"MISSING":2,"DEFERRED":3},"items_canonical_JSON_SHA256":"73cf8755f1df7e54f977b9e7af485d11808104554310c902623d56d91b0a1909","original_items_and_acceptance_unchanged":true,"current_outcomes":"backlog.json#status_overlays"},
+  "quote_review":{"id":"VEX-014","status":"DEFECT / NOT IMPLEMENTED","review":"source/route/schema/authority audit only, no newly certified API ranking replay","dimensions":["quantity tiers","unit/pack","currency","MOQ","freight basis","lead time","validity/version"],"no_missing_basis_or_conversion_invented":true,"normal_UI":"No automatic winner/ranking; directs to canonical Economics. Separate legacy compare endpoint still checks currency alone.","reuse":"Canonical supplier_comparison_service, input fingerprints and owner/HUMAN boundaries"},
+  "preservation":{"three_handoffs_selected_goal_trust_copy_mobile_logout_implementation_unedited":true,"mobile_real_session_invalidation":"NOT VERIFIED","historical_WP7B_gates_untouched":true,"Gate_B":"NOT PASSED","Catalog_textarea_passes_and_original_axe_uncertainty_retained":true,"historical_Ads502_PG_timestamp_financial_history_risks_retained":true,"backup":"PARKED"},
+  "limits":{"real_authentication_and_persistence":"SIMULATED in new browser suite; historical real proof not rerun","manual_speech_native_zoom_forced_colors_dark_and_full_WCAG":"NOT newly verified","new_database_lifecycles":0,"provider_calls":0,"permanent_golden_changes":0,"normal_process_or_Docker_changes":0,"protected_configuration_loaded":false,"branches_commits_pushes":0},
+  "next":"VEX-014 bounded basis mapping and fail-closed comparison; safe backend edit context and applicable fresh integration authority where required. Not started."
+}

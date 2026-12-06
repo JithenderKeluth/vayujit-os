@@ -113,6 +113,7 @@ describe('SourcingWorkspaceComponent', () => {
     });
     expect(component.requirements()).toEqual([req]);
     expect(component.supplierOptions()[0].id).toBe('source-a');
+    expect(component.economicsQuery()['supplier_id']).toBe('canonical-a');
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('AVAILABLE FOR REVIEW');
     expect(fixture.nativeElement.textContent).not.toContain('SHORTLISTED');
@@ -148,6 +149,7 @@ describe('SourcingWorkspaceComponent', () => {
     expect(component.busy()).toBe(false);
     expect(component.scopeError()).toBe('');
     expect(component.selectedContext()).toBeNull();
+    expect(component.economicsQuery()['supplier_id']).toBeUndefined();
     expect(component.quote.supplier_id).toBe('');
   });
 });

@@ -60,6 +60,22 @@ class EconomicContextUpdate(EconomicSchema):
     _normalize_currency = field_validator("base_currency")(_currency)
 
 
+class RecordedQuoteSource(EconomicSchema):
+    comparison_id: uuid.UUID
+    quote_version: int = Field(gt=0, strict=True)
+    expected_context_version: int = Field(gt=0, strict=True)
+    confirmed: Literal[True]
+    supersedes_input_id: uuid.UUID | None = None
+    unit_price_override: Decimal | None = Field(default=None, ge=0, max_digits=24, decimal_places=8)
+    override_reason: str | None = Field(default=None, max_length=4000)
+
+    @model_validator(mode="after")
+    def override_requires_reason(self) -> RecordedQuoteSource:
+        if self.unit_price_override is not None and not (self.override_reason or "").strip():
+            raise ValueError("An explicit price override requires its reason.")
+        return self
+
+
 class EconomicQuoteInputCreate(EconomicSchema):
     context_id: uuid.UUID
     idempotency_key: str = Field(min_length=3, max_length=180)
@@ -82,6 +98,7 @@ class EconomicQuoteInputCreate(EconomicSchema):
     assumption_reason: str | None = Field(default=None, max_length=4000)
     notes: str = Field(default="", max_length=5000)
     metadata_json: dict[str, object] = Field(default_factory=dict)
+    recorded_source: RecordedQuoteSource | None = None
 
     _normalize_currency = field_validator("currency")(_currency)
 
@@ -95,6 +112,37 @@ class EconomicQuoteInputCreate(EconomicSchema):
 
     @model_validator(mode="after")
     def money_requires_currency(self) -> EconomicQuoteInputCreate:
+        if "recorded_quote_link_v1" in self.metadata_json:
+            raise ValueError("Recorded quote linkage is server controlled.")
+        if self.recorded_source is not None:
+            if self.supplier_quote_id is None:
+                raise ValueError("Select an exact source quote.")
+            if self.model_fields_set.intersection(
+                {
+                    "unit_price",
+                    "currency",
+                    "unit_basis",
+                    "moq",
+                    "moq_unit",
+                    "supplier_id",
+                    "product_id",
+                    "incoterm",
+                    "quoted_lead_time_days",
+                    "quote_date",
+                    "valid_until",
+                    "provenance",
+                    "freshness",
+                    "evidence_ref",
+                    "assumption_reason",
+                    "quote_reference",
+                    "metadata_json",
+                }
+            ):
+                raise ValueError(
+                    "Linked terms are copied from the reviewed source; use its explicit "
+                    "override field."
+                )
+            return self
         if self.unit_price is not None and self.currency is None:
             raise ValueError("Currency is required when a monetary value is supplied.")
         if self.provenance == "ASSUMED" and not self.assumption_reason:

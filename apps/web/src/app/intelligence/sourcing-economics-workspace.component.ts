@@ -18,6 +18,7 @@ import type { BreadcrumbItem } from '../shared/ux-foundation.types';
 import { supplierEvidenceOrigin } from './supplier-evidence-origin';
 import { SellerMoneyPipe, SellerPercentPipe, SellerComponentMoneyPipe } from './seller-financial-format';
 import { EconomicEvidenceNoteComponent } from './economic-evidence-note.component';
+import { RecordedQuoteInputComponent } from './recorded-quote-input.component';
 
 interface EconomicContextView {
   id: string;
@@ -653,6 +654,7 @@ interface EconomicSensitivityView {
     SellerComponentMoneyPipe,
     SellerPercentPipe,
     EconomicEvidenceNoteComponent,
+    RecordedQuoteInputComponent,
     BlockedStateComponent,
     BreadcrumbsComponent,
     CommonModule,
@@ -2397,6 +2399,7 @@ interface EconomicSensitivityView {
         <section class="panel" aria-labelledby="inputs-title">
           <h2 id="inputs-title" tabindex="-1">Inputs and provenance</h2>
           <p>UNKNOWN is unavailable; it is never displayed as zero.</p>
+          <app-recorded-quote-input [contextId]="context()!.id" (changed)="snapshot.set(null); calculation.set(null)" />
           <dl class="input-list">
             <div>
               <dt>Context</dt>

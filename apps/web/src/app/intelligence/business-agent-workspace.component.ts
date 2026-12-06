@@ -33,6 +33,7 @@ import { BusinessAgentService } from './business-agent.service';
 import { IntelligenceService, type ExternalResearchPolicy } from './intelligence.service';
 import { CommerceJourneyContextComponent } from '../commerce-journey-context.component';
 import { ProductDiscoveryReviewComponent } from './product-discovery-review.component';
+import { researchConfigurationCopy } from '../shared/research-trust-presentation';
 
 const CAPABILITY_LABELS: Record<string, string> = {
   'product_opportunity.create': 'Discover product opportunities',
@@ -107,11 +108,8 @@ const CAPABILITY_LABELS: Record<string, string> = {
 
       <p class="agent-notice">
         Your plan, evidence, and decisions stay in this workspace. External writes are off.
-        @if (externalPolicy(); as policy) {
-          <strong>{{ researchTrustLabel(policy) }}</strong>
-        } @else {
-          <strong>Research provider status is unavailable.</strong>
-        }
+        <strong role="status">{{ researchTrustLabel(externalPolicy()) }}</strong>
+        Local readiness, HUMAN review and marketplace publishing authorization are separate.
       </p>
       <details class="technical-details">
         <summary>How this workspace operates</summary>
@@ -1378,20 +1376,8 @@ export class BusinessAgentWorkspaceComponent implements OnInit {
     return 'neutral';
   }
 
-  researchTrustLabel(policy: ExternalResearchPolicy): string {
-    if (policy.mode === 'LIVE_READ_ONLY' && policy.status === 'READY') {
-      return `Live read-only research configured (${policy.provider}). Fetched evidence still requires review.`;
-    }
-    if (policy.mode === 'LOCAL_FIXTURE' || policy.mode === 'LOCAL_DETERMINISTIC') {
-      return 'Local demo data - not live market evidence.';
-    }
-    if (policy.status === 'BLOCKED_BY_EXTERNAL_CREDENTIALS') {
-      return 'Live research is blocked until the provider credential is configured.';
-    }
-    if (policy.status === 'BLOCKED_BY_CONFIGURATION') {
-      return 'Live research is blocked by runtime configuration.';
-    }
-    return `Research mode: ${policy.mode || 'UNKNOWN'}. Evidence requires review.`;
+  researchTrustLabel(policy: ExternalResearchPolicy | null): string {
+    return researchConfigurationCopy(policy);
   }
 
   currentStep(run: BusinessAgentRun): BusinessAgentRunStep | undefined {

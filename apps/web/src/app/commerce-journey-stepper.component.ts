@@ -1,5 +1,6 @@
 ﻿import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { commerceGoalParams } from './commerce-action-context';
 import type { CommerceJourneyStage } from './commerce-journey.types';
 
 @Component({
@@ -11,6 +12,7 @@ import type { CommerceJourneyStage } from './commerce-journey.types';
     @for (stage of stages; track stage.key) {
       <a
         [routerLink]="stage.route"
+        [queryParams]="goalParams(stage.route, stage.entity_id)"
         [attr.data-status]="stage.status"
         [class.current]="stage.status === 'IN_PROGRESS'"
         [class.ready]="stage.status === 'READY'"
@@ -77,6 +79,7 @@ import type { CommerceJourneyStage } from './commerce-journey.types';
   ],
 })
 export class CommerceJourneyStepperComponent {
+  readonly goalParams = commerceGoalParams;
   @Input({ required: true }) stages: CommerceJourneyStage[] = [];
 
   statusLabel(status: CommerceJourneyStage['status']): string {

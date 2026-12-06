@@ -71,6 +71,8 @@ def _json(value: object) -> object:
 
 
 def _lineage(source_kind: str, source: Mapping[str, object]) -> dict[str, object]:
+    metadata = source.get("metadata_json")
+    link = metadata.get("recorded_quote_link_v1") if isinstance(metadata, dict) else None
     return {
         "source_kind": source_kind,
         "source_id": source.get("id"),
@@ -79,6 +81,24 @@ def _lineage(source_kind: str, source: Mapping[str, object]) -> dict[str, object
             source.get("quote_input_id") if source_kind == "component" else source.get("id")
         ),
         "evidence_ref": source.get("evidence_ref"),
+        **(
+            {
+                "recorded_quote": {
+                    key: link.get(key)
+                    for key in (
+                        "comparison_id",
+                        "quote_id",
+                        "quote_version",
+                        "quote_version_snapshot_id",
+                        "override",
+                    )
+                }
+            }
+            if source_kind == "quote"
+            and isinstance(link, dict)
+            and link.get("schema") == "recorded_quote_link_v1"
+            else {}
+        ),
     }
 
 

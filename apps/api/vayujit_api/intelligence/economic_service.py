@@ -71,8 +71,19 @@ def fingerprint(value: object) -> str:
     ).hexdigest()
 
 
-def _owned(db: Session, model: Any, owner_id: uuid.UUID, value: uuid.UUID, label: str) -> Any:
-    row = db.scalar(select(model).where(model.id == value, model.owner_id == owner_id))
+def _owned(
+    db: Session,
+    model: Any,
+    owner_id: uuid.UUID,
+    value: uuid.UUID,
+    label: str,
+    *,
+    lock: bool = False,
+) -> Any:
+    query = select(model).where(model.id == value, model.owner_id == owner_id)
+    row = db.scalar(
+        query.with_for_update().execution_options(populate_existing=True) if lock else query
+    )
     if row is None:
         raise HTTPException(404, f"{label} is not available in the owner scope.")
     return row
@@ -211,6 +222,7 @@ def create_context(
 def update_context(
     db: Session, owner: User, row: EconomicContext, data: EconomicContextUpdate
 ) -> EconomicContext:
+    db.refresh(row, with_for_update=True)
     if row.product_opportunity_id and any(
         key in data.model_fields_set
         for key in ("product_id", "opportunity_id", "supplier_id", "scenario_id")
@@ -241,12 +253,12 @@ def update_context(
 def create_quote(
     db: Session, owner: User, data: EconomicQuoteInputCreate
 ) -> tuple[EconomicQuoteInput, bool]:
-    context = _owned(db, EconomicContext, owner.id, data.context_id, "Economic context")
     if db.get_bind().dialect.name == "postgresql":
         db.execute(
             text("SELECT pg_advisory_xact_lock(hashtext(:key))"),
             {"key": f"economic-quote:{owner.id}:{data.idempotency_key}"},
         )
+    context = _owned(db, EconomicContext, owner.id, data.context_id, "Economic context", lock=True)
     existing = db.scalar(
         select(EconomicQuoteInput).where(
             EconomicQuoteInput.owner_id == owner.id,
@@ -254,11 +266,49 @@ def create_quote(
         )
     )
     if existing:
-        if any(getattr(existing, key) != value for key, value in data.model_dump().items()):
+        if data.recorded_source is not None:
+            from vayujit_api.intelligence.economic_quote_linkage import KEY
+
+            link = (existing.metadata_json or {}).get(KEY)
+            if isinstance(link, dict) and link.get("request_fingerprint") == fingerprint(
+                data.model_dump()
+            ):
+                return existing, True
+            raise HTTPException(
+                409, "This linked-input save key changed. Explicitly prepare a new request."
+            )
+        if any(
+            getattr(existing, key) != value
+            for key, value in data.model_dump(exclude={"recorded_source"}).items()
+        ):
             raise HTTPException(
                 409, "This quote-input request changed. Record a new explicit input."
             )
         return existing, True
+    if data.recorded_source is not None:
+        from vayujit_api.intelligence.economic_quote_linkage import prepare_linked_input
+
+        values = prepare_linked_input(db, owner, context, data)
+        row = EconomicQuoteInput(owner_id=owner.id, **values)
+        db.add(row)
+        db.flush()
+        context.version += 1
+        context.updated_at = now()
+        _audit(
+            db,
+            owner,
+            "intelligence.economic_quote_recorded",
+            "economic_quote_input",
+            row.id,
+            {
+                "context_id": str(context.id),
+                "provenance": row.provenance,
+                "recorded_comparison_id": str(data.recorded_source.comparison_id),
+            },
+        )
+        db.commit()
+        db.refresh(row)
+        return row, False
     if data.product_id and context.product_id and data.product_id != context.product_id:
         raise HTTPException(409, "Cost input product does not match its economic context.")
     for value, model, label in (
@@ -281,7 +331,7 @@ def create_quote(
         raise HTTPException(
             422, "Quoted or observed monetary input requires quote or evidence lineage."
         )
-    values = data.model_dump()
+    values = data.model_dump(exclude={"recorded_source"})
     values["metadata_json"] = _safe_metadata(values["metadata_json"])
     row = EconomicQuoteInput(owner_id=owner.id, **values)
     db.add(row)
@@ -402,12 +452,15 @@ def _snapshot_payload(
             .order_by(EconomicAssumption.key, EconomicAssumption.version)
         )
     )
+    from types import SimpleNamespace
+
+    from vayujit_api.intelligence.economic_quote_linkage import selected_views
+
+    selected, history = selected_views(db, SimpleNamespace(id=owner_id), context, quotes)
     payload: dict[str, object] = {
         "context": {key: value for key, value in vars(context).items() if not key.startswith("_")},
-        "quotes": [
-            {key: value for key, value in vars(row).items() if not key.startswith("_")}
-            for row in quotes
-        ],
+        "quotes": selected,
+        "quote_history": history,
         "components": [
             {key: value for key, value in vars(row).items() if not key.startswith("_")}
             for row in components
@@ -420,6 +473,8 @@ def _snapshot_payload(
     missing: list[str] = []
     if not quotes:
         missing.append("supplier_quote")
+    if any(row["recorded_link_status"]["status"] in {"STALE", "UNKNOWN"} for row in selected):
+        missing.append("recorded_quote_link_review")
     if not context.base_currency:
         missing.append("base_currency")
     if not context.target_quantity or not context.quantity_unit:
@@ -438,7 +493,7 @@ def create_snapshot(
             text("SELECT pg_advisory_xact_lock(hashtext(:key))"),
             {"key": f"economic-snapshot:{owner.id}:{context_id}"},
         )
-    context = _owned(db, EconomicContext, owner.id, context_id, "Economic context")
+    context = _owned(db, EconomicContext, owner.id, context_id, "Economic context", lock=True)
     payload, components, input_fingerprint = _snapshot_payload(db, context, owner.id)
     existing = db.scalar(
         select(EconomicInputSnapshot).where(

@@ -6,6 +6,7 @@ import { wp7a6Path } from './wp7a6-safety.mjs';
 import { wp7a7Path } from './wp7a7-safety.mjs';
 import { wp7bPreviewPath } from './wp7b-safety.mjs';
 import { wp7a2Path } from './wp7a2-safety.mjs';
+import { goalGuidancePath } from './persisted-goal-guidance-profile.mjs';
 export const allowedMutations = [
   /^\/api\/v1\/auth\/(setup-owner|login|logout)$/,
   /^\/api\/v1\/brands(?:\/[a-f0-9-]+)?$/,
@@ -140,6 +141,7 @@ export function safeJourneyContextPayload(path, payload) {
 export function allowRequest(url, method, origin, phase = '1') {
   const parsed = new URL(url);
   if (parsed.origin !== origin) return false;
+  if (phase === 'GOAL_GUIDANCE') return goalGuidancePath(parsed.pathname, method);
   if (phase === 'HANDOFF') return ['GET', 'HEAD', 'OPTIONS'].includes(method) ||
     (method === 'POST' && [
       /^\/api\/v1\/auth\/(setup-owner|login|logout)$/,

@@ -11,13 +11,19 @@ import sys
 os.environ["VAYUJIT_ENV"] = "test"
 os.environ["VAYUJIT_ENVIRONMENT"] = "test"
 os.environ["VAYUJIT_INTELLIGENCE_EXTERNAL_RESEARCH_ENABLED"] = "false"
-os.environ["VAYUJIT_INTELLIGENCE_EXTERNAL_PROVIDER_MODE"] = "LOCAL_FIXTURE"
+os.environ["VAYUJIT_INTELLIGENCE_EXTERNAL_PROVIDER_MODE"] = (
+    "DISABLED" if os.environ.get("QA_PHASE") == "VEX014C" else "LOCAL_FIXTURE"
+)
 # The shared fixture uses LOCAL_FIXTURE, so the external endpoint may exercise
 # its deterministic ledger without opening a live provider or network path.
 # Individual safety tests override the setting explicitly when validating the
 # kill switch.
-os.environ["VAYUJIT_INTELLIGENCE_EXTERNAL_KILL_SWITCH"] = "false"
-os.environ["VAYUJIT_INTELLIGENCE_EXTERNAL_REQUIRE_SOURCE_APPROVAL"] = "false"
+os.environ["VAYUJIT_INTELLIGENCE_EXTERNAL_KILL_SWITCH"] = (
+    "true" if os.environ.get("QA_PHASE") == "VEX014C" else "false"
+)
+os.environ["VAYUJIT_INTELLIGENCE_EXTERNAL_REQUIRE_SOURCE_APPROVAL"] = (
+    "true" if os.environ.get("QA_PHASE") == "VEX014C" else "false"
+)
 # Migration-created foreign keys are intentionally not all represented in the
 # ORM metadata (the portfolio current-assessment pointer is one example).
 # Use the dependency-safe disposable reset path for every integration fixture;
@@ -32,7 +38,6 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import NullPool
-
 from vayujit_api.core.database import Base, get_session
 from vayujit_api.core.test_database import reset_test_schema
 from vayujit_api.main import create_app

@@ -1,0 +1,117 @@
+{
+  "date": "2026-11-19",
+  "subsequent_overlay": "docs/product-extension/vex-014-durable-results.json; B counts/status below remain historical; C implements saved comparisons with PostgreSQL certification still pending",
+  "id": "VEX-014-B-RECORDED-IDENTITY",
+  "parent": "VEX-014",
+  "status": "IMPLEMENTED / OFFLINE BEHAVIOR VALIDATED",
+  "parent_status": "PARTIAL / NOT CLOSED",
+  "report": "docs/product-extension/vex-014-commercial-normalization.md",
+  "historical_A": "docs/product-extension/vex-014-results.json",
+  "representation": {
+    "request": "QuoteCreate.commercial_terms: RecordedCommercialTerms",
+    "storage": "SupplierQuote.payload.recorded_commercial_terms_v1 plus original SupplierQuoteVersion.snapshot",
+    "provenance": "SELLER_ENTERED_UNVERIFIED",
+    "calculation_version": "recorded-unit-price-identity-v1",
+    "scope": "RECORDED_MERCHANDISE_UNIT_PRICE_ONLY_NOT_LANDED_OR_BEST_SUPPLIER",
+    "tier_rule": "Explicit inclusive lower bounds, strictly increasing unique thresholds; greatest threshold <= pinned requested quantity",
+    "supported_conversion": "IDENTITY ONLY; same PIECE/KG/LITRE/METRE, explicit pack size 1, factor 1",
+    "FX": "NOT IMPLEMENTED; all cross-currency ordering blocked; authoritative explicit rate/date/source still required",
+    "legacy": "A pure gate unchanged; legacy missing terms remain incomplete, never guessed",
+    "ranking": "Only complete eligible current distinct-supplier set with same currency/freight/incoterm/exact delivery basis; equal prices tie; no best supplier or approval",
+    "migration": "NONE; existing JSONB and immutable quote version authority reused"
+  },
+  "source_changes": [
+    "apps/api/vayujit_api/intelligence/quote_commercial_terms.py",
+    "apps/api/vayujit_api/intelligence/recorded_quote_normalization.py",
+    "apps/api/vayujit_api/intelligence/sourcing_schemas.py",
+    "apps/api/vayujit_api/intelligence/sourcing_service.py",
+    "apps/web/src/app/intelligence/recorded-price-comparison.ts",
+    "apps/web/src/app/intelligence/legacy-quote-comparison.ts",
+    "apps/web/src/app/intelligence/sourcing-workspace.component.ts"
+  ],
+  "test_and_QA_changes": [
+    "apps/web/src/app/intelligence/recorded-price-comparison.spec.ts",
+    "apps/web/src/app/intelligence/sourcing-quote-comparison.spec.ts",
+    "qa/vex014b_backend_check.py",
+    "qa/vex014_backend_check.py",
+    "qa/vex014b-browser.mjs",
+    "qa/vex014b-api-pause.ps1",
+    "qa/unit/vex014b.test.mjs"
+  ],
+  "checks": {
+    "actual_backend_behavior": {"passed":17,"failed":0,"errors":0,"scope":"Production schemas/services/sourcing ORM against in-memory SQLite; minimal identity ORM stand-ins and test-only UUID/JSONB/date adapters; not production auth/HTTP dependency stack or PostgreSQL"},
+    "A_source_contract": {"passed":39,"failed":0,"scope":"Extracted original source functions and routes with synthetic sessions; NOT executed SQL behavior"},
+    "Angular_full": {"passed":568,"files":98,"failed":0,"new_tests":16},
+    "Angular_focused": {"passed":46,"files":5,"subset_of_full":true},
+    "Node_QA": {"passed":230,"failed":0,"new_B_guards":6},
+    "B_browser": {"passed":22,"failed":0,"browser":"Chrome 157.0.8103.78","viewports":[[1440,1000],[390,844]],"authentication":"SIMULATED","sourcing_save_and_read":"REAL PRODUCTION SERVICE/ORM VIA TEST-ONLY LOOPBACK ADAPTER","runtime_storage":"SQLITE MEMORY ONLY","selection_restore":"URL","PostgreSQL_or_fresh_process_durability":"NOT VERIFIED"},
+    "A_browser_replay": {"passed":24,"failed":0,"authentication_and_persistence":"SIMULATED"},
+    "accessibility": {"axe_scans":10,"violations":0,"incomplete":2,"incomplete_target":"source textarea color-contrast, one per viewport; retained","focused_populated_textarea":"PASS SC1.4.3, #122b33 on white, 14.798385782792908:1 both widths","authored_focus":"PASS scoped SC1.4.11, 3px #075462 on white, 8.559089262681107:1 both widths","other_states_and_manual_gates":"NOT RECLASSIFIED"},
+    "quality": {"build":"PASS","initial_bundle_kB":427.40,"TypeScript_app":"PASS","lint_errors":0,"existing_campaign_lifecycle_warnings":2,"Ruff_six_changed_Python_files":"PASS","Black_six_changed_Python_files":"PASS","strict_mypy_two_new_modules":"PASS --follow-imports=silent; dependency diagnostics out of focused scope","compileall":"PASS","changed_frontend_QA_format":"PASS","git_diff_check":"PASS"},
+    "PostgreSQL": "NOT EXECUTED: no new lifecycle authorization; historical approvals/infrastructure presence do not authorize another run"
+  },
+  "evidence": {
+    "actual_backend": "tmp/qa-vex014b-evidence/backend-1795047629815/report.json",
+    "A_source_contract": "tmp/qa-vex014-evidence/backend-1795047631554/report.json",
+    "B_browser_final": "tmp/qa-vex014b-evidence/browser-1795047912558/report.json",
+    "B_prior_passing_browser": "tmp/qa-vex014b-evidence/browser-1795047692870/report.json",
+    "A_browser_replay": "tmp/qa-vex014-evidence/browser-1795048188823/report.json",
+    "pause_restore": "tmp/qa-vex014b-evidence/api-pause-state.json"
+  },
+  "verified_scenarios": [
+    "Original scalar, raw terms, evidence refs and immutable submitted version snapshot preserved",
+    "Inclusive tier boundaries 1/49/50/99/100/101/499/500/501, explicit MOQ, zero/Decimal total and tied price order",
+    "Missing/ambiguous/duplicate/reversed tiers, legacy fields, malformed saved terms, missing unit/pack/lead/validity, incompatible unit/pack and no invented conversion",
+    "Freight/delivery/currency mismatch and extra quoted line charges block complete-set ordering",
+    "Expired/superseded latest version never activates older price; explicit typed timestamps reject missing timezone",
+    "Exact same-key replay across refreshed precondition, historical numeric snapshot replay, changed-content conflict, sequential stale save rejection and snapshot count",
+    "Actual owner-ID/RFQ checks within minimal identity stand-in fixture; not real canonical authentication certification",
+    "Normal browser typed quote-entry and save, new-session reload/readback, exact Product/RFQ URL, keyboard focus and native field names",
+    "Second synthetic editor creates genuine stale 409; expired and cross-currency browser revisions block ordering",
+    "Separately injected 409/503 recoveries, no off-origin requests or page errors"
+  ],
+  "cleanup": {
+    "owned_fixture_servers_stopped": true,
+    "owned_backend_processes_exited": true,
+    "owned_backend_endpoints_independently_unreachable": true,
+    "owned_browser_closed": true,
+    "normal_API": "RESTORED root 38196; direct no-proxy health/live alive and restored Python family observed",
+    "network_inventory_caveat": "Windows TCP state/inventory inconsistent despite HTTP liveness; no false original outage or positive netstat listener claim",
+    "database_contents_independently_audited": false
+  },
+  "preservation": {
+    "A_pure_gate_sha256": "4a6a0716a15354c6ca872a2967c7398eca2883116c5caae5d88cfbddda6446a0",
+    "original_52_items_sha256": "73cf8755f1df7e54f977b9e7af485d11808104554310c902623d56d91b0a1909",
+    "three_handoff_source_and_fixture_hashes": "UNCHANGED; retained in A results and checked again",
+    "HUMAN_approvals_and_Economics_authority": "UNCHANGED",
+    "PostgreSQL_lifecycle_operations": 0,
+    "permanent_golden_QA_data_commands": 0,
+    "Docker_changes": 0,
+    "live_provider_actions": 0,
+    "branch_commit_push": false,
+    "backup_certification": "PARKED"
+  },
+  "remaining_full_VEX014_criteria": [
+    "Non-identity unit/pack conversion with explicit compatible factors and provenance",
+    "Cross-currency normalization with authoritative explicit rate, date and source",
+    "Versioned link to canonical SupplierProduct/commercial-term/FX/delivery records and staleness policy",
+    "Extra-charge, landed/tax/freight normalization and any explicit Economics import under existing authority",
+    "PostgreSQL migration-head/precision, actual canonical authentication/owner middleware, advisory-lock concurrency, RFQ revision races and fresh-process reconstruction",
+    "Immutable comparison persistence; this is still a read projection",
+    "Historical raw numeric precision cannot be reconstructed; SQLite large-Numeric storage drift test is not PostgreSQL Decimal certification"
+  ],
+  "acceptance_accounting": {
+    "originals_evidence": "IMPLEMENTED for accepted typed input; historical numeric precision not recoverable",
+    "normalized_values_basis_version": "PARTIAL: read projection only, no durable normalized comparison snapshot",
+    "quantity_tier_MOQ": "IMPLEMENTED for explicit inclusive lower-bound same-unit tiers",
+    "unit_conversion": "PARTIAL: explicit identity factor 1 only; other conversions refused",
+    "FX": "PARTIAL SAFETY GATE: cross-currency blocked, actual rate/date/source conversion not implemented",
+    "missing_incompatible_expired_legacy": "IMPLEMENTED within represented scope",
+    "ranking": "IMPLEMENTED for complete same-currency/same-unit/pack-one/matching-delivery merchandise price only",
+    "HUMAN_authority": "PRESERVED",
+    "PostgreSQL_durability_concurrency": "NOT VERIFIED; no lifecycle authorization"
+  },
+  "historical_risks_retained": ["real server-session invalidation","WP7B manual speech/native zoom/applicability","prior textarea manual passes and original axe findings","Ads 502","PostgreSQL timestamp attribution","financial history limitations","parked backup certification"],
+  "next_proposal": "Separately authorized single guarded PostgreSQL replay of the supported flow, including actual synthetic-owner sign-in, term/snapshot/INR readback, concurrent same-key/stale-version tests and independent cleanup; not started",
+  "stop_after_package": true
+}

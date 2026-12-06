@@ -1,0 +1,49 @@
+{
+  "subsequent_execution_overlay":{"date":"2026-11-20","report":"docs/product-extension/vex-014-economic-postgres-replay.md","results":"docs/product-extension/vex-014-economic-postgres-replay.json","status":"ONE AUTHORIZED LIFECYCLE EXECUTED / REPLAY INCOMPLETE / CLEANUP VERIFIED","token":"81b7e44defd6cbaa","historical_preparation_below_preserved":true,"grant_consumed":true},
+  "date":"2026-11-20",
+  "id":"VEX-014-D-POSTGRESQL-PREPARATION",
+  "parent":"VEX-014-D-ECONOMIC-QUOTE-LINK",
+  "status":"PREPARED / NON-DATABASE CHECKS PASS / FRESH LIFECYCLE AUTHORIZATION REQUIRED",
+  "full_VEX014":"PARTIAL / NOT CLOSED",
+  "report":"docs/product-extension/vex-014-economic-postgres-preparation.md",
+  "authorization":{"fresh_lifecycle":"NOT GRANTED","historical_C_grant":"Consumed by308aa4f9c8923623; cannot be reused","API_pause":"Approved separately but listener guards refused before stopping anything; embedded Python avoids watched-file edits","lifecycles_executed":0,"PostgreSQL_connections":0,"protected_configuration_loaded":false,"installation_migration":"SEPARATELY PENDING","backup":"PARKED"},
+  "intended_instance":{"name":"vayujit-qa-postgres","instance_id":"389b97d2-a4cd-4d9b-972e-6bb2bf5785eb","container_id":"a06480a4e71135da13f225685c8809b0d30255cf53209d93bb0123097b1fec23","endpoint":"127.0.0.1:55432","role":"vayujit_qa_admin","scope":"vayujit_qa<16-hex>_test","observed":"Exact read-only Docker inspect: running, loopback55432 only","signed_server_role_attestation":"NOT EXECUTED; mandatory before provisioning"},
+  "files":["qa/vex014d-pg-profile.mjs","qa/vex014d-pg-browser.mjs","qa/vex014d-pg-preflight.mjs","qa/vex014d-pg-controller.mjs","qa/vex014d-pg-probe.mjs","qa/vex014d-pg-resources.mjs","qa/vex014d-pg-decimal-check.mjs","qa/unit/vex014d-pg.test.mjs"],
+  "runtime_authorities":"Existing HANDOFF embedded bootstrap/fixture_server, signed QaInstance lifecycle/owner/OID/token/marker, Alembic, normal FastAPI auth/API and buildPersistedProbe; separate evidence purposeVEX014D_PG",
+  "actual_results":{
+    "new_QA":{"passed":21,"failed":0,"evidence":"tmp/qa-vex014d-pg-evidence/unit-final2.xml"},
+    "Node_QA":{"passed":263,"failed":0,"skipped":0,"includes_new21":true,"evidence":"tmp/qa-vex014d-pg-evidence/all-node-final.xml"},
+    "launch_preflight":{"passed_configurations":2,"failed":0,"evidence":"tmp/qa-vex014d-pg-preflight/699470a6a9d40da8/preflight-proof.json","browser":"Chrome157.0.8103.78","desktop":[1440,1000],"mobile":[390,844],"observed_desktop_touch":true,"application_requests":0,"database_operations":0,"approval_reference":null,"usable_for_new_grant":false},
+    "actual_pure_calculator":{"passed_cases":5,"failed":0,"evidence":"tmp/qa-vex014d-pg-evidence/decimal-check-1795156484403.json","scope":"Synthetic snapshot arguments, actual functions/constants and independent scaled-integer oracle; no auth/SQL/PostgreSQL"},
+    "D_SQLite":{"passed":17,"failed":0,"evidence":"tmp/qa-vex014d-evidence/backend-1795156295378/report.json"},
+    "D_offline_browser":{"passed":8,"failed":0,"evidence":"tmp/qa-vex014d-evidence/browser-1795156401853/report.json","auth":"SIMULATED","persistence":"SQLite same fixture process, not PostgreSQL","axe_scans":4,"axe_violations":0,"axe_incomplete":0},
+    "Angular_focused":{"passed":18,"failed":0,"files":2},
+    "JS_generated_Python_parse_PrettiER_diff_check":"PASS",
+    "full_Angular_build_typing":"Prior D596/full build and router42/two campaign warnings retained; not newly certified by QA-only edits"
+  },
+  "retained_attempts":{"initial_self_tests":"tmp/qa-vex014d-pg-evidence/unit-attempt-1.xml","result":"19 PASS /1 FAIL; regex .env incorrectly matched os.environ; corrected actual dotenv/config-loader assertion, secret-key checks retained","earlier_launch_proofs":["tmp/qa-vex014d-pg-preflight/090040a80f6f47a5/preflight-proof.json","tmp/qa-vex014d-pg-preflight/730815a1607fcfb9/preflight-proof.json"],"earlier_launch_scope":"PASS for earlier source versions, now stale for final source bindings"},
+  "calculation_basis":{"quantity":"100","unit":"PIECE","currency":"INR","moq":"50","basis":"PER_UNIT","original_scalar":"12345678901234.5678","initial_tier":"10.1001","evidence":["synthetic:offline-quote"],"calculation":"landed-cost-v1","policy":"known-cost-v1","normalization":"recorded-unit-price-identity-v1","components":[],"FX_freight_customs_snapshots":null},
+  "exact_cases":[
+    {"id":"override","price":"9.25000001","total":"925.00000100","per_unit":"9.25000001","status":"PARTIAL","provenance":"ASSUMED","missing":["FREIGHT"]},
+    {"id":"desktop_refresh","price":"14.0001","total":"1400.01000000","per_unit":"14.00010000","status":"PARTIAL","missing":["FREIGHT"]},
+    {"id":"mobile_refresh","price":"15.0001","total":"1500.01000000","per_unit":"15.00010000","status":"PARTIAL","missing":["FREIGHT"]},
+    {"id":"stale_override","price":"9.25000001","total":"925.00000100","per_unit":"9.25000001","status":"PARTIAL","stale_warning":true},
+    {"id":"unknown","price":null,"per_unit":null,"included_subtotal":"0","status":"INSUFFICIENT","unknown_is_not_zero":true}
+  ],
+  "prepared_PostgreSQL_assertions":[
+    {"id":"D-PG-01","widths":[1440,390],"assertion":"Real UI sign-in, exact owner/Product/supplier/quote/version/comparison, copied originals/normalization/override, keyboard save/freeze/calculate","status":"NOT EXECUTED"},
+    {"id":"D-PG-02","widths":[1440,390],"assertion":"Reload, API logout/old-cookie401, fresh context/UI login and exact reconstruction","status":"NOT EXECUTED"},
+    {"id":"D-PG-03","widths":[1440,390],"assertion":"Source staleness, PARTIAL result, explicit recompute/replacement and frozen calculation/history","status":"NOT EXECUTED"},
+    {"id":"D-PG-04","widths":[1440,390],"assertion":"Missing404/unconfirmed422/incompatible409/safe UI error/no fallback; forbidden transport403","status":"NOT EXECUTED"},
+    {"id":"D-PG-05","widths":[1440,390],"assertion":"Keyboard disclosure, screenshots and scoped axe","status":"NOT EXECUTED"},
+    {"id":"D-PG-06","assertion":"Concurrent source/import coherent pinned result or409, concurrent/sequential same-key retry, conflicting payload409","status":"NOT EXECUTED"},
+    {"id":"D-PG-READBACK","assertion":"Fresh read-only SQL actual heads/marker/OID and owner/Product/source versions/JSONB/Numeric/calculation lineage/audit/HUMAN agreement","status":"NOT EXECUTED"},
+    {"id":"D-PG-CLEANUP","assertion":"One guarded drop then independent absence/zero sessions/owned PID/listener checks; no recovery or second lifecycle","status":"NOT EXECUTED"}
+  ],
+  "context_restoration":{"URL":["opportunity_id","supplier_id","economic_context_id"],"PostgreSQL":["Product/supplier relationships","quote/version/comparison and original evidence","input/override/reason/provenance","snapshots/calculations and exact INR results"],"warning":"URL continuity is not persistence; API logout is not keyboard UI logout certification"},
+  "outside_scope":["Installation migration/deployment","Reviewed SupplierProduct/SupplierCommercialTerm promotion and guided selection handoff","Non-identity UOM/pack and authoritative FX","Freight/tax/customs/fees/extra-charge readiness","Unsupported quote deletion","New full tier/MOQ/expired/empty/legacy/zero-override PostgreSQL matrices; prior scopes retained","Second-owner/cross-installation testing; single owner preserved","Keyboard UI logout real-session invalidation","Manual speech/native zoom/contrast applicability and original axe findings","Live-provider/marketplace or commercial execution","Ads502/timestamp/financial-history/lost precision","Power-loss/backup/restore/production durability; backup PARKED"],
+  "environment":{"API_pids_unchanged":[26736,42720,35484],"creation_identities_unchanged":true,"API_health":"200 alive","development_processes_stopped":0,"Docker_changes":0,"application_or_Python_source_changes":0,"credentials_printed":false},
+  "required_grant":"Exactly one fresh signed token-marked QA database on the exact approved55432 instance/QA role, exact-container start if necessary, migrations/synthetic graph/real-auth browser/API/races/read-only independent SQL and guarded deletion/absence/process cleanup. Stop on blockage before recovery/another lifecycle. No installation migration or provider action.",
+  "reconciliation_proof":"tmp/qa-vex014d-pg-evidence/preparation-quality.json",
+  "stop":"After preparation; no PostgreSQL certification PASS"
+}

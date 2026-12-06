@@ -13,24 +13,27 @@ export function validHandoffSession(session) {
     session.origin === `http://127.0.0.1:${session.web_port}`
   );
 }
-export const bootstrap = String.raw`
+export function buildPersistedBootstrap(phase = 'HANDOFF') {
+  if (!['HANDOFF', 'GOAL_GUIDANCE'].includes(phase)) throw Error('PERSISTED_PROFILE_DENIED');
+  return String.raw`
 import os, sys, json, traceback
 from pathlib import Path
 from sqlalchemy.engine import make_url
 from qa.postgres_instance import approved_guard
 out = Path(sys.argv[sys.argv.index('--output') + 1])
 try:
-    assert os.environ.get('QA_PHASE') == 'HANDOFF'
+    assert os.environ.get('QA_PHASE') == '${phase}'
     assert '--migrate' in sys.argv
     guard = approved_guard(make_url(os.environ['QA_DATABASE_ADMIN_URL']))
     assert guard is not None
+${phase === 'GOAL_GUIDANCE' ? "    assert guard.manifest['instance_id'] == '389b97d2-a4cd-4d9b-972e-6bb2bf5785eb'" : ''}
     import qa.network_guard as network
     original = network.restrict_egress
     def restricted(port, **kwargs):
         assert port == 55432
         assert os.environ['VAYUJIT_INTELLIGENCE_EXTERNAL_PROVIDER_MODE'] == 'DISABLED'
         assert os.environ['VAYUJIT_INTELLIGENCE_EXTERNAL_KILL_SWITCH'] == 'true'
-        restore = original(port, local_supplier_fixture=True)
+        restore = original(port, local_supplier_fixture=${phase === 'HANDOFF' ? 'True' : 'False'})
         # Prove documentation-only DNS does not authorize a real connection.
         import socket
         s = socket.socket()
@@ -55,8 +58,11 @@ except Exception as error:
                   for f in traceback.extract_tb(error.__traceback__)]}))
     sys.exit(1)
 `;
+}
+export const bootstrap = buildPersistedBootstrap();
 
-export const probe = String.raw`
+export function buildPersistedProbe(readback, sessionCheck = '', instanceCheck = '') {
+  return String.raw`
 import os, sys, json
 from pathlib import Path
 from sqlalchemy import text
@@ -66,14 +72,17 @@ from alembic.script import ScriptDirectory
 from qa.postgres_instance import approved_guard
 try:
     mode, folder = sys.argv[1], Path(sys.argv[2])
+    assert mode in {'attest','schema','baseline','readback','absent'}
     guard = approved_guard(make_url(os.environ['QA_DATABASE_ADMIN_URL']))
     assert guard is not None
+${instanceCheck}
     base = {'container_id':guard.manifest['container_id'],
             'instance_id':guard.manifest['instance_id'], 'endpoint':'127.0.0.1:55432',
             'role':'vayujit_qa_admin'}
     if mode == 'attest':
         print(json.dumps(base)); sys.exit(0)
     session = json.loads((folder/'session.json').read_text())
+${sessionCheck}
     token = session['token']
     record = guard.load(token)
     name = 'vayujit_qa'+token+'_test'
@@ -99,7 +108,17 @@ try:
             actual = sorted(c.scalars(text('select version_num from alembic_version')))
             assert actual == expected
             base.update(database=name,schema='ALEMBIC_HEAD',migration_heads=actual,marker_verified=True,read_only=True)
-            if mode == 'readback':
+            if mode in {'baseline','readback'}:
+${readback}
+        engine.dispose()
+    print(json.dumps(base))
+except Exception as error:
+    print(json.dumps({'status':'FAIL','safe_code':'HANDOFF_PROBE_FAILED','exception_type':type(error).__name__}))
+    sys.exit(1)
+`;
+}
+
+export const probe = buildPersistedProbe(String.raw`
                 ids = json.loads((folder/'fixture-ids.json').read_text())
                 draft = dict(c.execute(text('select id,owner_id,product_id,channel,intended_currency,intended_price_amount,version,readiness_state,human_review_state from catalog_listing_drafts where id=:id'),{'id':ids['draft']}).mappings().one())
                 assert str(draft['product_id']) == ids['product'] and draft['channel'] == 'amazon_in'
@@ -129,9 +148,4 @@ try:
                             context={k:str(v) for k,v in context.items()},single_owner=True,exact_graph=True,
                             fixture_counts=counts,marketplace_accounts=0,product_price=None,product_cost=None,
                             quote_inputs=0,cost_components=0)
-        engine.dispose()
-    print(json.dumps(base))
-except Exception as error:
-    print(json.dumps({'status':'FAIL','safe_code':'HANDOFF_PROBE_FAILED','exception_type':type(error).__name__}))
-    sys.exit(1)
-`;
+`);

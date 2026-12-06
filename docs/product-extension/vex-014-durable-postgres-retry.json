@@ -1,0 +1,604 @@
+{
+  "date": "2026-11-20",
+  "id": "VEX-014-C-POSTGRESQL-RETRY",
+  "parent": "VEX-014",
+  "status": "BOUNDED REAL-AUTHENTICATED POSTGRESQL/BROWSER REPLAY PASS / CLEANUP VERIFIED",
+  "full_VEX014": "PARTIAL / NOT CLOSED",
+  "resolved_prior_gap_ids": ["VEX014-PG-FULL-RUN", "VEX014-PG-BROWSER", "VEX014-PG-BROWSER-READBACK", "VEX014-PG-RACE-EVIDENCE"],
+  "scenario_ledger_totals": {"PASS":38,"FAIL":0,"NOT EXECUTED":5,"rows_overlap_framework_tests":true},
+  "final_quality_checks": {"JSON_and_all_scenario_evidence_links":"PASS","JS_parsers_and_PrettiER":"PASS","C_focused_guards":12,"git_diff_check":"PASS; historical LF-to-CRLF notices only","original_candidate_count":52,"original_items_canonical_SHA256":"73cf8755f1df7e54f977b9e7af485d11808104554310c902623d56d91b0a1909"},
+  "report": "docs/product-extension/vex-014-durable-postgres-retry.md",
+  "historical_failure_preserved": "docs/product-extension/vex-014-durable-postgres-replay.json; token db1618d9f9556c55 unchanged",
+  "authorization": {
+    "reference": "owner-message:20261120-durable-comparison-retry",
+    "lifecycles_authorized": 1,
+    "lifecycles_executed": 1,
+    "database": "vayujit_qa308aa4f9c8923623_test",
+    "token": "308aa4f9c8923623",
+    "endpoint": "127.0.0.1:55432",
+    "role": "vayujit_qa_admin",
+    "instance": "389b97d2-a4cd-4d9b-972e-6bb2bf5785eb",
+    "container": "a06480a4e71135da13f225685c8809b0d30255cf53209d93bb0123097b1fec23",
+    "container_start_needed": false,
+    "normal_app_process_interruption": false,
+    "grant_consumed": true
+  },
+  "preflight": {
+    "final": "PASS before provisioning",
+    "proof": "tmp/qa-vex014c-preflight/b4dacde288343e96/preflight-proof.json",
+    "failed_proofs_retained": [
+      "tmp/qa-vex014c-preflight/bb6fff95f9ee10e4/preflight-proof.json",
+      "tmp/qa-vex014c-preflight/10e0dbb5835b62ac/preflight-proof.json"
+    ],
+    "first_failure": "Context assertion failure before detailed observations; exact assertion not retained",
+    "second_failure": "Desktop native touch true invalidated an invented touch=false assumption; focus and viewport were correct",
+    "correction": "Record hybrid-desktop native touch; require positive touch only for mobile; shared intended context options and exact test-source environment"
+  },
+  "actual_test_counts": {
+    "PostgreSQL_integration": {
+      "passed": 1,
+      "failed": 0,
+      "attempts": 1
+    },
+    "browser_groups": {
+      "passed": 14,
+      "failed": 0,
+      "widths": [
+        1440,
+        390
+      ],
+      "browser": "157.0.8103.78"
+    },
+    "Node_QA": {
+      "passed": 242,
+      "failed": 0,
+      "C_subset": 12
+    },
+    "axe": {
+      "scans": 2,
+      "violations": 0,
+      "incomplete": 0,
+      "scope": "Frozen saved comparison only"
+    },
+    "production_build": "PASS initial427.40kB/Sourcing74.56kB",
+    "Angular_unit_and_Python_behavior_regressions": "Earlier587 Angular and19/17/39 retained, not rerun in this QA-only retry",
+    "scenario_ledger_counting": "Rows are assertions/requirements and overlap framework tests; do not add their counts to test counts"
+  },
+  "identities": {
+    "owner": "136fa067-da9a-412d-89a3-889554c84c0d",
+    "product": "b3516825-c269-43a6-aee6-bc89dc17e7e4",
+    "snapshot": "01ddce57-9813-4874-a148-765d7e1b6d8a",
+    "rfq": "f53074be-4770-415c-a506-2e1b05d96a13",
+    "opportunity": "97f86c94-11d2-4c3a-a672-d59dae51f826"
+  },
+  "migration_heads": [
+    "20261208_0151"
+  ],
+  "exact_values": {
+    "original": "12345678901234.5678",
+    "normalized": "10.1001",
+    "currency": "INR",
+    "quantity": "100",
+    "unit": "PIECE",
+    "advisory_ties": [
+      1,
+      1
+    ],
+    "Product_price_and_cost": "NULL / UNKNOWN"
+  },
+  "browser_snapshot_bodies_verified": [
+    "01ddce57-9813-4874-a148-765d7e1b6d8a",
+    "9433ca96-b3eb-4ddb-8310-cea647169d5c",
+    "01ddce57-9813-4874-a148-765d7e1b6d8a",
+    "1ade7817-b2b1-40e2-b041-1d259039a021"
+  ],
+  "reconstruction": [
+    {
+      "width": 1440,
+      "snapshot": "9433ca96-b3eb-4ddb-8310-cea647169d5c",
+      "product": "b3516825-c269-43a6-aee6-bc89dc17e7e4",
+      "rfq": "f53074be-4770-415c-a506-2e1b05d96a13",
+      "url_context": "OPPORTUNITY_AND_RFQ",
+      "persisted": "SNAPSHOT_BODY_FROM_POSTGRESQL",
+      "login": "REAL_FRESH_CONTEXT"
+    },
+    {
+      "width": 390,
+      "snapshot": "1ade7817-b2b1-40e2-b041-1d259039a021",
+      "product": "b3516825-c269-43a6-aee6-bc89dc17e7e4",
+      "rfq": "f53074be-4770-415c-a506-2e1b05d96a13",
+      "url_context": "OPPORTUNITY_AND_RFQ",
+      "persisted": "SNAPSHOT_BODY_FROM_POSTGRESQL",
+      "login": "REAL_FRESH_CONTEXT"
+    }
+  ],
+  "concurrency_outcomes": {
+    "status": "PASS",
+    "snapshot": "01ddce57-9813-4874-a148-765d7e1b6d8a",
+    "concurrent_same_key_same_id": true,
+    "concurrent_HTTP_same_key_same_id": "545f7f94-02bf-4b1c-a806-821aaa7e593c",
+    "conflicting_same_key_HTTP409": true,
+    "owner_filter_other_identity_404": true,
+    "persisted_browser": "persisted-browser-report.json",
+    "race_results": [
+      "quote",
+      "4df30c85-1ebb-4779-82a3-758b512314cb"
+    ],
+    "HTTP_quote_snapshot_race": [
+      "QUOTE_REVISION_3",
+      "b34a6084-61aa-4b73-806b-5f51dc5cd4d8"
+    ],
+    "real_auth_logout_fresh_login": true,
+    "trigger_verified": true,
+    "durability_readback": "readback-proof.json"
+  },
+  "browser_network": {
+    "statuses": {
+      "200": 90,
+      "201": 2,
+      "204": 2,
+      "401": 10,
+      "404": 2
+    },
+    "page_errors": 0,
+    "external_requests": 0,
+    "errors_401_404": "Intentional unauthenticated/protected and missing-ID tests",
+    "no_session_tokens_or_credentials_persisted": true,
+    "trace": "NOT CAPTURED for session/credential protection"
+  },
+  "scenarios": [
+    {
+      "id": "R01",
+      "scenario": "Exact Python→Node desktop/mobile preflight before provisioning",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-preflight/b4dacde288343e96/preflight-proof.json"
+      ],
+      "detail": "Separate matching-grant/source-hash proof; Chrome157;1440x1000 keyboard,390x844 mobile/touch keyboard. See preflight reference."
+    },
+    {
+      "id": "R02",
+      "scenario": "Attested instance, marker/token/ownership and actual migration heads",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/schema-proof.json"
+      ],
+      "detail": "Expected and actual single head20261208_0151 on127.0.0.1:55432."
+    },
+    {
+      "id": "R03",
+      "scenario": "Canonical synthetic graph and real API owner authentication",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/fixture-ids.json",
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/attempt-1.json"
+      ],
+      "detail": "Normal APIs; one owner/Product/manual-unverified suppliers/requirement/RFQ/quotes/manual opportunity. DB session override only; no auth override."
+    },
+    {
+      "id": "R04",
+      "scenario": "Comparison save and exact sequential same-key replay",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/postgres-replay-results.json",
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/readback-proof.json"
+      ],
+      "detail": "Same snapshot ID; initial snapshot creation audit count1."
+    },
+    {
+      "id": "R05",
+      "scenario": "PostgreSQL UPDATE immutability",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/attempt-1.json",
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/postgres-replay-results.json"
+      ],
+      "detail": "Raw UPDATE must raise trigger SQLSTATE P0001; rolled back."
+    },
+    {
+      "id": "R06",
+      "scenario": "PostgreSQL DELETE immutability",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/attempt-1.json",
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/postgres-replay-results.json"
+      ],
+      "detail": "Raw DELETE must raise trigger SQLSTATE P0001; rolled back."
+    },
+    {
+      "id": "R07",
+      "scenario": "Frozen history after quote revisions",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/postgres-replay-results.json",
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/browser-expected-snapshots.json"
+      ],
+      "detail": "Original payload equality asserted after service/HTTP quote edits and browser child saves."
+    },
+    {
+      "id": "R08",
+      "scenario": "Stale-dependency detection",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/postgres-replay-results.json",
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Original becomes STALE; immutable body remains unchanged."
+    },
+    {
+      "id": "R09",
+      "scenario": "Explicit API recompute retains parent and creates new history",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/postgres-replay-results.json"
+      ],
+      "detail": "New reviewed fingerprint/key; recompute_of original; API child ID545f7f94-02bf-4b1c-a806-821aaa7e593c."
+    },
+    {
+      "id": "R10",
+      "scenario": "Concurrent production-service same-key retry",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/postgres-replay-results.json"
+      ],
+      "detail": "Both service operations return one ID; concurrent_same_key_same_id=true."
+    },
+    {
+      "id": "R11",
+      "scenario": "Concurrent authenticated HTTP same-key retry and subsequent replay",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/postgres-replay-results.json"
+      ],
+      "detail": "Independent clients use real cookies/auth. Both return545f7f94-02bf-4b1c-a806-821aaa7e593c; sequential retry same ID."
+    },
+    {
+      "id": "R12",
+      "scenario": "Conflicting same-key payloads",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/postgres-replay-results.json"
+      ],
+      "detail": "Changed expected RFQ version or recompute parent requires409; no history mutation."
+    },
+    {
+      "id": "R13",
+      "scenario": "Service quote-change/comparison-creation race",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/postgres-replay-results.json"
+      ],
+      "detail": "Observed coherent reviewed snapshot4df30c85-1ebb-4779-82a3-758b512314cb then STALE; alternate permitted409 was not the observed winner."
+    },
+    {
+      "id": "R14",
+      "scenario": "Authenticated HTTP quote-change/comparison-creation race",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/postgres-replay-results.json"
+      ],
+      "detail": "Observed coherent reviewed snapshotb34a6084-61aa-4b73-806b-5f51dc5cd4d8 then STALE; exact evaluation fingerprint checked."
+    },
+    {
+      "id": "R15",
+      "scenario": "API logout/rejection/fresh-login reconstruction",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/postgres-replay-results.json"
+      ],
+      "detail": "Actual logout204, protected401, password sign-in and exact frozen-body equality."
+    },
+    {
+      "id": "R16",
+      "scenario": "Owner-scoped denial and ignored impersonation inputs",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/postgres-replay-results.json"
+      ],
+      "detail": "Random non-owner service identity404/empty list; unauthenticated spoofed owner header401; extra owner payload422. No second installation owner created."
+    },
+    {
+      "id": "R17",
+      "scenario": "Independent PostgreSQL API precision/identity/audit agreement",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/readback-proof.json"
+      ],
+      "detail": "Fresh read-only process; original12345678901234.5678, normalized10.1001 INR,100 PIECE, ties1/1 and exact source evidence."
+    },
+    {
+      "id": "R18",
+      "scenario": "Independent PostgreSQL agreement with browser/API snapshot bodies",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/readback-proof.json",
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/browser-expected-snapshots.json"
+      ],
+      "detail": "Four exact body comparisons across three unique snapshots, including both browser-created children."
+    },
+    {
+      "id": "R19",
+      "scenario": "HUMAN boundary, unknown prices, provenance and disabled providers",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/readback-proof.json",
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/attempt-1.json"
+      ],
+      "detail": "RFQ approval NULL/not_sent; Product price/costNULL; zero marketplace accounts; DISABLED and kill switches asserted. Seller-entered evidence remains unverified."
+    },
+    {
+      "id": "B01-1440",
+      "scenario": "real sign-in protects exact Product/opportunity/RFQ route",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Real Chrome viewport1440; no mocked authentication or API responses."
+    },
+    {
+      "id": "B02-1440",
+      "scenario": "old persisted comparison remains frozen and stale after quote revision",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Real Chrome viewport1440; no mocked authentication or API responses."
+    },
+    {
+      "id": "B03-1440",
+      "scenario": "keyboard explicit recompute then reviewed save creates a distinct linked snapshot",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Real Chrome viewport1440; no mocked authentication or API responses."
+    },
+    {
+      "id": "B04-1440",
+      "scenario": "reload preserves URL context and exact history version reads PostgreSQL",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Real Chrome viewport1440; no mocked authentication or API responses."
+    },
+    {
+      "id": "B05-1440",
+      "scenario": "missing snapshot never substitutes another version",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Real Chrome viewport1440; no mocked authentication or API responses."
+    },
+    {
+      "id": "B06-1440",
+      "scenario": "frozen history keyboard and axe retain advisory HUMAN boundary",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Real Chrome viewport1440; no mocked authentication or API responses."
+    },
+    {
+      "id": "B07-1440",
+      "scenario": "real API logout204 revokes old session and fresh browser sign-in reconstructs exact history",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Real Chrome viewport1440; no mocked authentication or API responses."
+    },
+    {
+      "id": "B01-390",
+      "scenario": "real sign-in protects exact Product/opportunity/RFQ route",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Real Chrome viewport390; no mocked authentication or API responses."
+    },
+    {
+      "id": "B02-390",
+      "scenario": "old persisted comparison remains frozen and stale after quote revision",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Real Chrome viewport390; no mocked authentication or API responses."
+    },
+    {
+      "id": "B03-390",
+      "scenario": "keyboard explicit recompute then reviewed save creates a distinct linked snapshot",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Real Chrome viewport390; no mocked authentication or API responses."
+    },
+    {
+      "id": "B04-390",
+      "scenario": "reload preserves URL context and exact history version reads PostgreSQL",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Real Chrome viewport390; no mocked authentication or API responses."
+    },
+    {
+      "id": "B05-390",
+      "scenario": "missing snapshot never substitutes another version",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Real Chrome viewport390; no mocked authentication or API responses."
+    },
+    {
+      "id": "B06-390",
+      "scenario": "frozen history keyboard and axe retain advisory HUMAN boundary",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Real Chrome viewport390; no mocked authentication or API responses."
+    },
+    {
+      "id": "B07-390",
+      "scenario": "real API logout204 revokes old session and fresh browser sign-in reconstructs exact history",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Real Chrome viewport390; no mocked authentication or API responses."
+    },
+    {
+      "id": "R20",
+      "scenario": "Scoped frozen-history axe",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/persisted-browser-report.json"
+      ],
+      "detail": "Two scoped scans, zero violations/incomplete; not WCAG/manual or original textarea closure."
+    },
+    {
+      "id": "C01",
+      "scenario": "Guarded deletion and independent database/session absence",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/absent-proof.json"
+      ],
+      "detail": "Signed DROPPED, exact DB absent,0 sessions."
+    },
+    {
+      "id": "C02",
+      "scenario": "Owned process/API-thread/browser/proxy cleanup",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/resources-proof.json"
+      ],
+      "detail": "Controller40536/child21336 absent, API thread stopped; browser.close awaited and browser subprocess completed."
+    },
+    {
+      "id": "C03",
+      "scenario": "Independent replay and preflight listener absence",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/resources-proof.json"
+      ],
+      "detail": "Ports59804/59392/54802/53782/58658 absent."
+    },
+    {
+      "id": "C04",
+      "scenario": "Unrelated Docker inventory preservation",
+      "status": "PASS",
+      "evidence": [
+        "tmp/qa-vex014c-postgres/308aa4f9c8923623/resources-proof.json"
+      ],
+      "detail": "Current ID/name/state inventory equals preflight baseline; no claim to inspect unrelated contents."
+    },
+    {
+      "id": "N01",
+      "scenario": "Supported quotation deletion",
+      "status": "NOT EXECUTED",
+      "evidence": [],
+      "detail": "No public quotation-deletion route; quote edits satisfy the requested edit-or-supported-deletion condition."
+    },
+    {
+      "id": "N02",
+      "scenario": "Mobile/desktop UI logout control",
+      "status": "NOT EXECUTED",
+      "evidence": [],
+      "detail": "API logout and fresh browser sign-in tested; no keyboard UI-logout interaction. Existing separate mobile UI-session invalidation backlog not closed."
+    },
+    {
+      "id": "N03",
+      "scenario": "Existing installation migration",
+      "status": "NOT EXECUTED",
+      "evidence": [],
+      "detail": "Not authorized; only this disposable DB was migrated."
+    },
+    {
+      "id": "N04",
+      "scenario": "Live provider/marketplace certification",
+      "status": "NOT EXECUTED",
+      "evidence": [],
+      "detail": "Prohibited in this task; providers disabled and accounts disconnected."
+    },
+    {
+      "id": "N05",
+      "scenario": "Non-identity pack/UOM, FX, canonical terms linkage or landed Economics",
+      "status": "NOT EXECUTED",
+      "evidence": [],
+      "detail": "Not implemented by this replay; parent VEX-014 remains PARTIAL."
+    }
+  ],
+  "cleanup": {
+    "status": "PASS",
+    "database_absent": true,
+    "sessions": 0,
+    "lifecycle": "DROPPED",
+    "resource_proof": "tmp/qa-vex014c-postgres/308aa4f9c8923623/resources-proof.json",
+    "absence_proof": "tmp/qa-vex014c-postgres/308aa4f9c8923623/absent-proof.json",
+    "controller_and_child_absent": true,
+    "owned_ports_absent": [
+      59804,
+      59392,
+      54802,
+      53782,
+      58658
+    ],
+    "Docker_inventory_unchanged": true,
+    "recovery": false,
+    "another_database": false
+  },
+  "source_changes": [
+    "qa/vex014c-persisted-browser.mjs",
+    "qa/vex014c-chrome-preflight.mjs",
+    "qa/vex014c-replay-controller.mjs",
+    "qa/vex014c-replay-resources.mjs",
+    "qa/unit/vex014c.test.mjs"
+  ],
+  "application_and_migration_source_changes": false,
+  "limitations": [
+    "Identity-unit pack-one same-currency merchandise-price scope only",
+    "No canonical SupplierProduct/commercial-term linkage or landed/extra-charge Economics import",
+    "No supported quote-deletion route; edits tested instead",
+    "No second-owner creation/shared-database multi-tenancy; service owner filter plus real auth denial checked",
+    "Mobile UI logout is not inferred from API logout",
+    "Manual RFQ supplier members are not live discovery evidence; this is not full supplier-discovery/handoff certification",
+    "Browser-rendered snapshot identities and returned bodies checked; all DOM text fields are not individually OCR-certified",
+    "Original manual contrast passes/axe incompletes, WP7B speech/zoom/applicability, Ads502, timestamp attribution and financial-history limitations unchanged"
+  ],
+  "remaining_VEX014_criteria": [
+    {
+      "id": "VEX014-UOM-PACK",
+      "status": "OPEN"
+    },
+    {
+      "id": "VEX014-FX-RATE-DATE-SOURCE",
+      "status": "OPEN"
+    },
+    {
+      "id": "VEX014-CANONICAL-SUPPLIERPRODUCT-TERMS",
+      "status": "OPEN"
+    },
+    {
+      "id": "VEX014-LANDED-EXTRA-CHARGES-ECONOMICS",
+      "status": "OPEN"
+    },
+    {
+      "id": "VEX014-HISTORICAL-LOST-PRECISION",
+      "status": "LIMITATION"
+    },
+    {
+      "id": "VEX014-EXISTING-INSTALL-MIGRATION",
+      "status": "PENDING SEPARATE AUTHORIZATION"
+    }
+  ],
+  "backup": "PARKED",
+  "no_live_provider_actions": true,
+  "no_permanent_golden_changes": true,
+  "no_branch_commit_push": true,
+  "stop_after_replay": true
+}

@@ -1,0 +1,82 @@
+{
+  "subsequent_PostgreSQL_overlay":{"date":"2026-11-20","status":"DESKTOP PERSISTED PREFIX VERIFIED / FULL REPLAY INCOMPLETE / CLEANUP PASS","report":"docs/product-extension/vex-014-economic-postgres-replay.md","results":"docs/product-extension/vex-014-economic-postgres-replay.json","D10":"PARTIAL: desktop3 PASS; mobile/concurrency/full SQL readback not executed","new_defect":"VEX014-D-CONTEXT-AUDIT-REPEAT OPEN","historical_offline_results_below_preserved":true},
+  "date":"2026-11-20",
+  "id":"VEX-014-D-ECONOMIC-QUOTE-LINK",
+  "parent":"VEX-014",
+  "status":"IMPLEMENTED / OFFLINE BEHAVIOR VALIDATED",
+  "full_VEX014":"PARTIAL / NOT CLOSED",
+  "report":"docs/product-extension/vex-014-economic-linkage.md",
+  "root_boundary":"EconomicQuoteInput accepted an owned supplier_quote_id alongside independent commercial values without a pinned quote/version/comparison",
+  "increment":"Existing EconomicQuoteInput now retains exact quote/version/comparison, original evidence, normalized basis, explicit override and append-only replacement history",
+  "authority_limits":"No SupplierProduct/verified SupplierCommercialTerm promotion, HUMAN commercial decision, supplier selection, provider authorization or external execution",
+  "database_lifecycles":0,
+  "migration_execution":"NONE; installation migration151 separately pending; D adds no migration",
+  "authentication":"SIMULATED; identity stand-ins; not real sessions",
+  "persistence":"Actual SQLite ORM rows and same-process browser reload; not PostgreSQL or restart durability",
+  "actual_checks":{
+    "D_backend":{"passed":17,"failed":0,"evidence":"tmp/qa-vex014d-evidence/backend-1795154380381/report.json"},
+    "C_backend":{"passed":19,"failed":0,"evidence":"tmp/qa-vex014c-evidence/backend-1795153744957/report.json"},
+    "B_backend":{"passed":17,"failed":0,"evidence":"tmp/qa-vex014b-evidence/backend-1795153750185/report.json"},
+    "A_source_contract":{"passed":39,"failed":0,"evidence":"tmp/qa-vex014-evidence/backend-1795153753811/report.json"},
+    "Angular_full":{"passed":596,"files":100,"failed":0,"note":"Before final evidence max-height style; focused18 rerun after final UI/style change"},
+    "Angular_focused_subset":{"passed":18,"files":2,"failed":0},
+    "Node_QA":{"passed":242,"failed":0,"skipped":0},
+    "Chrome":{"passed":8,"failed":0,"widths":[1440,390],"version":"157.0.8103.78","evidence":"tmp/qa-vex014d-evidence/browser-1795154384525/report.json"},
+    "axe":{"scans":4,"violations":0,"incomplete":0,"scope":"New input panel only; no historical manual gate closure"},
+    "production_build":"PASS initial427.40kB; Economics lazy128.70kB",
+    "TypeScript":"PASS",
+    "lint":"PASS zero errors; two historical campaign lifecycle-interface warnings",
+    "Ruff_Black_compileall":"PASS; Black uses apps/api/pyproject.toml",
+    "strict_mypy":"PASS four changed linkage/schema/service/calculator files. Router42 pre-existing missing-return annotations on unchanged signatures remain",
+    "Prettier_JS_parse":"PASS",
+    "git_diff_check":"PASS; historical LF-to-CRLF notices only"
+  },
+  "scenario_results":[
+    {"id":"D01","requirement":"Exact Product/supplier/quantity/unit/currency/quote/version/comparison and originals","status":"PASS OFFLINE"},
+    {"id":"D02","requirement":"Override including zero, reason, ASSUMED provenance and original price retained","status":"PASS OFFLINE"},
+    {"id":"D03","requirement":"Forged envelope/manual source pollution rejected; component metadata cannot claim calculator quote lineage","status":"PASS OFFLINE"},
+    {"id":"D04","requirement":"Source/context changes produce explicit staleness without rewriting history","status":"PASS OFFLINE"},
+    {"id":"D05","requirement":"Explicit recompute/replacement retains history and one active price; competing prices/PRODUCT_COST blocked","status":"PASS OFFLINE"},
+    {"id":"D06","requirement":"Legacy/missing/inaccessible/expired/incompatible sources fail closed without substitution","status":"PASS OFFLINE; auth/owner stand-ins declared"},
+    {"id":"D07","requirement":"Exact sequential replay, conflict/stale editor rejection,503 stable-key recovery","status":"PASS OFFLINE; not PostgreSQL concurrent proof"},
+    {"id":"D08","requirement":"Actual calculator functions/constants retain Decimal10.10010000 and lineage; stale input snapshot/result PARTIAL","status":"PASS OFFLINE; not full runtime calculator-router integration"},
+    {"id":"D09","requirement":"Normal Angular route, desktop/mobile keyboard, reload, evidence and approval/unknown distinctions","status":"PASS OFFLINE"},
+    {"id":"D10","requirement":"Real-auth PostgreSQL durability, fresh-process readback and concurrent source/context races","status":"NOT EXECUTED","reason":"Fresh lifecycle authorization required; C grant consumed"},
+    {"id":"D11","requirement":"Reviewed canonical SupplierProduct/SupplierCommercialTerm publication and guided selection linkage","status":"NOT IMPLEMENTED","reason":"Separate offering/source/review contract; no fabricated promotion"}
+  ],
+  "prior_NOT_EXECUTED":[
+    {"id":"N01","disposition":"UNCHANGED; no public quote deletion route"},
+    {"id":"N02","disposition":"UNCHANGED; real keyboard UI logout server-session invalidation unverified"},
+    {"id":"N03","disposition":"UNCHANGED; installation migration separately pending"},
+    {"id":"N04","disposition":"UNCHANGED; live providers prohibited/unverified"},
+    {"id":"N05","disposition":"PARTIAL increment only; RFQ/comparison to EconomicQuoteInput implemented offline. Non-identity units/packs, FX, reviewed offering terms, landed extras and persisted D proof remain open"}
+  ],
+  "failed_attempts_retained":[
+    "tmp/qa-vex014d-evidence/backend-1795153089286/report.json",
+    "tmp/qa-vex014d-evidence/backend-1795153124053/report.json",
+    "tmp/qa-vex014d-evidence/backend-1795154055086/report.json",
+    "tmp/qa-vex014d-evidence/browser-1795153874026/report.json"
+  ],
+  "failed_attempt_disposition":"Fixture helper, UUID assertion, calculator constant and numeric JSON representation corrected; original assertions/evidence retained, no production auth/approval/math weakening",
+  "cleanup":{
+    "owned_SQLite_backends_servers":"PASS both widths; exited and endpoints absent",
+    "owned_browser":"CLOSED",
+    "PostgreSQL_Docker_cleanup":"NOT APPLICABLE; no lifecycle/resources created",
+    "API_pause_evidence":["tmp/qa-vex014d-evidence/api-pause-state.json","tmp/qa-vex014d-evidence/api-final-source-pause-state.json"],
+    "restored_API_root":26736,
+    "restored_API_health":"GET /health/live200 alive independently observed; liveness only, not permanent-data preservation audit",
+    "unrelated_resources":"No task-issued frontend interruption or Docker change"
+  },
+  "preservation":{
+    "original_candidates":52,
+    "items_SHA256":"73cf8755f1df7e54f977b9e7af485d11808104554310c902623d56d91b0a1909",
+    "A_gate_SHA256":"4a6a0716a15354c6ca872a2967c7398eca2883116c5caae5d88cfbddda6446a0",
+    "earlier_handoffs":"Opportunity/Catalog/shared fixture hashes unchanged; Economics only child integration, prior Catalog link retained",
+    "historical_risks":"Original contrast/axe, WP7B speech/zoom/applicability, Ads502, PG timestamp attribution, financial history and lost precision retained",
+    "backup":"PARKED"
+  },
+  "remaining_criteria":["Fresh authorized D PostgreSQL/auth/concurrency/readback replay","Reviewed SupplierProduct/SupplierCommercialTerm publication","Non-identity UOM/pack conversion","Authoritative FX rate/date/source","Freight/tax/fee/extra-charge landed integration","Guided Sourcing-selection handoff beyond manual exact comparison-ID transfer","Separately approved installation migration151","Historical lost precision cannot be reconstructed without originals"],
+  "next_package":"Proposed only: one guarded D PostgreSQL replay,0.5-1.5 days MEDIUM confidence after a fresh grant; stop on blocked cleanup before recovery or another lifecycle",
+  "postgres_verification_preparation":{"date":"2026-11-20","status":"PREPARED / FRESH LIFECYCLE GRANT REQUIRED; D10 remains NOT EXECUTED","report":"docs/product-extension/vex-014-economic-postgres-preparation.md","evidence":"docs/product-extension/vex-014-economic-postgres-preparation.json","prior_checks_are_historical":true},
+  "stop":"After D; no full VEX014/application/release certification"
+}

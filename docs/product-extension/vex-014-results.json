@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-19",
+  "id": "VEX-014-A-LEGACY-GATE",
+  "parent": "VEX-014",
+  "status": "IMPLEMENTED / VERIFIED OFFLINE",
+  "parent_status": "PARTIAL / NOT CLOSED",
+  "report": "docs/product-extension/vex-014-legacy-comparability.md",
+  "root_cause": "compare_quotes used len(currencies) <= 1, labelling empty, expired and basis-unknown same-currency rows comparable",
+  "scope": "Read-only legacy integrity projection and existing Sourcing workspace presentation; no normalization calculator, schema, migrations, ranking or approval authority",
+  "source_changes": [
+    "apps/api/vayujit_api/intelligence/legacy_quote_comparability.py",
+    "apps/api/vayujit_api/intelligence/sourcing_service.py",
+    "apps/web/src/app/intelligence/legacy-quote-comparison.ts",
+    "apps/web/src/app/intelligence/sourcing-workspace.component.ts"
+  ],
+  "test_changes": [
+    "apps/api/tests/test_intelligence_sourcing_canonical.py",
+    "apps/web/src/app/intelligence/sourcing-quote-comparison.spec.ts",
+    "apps/web/src/app/intelligence/sourcing-workspace.component.spec.ts",
+    "qa/vex014-source-repro.mjs",
+    "qa/vex014_backend_check.py",
+    "qa/vex014-browser.mjs",
+    "qa/vex014-api-pause.ps1",
+    "qa/unit/vex014.test.mjs"
+  ],
+  "checks": {
+    "pre_edit_source_defects_reproduced": 3,
+    "backend": {"passed":39,"failed":0,"skipped":0,"new":34,"existing_pure_economics":5,"scope":"Source functions and ASGI routes with synthetic auth/query session; no ORM execution or database"},
+    "Angular": {"passed":552,"files":97,"failed":0,"new_comparison_tests":15},
+    "focused_Angular": {"passed":30,"files":4,"subset_of_full_suite":true},
+    "Node_QA": {"passed":224,"failed":0,"skipped":0,"new_static_checks":6},
+    "browser": {"passed":24,"failed":0,"browser":"Chrome 157.0.8103.78","viewports":[[1440,1000],[390,844]],"authentication":"SIMULATED","persistence":"SIMULATED","reload_context":"URL_SCOPED_RFQ_AND_PRODUCT; NOT POSTGRESQL PERSISTENCE"},
+    "accessibility": {"axe_scans":10,"violations":0,"incomplete":0,"authored_focus_ratio":8.559089262681107,"criterion":"SC 1.4.11 comparison outline against white only; not full WCAG certification"},
+    "quality": {"build":"PASS","TypeScript_app":"PASS","lint_errors":0,"historical_campaign_lint_warnings":2,"Ruff_changed_files":"PASS","Black_changed_files":"PASS","mypy_strict_new_pure_module_only":"PASS","compileall_changed_files":"PASS","git_diff_check":"PASS","changed_frontend_QA_PrettiER":"PASS","PowerShell_helper_parser":"PASS"},
+    "PostgreSQL_integration": "NOT EXECUTED; no new database lifecycle authorized"
+  },
+  "evidence": {
+    "before": "tmp/qa-vex014-evidence/source-before-1795036250191/report.json",
+    "backend_browser_fixture_producer": "tmp/qa-vex014-evidence/backend-1795038158509/report.json",
+    "backend_final_rerun": "tmp/qa-vex014-evidence/backend-1795039515906/report.json",
+    "browser_final": "tmp/qa-vex014-evidence/browser-1795039043325/report.json",
+    "screenshots_and_traces": "tmp/qa-vex014-evidence/browser-1795039043325/",
+    "process_pause_restore": "tmp/qa-vex014-evidence/api-pause-state.json"
+  },
+  "iterations_preserved": [
+    "Initial test focus measurement corrected after focus had moved; no threshold reduction",
+    "Serious mobile scrollable-region-focusable finding corrected with named focusable evidence region",
+    "Mobile long-heading contrast incomplete resolved by local wrapping; inherited oversized labels reduced locally",
+    "Early source-test run rejected due to indirect package config/database imports; accepted runs deny those imports and use direct pure-module loading; no database fixture/query executed",
+    "Unsafe implicit test callback return corrected; final lint zero errors"
+  ],
+  "preservation": {
+    "original_52_items_sha256": "73cf8755f1df7e54f977b9e7af485d11808104554310c902623d56d91b0a1909",
+    "prior_handoff_selected_goal_trust_logout_auth_fixes": "PRESERVED",
+    "unchanged_handoff_source_sha256": {
+      "apps/web/src/app/intelligence/product-opportunity-workspace.component.ts": "DE5CC6E284585D45207FE0CF3DA553B31C2FB5F710535B11D420C8396E2327BE",
+      "apps/web/src/app/intelligence/sourcing-economics-workspace.component.ts": "BE592460B542D09DB1F16134054ECAFBF623F4855DE6B5A2AD11D48F8269370D",
+      "apps/web/src/app/catalog/catalog-workspace.component.ts": "E215D20AAC14A450418CE3CB68D7D595B86C46B8AB7A1C6A6D2485476FEAEBF0",
+      "qa/seller-handoff-offline-fixture.mjs": "650B15071BE9B1A6E5D745B49C9552A22C5027CDFF9762E05CF6B087326CAB11"
+    },
+    "HUMAN_and_provider_authorities": "UNCHANGED",
+    "backup_certification": "PARKED",
+    "database_lifecycle_operations": 0,
+    "QA_permanent_or_golden_data_commands": 0,
+    "live_provider_operations": 0,
+    "branch_commit_push": false
+  },
+  "cleanup": {
+    "owned_fixture_servers_stopped": [1440,390],
+    "owned_browser_closed": true,
+    "off_origin_requests": 0,
+    "page_errors": 0,
+    "fixture_business_writes": 0,
+    "normal_API": "AUTHORIZED_PAUSE_AND_RESTORE; direct health/live alive plus native netstat loopback listener in restored root 50016 family",
+    "CIM_caveat": "TCP inventory reported absence inconsistently; initial health not tested, no original outage inferred",
+    "database_contents_independently_audited": false
+  },
+  "remaining": [
+    "Every legacy quote remains ranking-ineligible until typed canonical basis is established; no positive fully normalized legacy pair claimed",
+    "Accepted tier prices, pack/UOM conversions, explicit FX source/date and delivery normalization deferred; generic payload claims never promoted",
+    "Existing float quote input and Numeric(18,4) storage cannot reconstruct pre-storage original precision",
+    "Pure canonical comparable product/metric and Decimal cases are not full normalized legacy or PostgreSQL proof",
+    "Real auth/owner ORM filtering, concurrent PostgreSQL snapshots, persistence and fresh-process reconstruction require fresh applicable QA authorization",
+    "Read fingerprint is not an immutable HUMAN review/authorization snapshot",
+    "Real server-session invalidation, WP7B manual gates, historical Ads 502, PostgreSQL timestamp and financial-history risks unchanged"
+  ],
+  "next_proposal": "One typed canonical same-currency/same-unit commercial-term tier bridge using existing rules; separate bounded authorization and fresh QA lifecycle before persisted tests",
+  "stop_after_package": true,
+  "subsequent_package": {"date":"2026-11-19","id":"VEX-014-B-RECORDED-IDENTITY","results":"docs/product-extension/vex-014-normalization-results.json","note":"This A report remains historical; B adds explicit seller-recorded identity-unit price normalization without changing A's pure legacy gate. Full VEX-014 remains PARTIAL."}
+}

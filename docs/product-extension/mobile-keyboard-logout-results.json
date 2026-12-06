@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-18",
+  "finding_id": "GOAL-REPLAY-MOBILE-LOGOUT-UI",
+  "classification": "IMPLEMENTED_OFFLINE / REAL_SESSION_INVALIDATION_NOT_VERIFIED",
+  "report": "docs/product-extension/mobile-keyboard-logout.md",
+  "pre_edit_plan_recorded": true,
+  "application_files": ["apps/web/src/app/app.component.html", "apps/web/src/app/app.component.ts"],
+  "test_files": ["apps/web/src/app/mobile-logout.spec.ts", "qa/mobile-logout-offline.mjs", "qa/unit/mobile-logout.test.mjs", "qa/unit/research-trust-copy.test.mjs"],
+  "authority": {"handler":"AppComponent.logout","service":"existing AuthService.logout unchanged","request":"credentialed POST /api/v1/auth/logout","failure_contract":"existing finally clears local user; server failure remains unconfirmed","guards":"existing authGuard/guestGuard unchanged","new_session_or_HUMAN_approval_authority":false},
+  "actual_results": {
+    "focused_Angular": {"pass":31,"fail":0,"files":5,"new_tests":9},
+    "full_Angular": {"pass":529,"fail":0,"skipped":0,"files":95},
+    "QA_unit": {"pass":214,"fail":0,"skipped":0,"new_static_tests":4},
+    "browser": {"pass":28,"fail":0,"browser":"Chrome 157.0.8103.78","viewports":[[1440,1000],[390,844],[700,844],[701,1000]],"scope":"OFFLINE_AUTH_AND_SERVER_SESSION_SIMULATED_NO_DATABASE","report":"tmp/qa-mobile-logout-evidence/run-1794976120438/report.json","axe_scans":12,"axe_violations":0,"axe_incomplete_occurrences":2,"incomplete_scope":"existing off-screen desktop sidebar brand/navigation text at 1440/701; not logout button","page_errors":0,"external_origin_attempts":0,"fixture_goal_mutations":0,"owned_servers_stopped":[true,true,true,true],"owned_browser_closed":true},
+    "focus": {"outline":"solid 3px","foreground":"rgb(224,154,54)","adjacent_background":"rgb(18,43,51)","ratio":6.232916272522308,"criterion":"SC 1.4.11 scoped authored outline vs adjacent solid backdrop; not full conformance","viewports":4},
+    "preserved_handoffs": {"pass":54,"fail":0,"report":"tmp/qa-handoff-offline/evidence-integrated-replay-1794976234532/report.json","axe_scans":20,"axe_violations":0,"incomplete_scan_occurrences":6,"manual_review_entries":4,"auth_and_persistence":"SIMULATED"},
+    "production_build":{"status":"PASS","initial_bundle_kb":426.91},
+    "full_lint":{"status":"PASS","errors":0,"existing_campaign_warnings":2},
+    "changed_TypeScript_lint":{"status":"PASS","errors":0,"warnings":0},
+    "TypeScript_noEmit":"PASS","changed_source_Prettier":"PASS","Node_syntax":"PASS","JSON_validation":"PASS","git_diff_check":"PASS"
+  },
+  "acceptance": {
+    "mobile_and_desktop_named_control":"PASS_OFFLINE_BROWSER",
+    "Tab_ShiftTab_Enter_Space_and_focus":"PASS_OFFLINE_BROWSER",
+    "disclosure_dismissal_and_focus_restoration":"PASS_OFFLINE_BROWSER",
+    "client_user_brand_clear_and_sign_in":"PASS_ANGULAR_AND_OFFLINE_BROWSER",
+    "duplicate_submission_prevention":"PASS_ANGULAR_AND_OFFLINE_BROWSER",
+    "failure_clear_and_safe_server_uncertainty":"PASS_ANGULAR_AND_OFFLINE_BROWSER",
+    "protected_route_and_exact_return_goal":"PASS_OFFLINE_BROWSER",
+    "real_server_new_UI_204_then_401_fresh_login":"NOT VERIFIED / REQUIRES APPLICABLE ISOLATED INTEGRATION AUTHORIZATION",
+    "manual_screen_reader_native_zoom_and_full_WCAG":"NOT NEWLY VERIFIED; inherited gates retained"
+  },
+  "preservation":{"three_handoff_hashes_match":true,"selected_goal_and_trust_copy_application_files_unedited":true,"AuthService_CSS_backend_approval_unchanged":true,"original_VEX_entries":52,"original_VEX_acceptance_retained":true,"prior_real_auth_PostgreSQL_evidence":"HISTORICAL, NOT RERUN","backup":"PARKED"},
+  "safety":{"database_operations":0,"protected_configuration_loaded":false,"real_provider_calls":0,"permanent_golden_changes":0,"unrelated_resource_changes":0,"branches_commits_pushes":0},
+  "stop":"No further implementation or database lifecycle; report for review"
+}

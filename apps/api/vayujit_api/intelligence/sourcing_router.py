@@ -32,6 +32,11 @@ from vayujit_api.intelligence.sourcing_closure import (
 from vayujit_api.intelligence.sourcing_closure import (
     critic as build_critic,
 )
+from vayujit_api.intelligence.sourcing_comparison_service import (
+    list_saved_comparisons,
+    save_comparison,
+    saved_comparison,
+)
 from vayujit_api.intelligence.sourcing_models import (
     CostScenario,
     DutyTaxAssumption,
@@ -60,6 +65,7 @@ from vayujit_api.intelligence.sourcing_schemas import (
     FindingCreate,
     InspectionCreate,
     NegotiationCreate,
+    QuoteComparisonSave,
     QuoteCreate,
     RecoveryCreate,
     RequirementCreate,
@@ -209,6 +215,21 @@ def quote_compare(rfq_id: uuid.UUID, db: DB, owner: Owner):
 @router.get("/quotes/compare/{rfq_id}")
 def quote_compare_alias(rfq_id: uuid.UUID, db: DB, owner: Owner):
     return compare_quotes(db, owner, rfq_id)
+
+
+@router.post("/rfqs/{rfq_id}/comparisons", status_code=201)
+def sourcing_comparison_save(rfq_id: uuid.UUID, data: QuoteComparisonSave, db: DB, owner: Owner):
+    return save_comparison(db, owner, rfq_id, data)
+
+
+@router.get("/rfqs/{rfq_id}/comparisons")
+def sourcing_comparison_list(rfq_id: uuid.UUID, db: DB, owner: Owner):
+    return {"items": list_saved_comparisons(db, owner, rfq_id)}
+
+
+@router.get("/comparison-snapshots/{comparison_id}")
+def sourcing_comparison_read(comparison_id: uuid.UUID, db: DB, owner: Owner):
+    return saved_comparison(db, owner, comparison_id)
 
 
 @router.post("/samples", status_code=201)

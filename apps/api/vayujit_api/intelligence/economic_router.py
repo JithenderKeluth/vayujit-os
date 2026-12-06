@@ -149,13 +149,26 @@ def context_detail(context_id: uuid.UUID, db: DB, owner: Owner):
         from fastapi import HTTPException
 
         raise HTTPException(404, "Economic context not found.")
+    from vayujit_api.intelligence.economic_quote_linkage import selected_views
+
+    selected, history = selected_views(
+        db,
+        owner,
+        row,
+        list(
+            db.scalars(
+                select(EconomicQuoteInput)
+                .where(
+                    EconomicQuoteInput.context_id == row.id, EconomicQuoteInput.owner_id == owner.id
+                )
+                .order_by(EconomicQuoteInput.created_at.desc())
+            )
+        ),
+    )
     return {
         "context": row,
-        "quotes": db.scalars(
-            select(EconomicQuoteInput)
-            .where(EconomicQuoteInput.context_id == row.id, EconomicQuoteInput.owner_id == owner.id)
-            .order_by(EconomicQuoteInput.created_at.desc())
-        ).all(),
+        "quotes": selected,
+        "quote_history": history,
         "components": db.scalars(
             select(EconomicCostComponent)
             .where(

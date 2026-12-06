@@ -87,6 +87,7 @@ def run() -> None:
             "test_ads_concurrency_acceptance.py",
             "test_ads_security_privacy_acceptance.py",
             "test_ads_version_safety_acceptance.py",
+            "test_vex014_durable_postgres.py",
         ],
     )
     args = parser.parse_args()
@@ -99,6 +100,40 @@ def run() -> None:
     from qa.postgres_instance import approved_guard
 
     guarded_instance = approved_guard(admin_url)
+    if os.environ.get("QA_PHASE") == "VEX014C":
+        reference = os.environ.get("QA_VEX014C_APPROVAL_REFERENCE", "")
+        if (
+            guarded_instance is None
+            or args.pytest != ["test_vex014_durable_postgres.py"]
+            or not re.fullmatch(r"owner-message:[A-Za-z0-9_-]{4,80}", reference)
+            or re.search(r"REPLACE|PENDING|MISSING", reference, re.I)
+        ):
+            raise ValueError("VEX014C_FRESH_OWNER_GRANT_AND_SIGNED_INSTANCE_REQUIRED")
+        if guarded_instance.manifest["instance_id"] != "389b97d2-a4cd-4d9b-972e-6bb2bf5785eb":
+            raise ValueError("VEX014C_EXACT_INSTANCE_REQUIRED")
+        evidence_root = Path(__file__).resolve().parents[1] / "tmp/qa-vex014c-postgres"
+        if (
+            evidence_root.is_symlink()
+            or args.output.is_symlink()
+            or args.output.resolve() != evidence_root.resolve() / args.token
+            or args.output.exists()
+        ):
+            raise ValueError("VEX014C_FRESH_EVIDENCE_PATH_REQUIRED")
+        args.output.mkdir(parents=True, exist_ok=False)
+        (args.output / "session.json").write_text(
+            json.dumps(
+                {
+                    "purpose": "VEX014C",
+                    "token": args.token,
+                    "approval_reference": reference,
+                    "instance_id": guarded_instance.manifest["instance_id"],
+                    "container_id": guarded_instance.manifest["container_id"],
+                }
+            ),
+            encoding="utf8",
+        )
+        # A reference correlates an actual owner grant; setting it is NOT authorization.
+        os.environ["QA_VEX014C_EVIDENCE_DIR"] = str(args.output.resolve())
     if os.environ.get("QA_WORK_PACKAGE") == "WP7BR1" and guarded_instance is None:
         raise ValueError("R1_SIGNED_QA_INSTANCE_REQUIRED")
     # Do not load any .env or inherited business credentials into this process.
@@ -159,9 +194,7 @@ def run() -> None:
         engine = create_engine(db_url, poolclass=NullPool)
         with engine.begin() as connection:
             if guarded_instance is not None:
-                assert_safe_test_database(
-                    connection, database_url=str(db_url), environment="test"
-                )
+                assert_safe_test_database(connection, database_url=str(db_url), environment="test")
         if guarded_instance is None:
             with engine.begin() as connection:
                 connection.execute(
@@ -171,14 +204,10 @@ def run() -> None:
                     )
                 )
                 connection.execute(
-                    text(
-                        "INSERT INTO test_database_marker VALUES (1, :marker, :token)"
-                    ),
+                    text("INSERT INTO test_database_marker VALUES (1, :marker, :token)"),
                     {"marker": PROJECT_MARKER, "token": args.token},
                 )
-                assert_safe_test_database(
-                    connection, database_url=str(db_url), environment="test"
-                )
+                assert_safe_test_database(connection, database_url=str(db_url), environment="test")
         # Block outbound socket connections in addition to canonical kill switches.
         from qa.network_guard import restrict_egress
 
@@ -221,9 +250,7 @@ def run() -> None:
 
             install_r1_diagnostics(app, args.token, args.output, engine)
         schema = app.openapi()
-        (args.output / "openapi.json").write_text(
-            json.dumps(schema, indent=2), encoding="utf-8"
-        )
+        (args.output / "openapi.json").write_text(json.dumps(schema, indent=2), encoding="utf-8")
         if args.pytest:
             # Same fresh marked database, egress guard and finally cleanup as browsers.
             # Do not reuse shared development/integration/golden databases.
@@ -291,9 +318,7 @@ def run() -> None:
         def witness() -> dict[str, object]:
             assert engine is not None
             with engine.connect() as connection:
-                assert_safe_test_database(
-                    connection, database_url=str(db_url), environment="test"
-                )
+                assert_safe_test_database(connection, database_url=str(db_url), environment="test")
             return {
                 "token": args.token,
                 "disposable": True,
@@ -367,21 +392,15 @@ def run() -> None:
             app_engine.dispose()
         if engine is not None:
             with engine.connect() as connection:
-                assert_safe_test_database(
-                    connection, database_url=str(db_url), environment="test"
-                )
+                assert_safe_test_database(connection, database_url=str(db_url), environment="test")
                 actual = connection.scalar(
-                    text(
-                        "select suite_token from test_database_marker where marker_id=1"
-                    )
+                    text("select suite_token from test_database_marker where marker_id=1")
                 )
                 if actual != args.token:
                     raise ValueError("QA_CLEANUP_MARKER_MISMATCH")
             engine.dispose()
         if created and guarded_instance is not None:
-            drop_timeout_ms = int(
-                os.environ.get("QA_DATABASE_DROP_TIMEOUT_MS", "15000")
-            )
+            drop_timeout_ms = int(os.environ.get("QA_DATABASE_DROP_TIMEOUT_MS", "15000"))
             guarded_instance.drop(args.token, timeout_ms=drop_timeout_ms)
             args.output.mkdir(parents=True, exist_ok=True)
             (args.output / "cleanup.json").write_text(
